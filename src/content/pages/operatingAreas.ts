@@ -9,16 +9,16 @@ export const operatingAreasPage: PageContent = {
       en: 'Regional knowledge is more than distance on a chart',
     },
     lead: {
-      tr: 'Bir bölgede çalışmak; liman kısıtlarını, mevsimsel tonaj hareketini, acente ilişkilerini ve hava penceresini bilmek demektir. Aşağıdaki bölgeler fiilen faaliyet gösterdiğimiz alanlardır.',
-      en: 'Working a region means knowing its port restrictions, seasonal tonnage movements, agency relationships and weather windows. The areas below are where we are actually active.',
+      tr: 'Bir bölgede çalışmak; akıntı rejimini, geçiş kurallarını, liman otoritesi ilişkisini ve hava penceresini bilmek demektir. Aşağıdaki bölgeler fiilen faaliyet gösterdiğimiz alanlardır.',
+      en: 'Working a region means knowing its current regime, transit rules, port authority relationships and weather windows. The areas below are where we are actually active.',
     },
     meta: [
       { term: { tr: 'Merkez', en: 'Base' }, value: { tr: 'Türkiye', en: 'Türkiye' } },
-      { term: { tr: 'Ana havzalar', en: 'Core basins' }, value: { tr: 'Karadeniz · Akdeniz', en: 'Black Sea · Mediterranean' } },
+      { term: { tr: 'Ana hat', en: 'Core corridor' }, value: { tr: 'Marmara · Boğazlar', en: 'Marmara · Straits' } },
     ],
     image: 'turkish-terminal',
   },
-  cta: 'charter',
+  cta: 'quote',
   blocks: [
     ...operatingAreas.map((area) => ({
       type: 'grid' as const,
@@ -57,7 +57,7 @@ export const operatingAreasPage: PageContent = {
     {
       type: 'related',
       title: { tr: 'İlgili sayfalar', en: 'Related pages' },
-      keys: ['chartering', 'marineServices', 'cargoes'],
+      keys: ['escortTowage', 'towage', 'marineServices'],
     },
   ],
 }

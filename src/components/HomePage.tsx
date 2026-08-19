@@ -5,7 +5,7 @@ import { href } from '@/lib/routes'
 import { site, type Locale } from '@/content/site'
 import { ui } from '@/content/ui'
 import { home } from '@/content/pages/home'
-import { services, cargoes, operatingAreas, towageOperations } from '@/content/taxonomy'
+import { services, operatingAreas, towageOperations } from '@/content/taxonomy'
 
 export function HomePage({ locale }: { locale: Locale }) {
   return (
@@ -13,9 +13,8 @@ export function HomePage({ locale }: { locale: Locale }) {
       <Hero locale={locale} />
       <WhatWeDo locale={locale} />
       <Coverage locale={locale} />
-      <Cargoes locale={locale} />
-      <CharteringProcess locale={locale} />
-      <MarineServices locale={locale} />
+      <OperationTypes locale={locale} />
+      <Planning locale={locale} />
       <WhyUs locale={locale} />
       <Operations locale={locale} />
       <CtaBand locale={locale} />
@@ -32,26 +31,25 @@ function Hero({ locale }: { locale: Locale }) {
           <div>
             <Eyebrow className="!text-signal">{home.hero.eyebrow[locale]}</Eyebrow>
 
-            <h1 className="mt-7 max-w-[16ch] text-[2.5rem] leading-[1.04] font-semibold tracking-[-0.03em] sm:text-6xl lg:text-[4.25rem]">
+            <h1 className="mt-7 max-w-[15ch] text-[2.5rem] leading-[1.04] font-semibold tracking-[-0.03em] sm:text-6xl lg:text-[4.25rem]">
               {home.hero.title[locale]}
             </h1>
 
             <p className="mt-8 max-w-xl text-lg leading-relaxed text-navy-100/80">{home.hero.lead[locale]}</p>
 
-            {/* Rapor 9/01: iki ana CTA */}
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
               <Link
-                href={href('requestCharter', locale)}
+                href={href('serviceRequest', locale)}
                 className="group inline-flex items-center justify-between gap-8 bg-white px-7 py-4.5 text-sm font-medium text-navy-950 transition-colors hover:bg-navy-100"
               >
-                {ui.requestCharter[locale]}
+                {ui.requestQuote[locale]}
                 <Arrow className="transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
               <Link
-                href={href('marineAssistance', locale)}
+                href={href('emergencyRequest', locale)}
                 className="group inline-flex items-center justify-between gap-8 border border-white/25 px-7 py-4.5 text-sm font-medium transition-colors hover:border-white/60 hover:bg-white/5"
               >
-                {ui.marineAssistance[locale]}
+                {ui.emergencyRequest[locale]}
                 <Arrow className="transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
             </div>
@@ -68,7 +66,7 @@ function Hero({ locale }: { locale: Locale }) {
           </div>
 
           <Photo
-            image="bulk-carrier-berth"
+            image="vessel-with-tug"
             locale={locale}
             ratio="aspect-[4/5]"
             priority
@@ -78,7 +76,7 @@ function Hero({ locale }: { locale: Locale }) {
         </div>
       </Container>
 
-      {/* Rapor uyarisi: olmayan rakam kullanilmaz. site.facts bos ise bu serit gorunmez. */}
+      {/* Olmayan rakam kullanilmaz: site.facts bos ise bu serit gorunmez. */}
       {site.facts.length > 0 && (
         <div className="border-t border-white/10">
           <Container wide className="!px-0">
@@ -183,74 +181,74 @@ function Coverage({ locale }: { locale: Locale }) {
   )
 }
 
-/* ----------------------------------------------------------- 04 CARGOES */
-function Cargoes({ locale }: { locale: Locale }) {
+/* --------------------------------------------------- 04 OPERATION TYPES */
+function OperationTypes({ locale }: { locale: Locale }) {
   return (
     <Section tone="light">
       <Container>
-        <SectionHeading
-          eyebrow={home.cargoes.eyebrow[locale]}
-          no="04"
-          title={home.cargoes.title[locale]}
-          lead={home.cargoes.lead[locale]}
-        />
-
-        <div className="mt-14 grid gap-px border border-navy-950/10 bg-navy-950/10 sm:grid-cols-2 lg:grid-cols-3">
-          {cargoes.map((cargo, i) => (
-            <div key={cargo.key} className="bg-offwhite p-7">
-              <span className="eyebrow text-navy-700/45 tabular-nums">
-                {String(i + 1).padStart(2, '0')}
-              </span>
-              <h3 className="mt-4 text-base font-semibold text-navy-950">{cargo.title[locale]}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-navy-950/60">{cargo.note[locale]}</p>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-10">
-          <Link href={href('cargoes', locale)} className="group inline-flex items-center gap-2.5 text-sm font-medium text-navy-700">
-            {locale === 'tr' ? 'Yük detaylarına git' : 'See cargo details'}
+        <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+          <SectionHeading
+            eyebrow={home.services.eyebrow[locale]}
+            no="04"
+            title={home.services.title[locale]}
+            lead={home.services.lead[locale]}
+          />
+          <Link
+            href={href('marineServices', locale)}
+            className="group inline-flex shrink-0 items-center gap-2.5 text-sm font-medium text-navy-700"
+          >
+            {locale === 'tr' ? 'Deniz hizmetleri' : 'Marine services'}
             <Arrow className="transition-transform duration-300 group-hover:translate-x-1" />
           </Link>
+        </div>
+
+        <div className="mt-14 grid gap-px border border-navy-950/10 bg-navy-950/10 sm:grid-cols-2 lg:grid-cols-3">
+          {towageOperations.map((op) => (
+            <div key={op.code} className="bg-offwhite p-8">
+              <span className="eyebrow text-navy-700/45">{op.code}</span>
+              <h3 className="mt-4 text-lg font-semibold text-navy-950">{op.title[locale]}</h3>
+              <p className="mt-2.5 text-sm leading-relaxed text-navy-950/60">{op.body[locale]}</p>
+            </div>
+          ))}
         </div>
       </Container>
     </Section>
   )
 }
 
-/* -------------------------------------------------------- 05 CHARTERING */
-function CharteringProcess({ locale }: { locale: Locale }) {
+/* ---------------------------------------------------------- 05 PLANNING */
+function Planning({ locale }: { locale: Locale }) {
   return (
     <Section tone="muted">
       <Container>
         <div className="grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <div className="lg:sticky lg:top-32 lg:self-start">
             <SectionHeading
-              eyebrow={home.chartering.eyebrow[locale]}
+              eyebrow={home.planning.eyebrow[locale]}
               no="05"
-              title={home.chartering.title[locale]}
-              lead={home.chartering.lead[locale]}
+              title={home.planning.title[locale]}
+              lead={home.planning.lead[locale]}
             />
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
-                href={href('chartering', locale)}
+                href={href('escortTowage', locale)}
                 className="group inline-flex items-center gap-2.5 bg-navy-700 px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-navy-600"
               >
-                {locale === 'tr' ? 'Gemi Kiralama' : 'Ship Chartering'}
+                {locale === 'tr' ? 'Refakat' : 'Escort Towage'}
                 <Arrow className="transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
               <Link
-                href={href('shipbroking', locale)}
+                href={href('towage', locale)}
                 className="group inline-flex items-center gap-2.5 border border-navy-950/20 px-6 py-3.5 text-sm font-medium text-navy-950 transition-colors hover:border-navy-950/50"
               >
-                {locale === 'tr' ? 'Gemi Brokerliği' : 'Ship Brokerage'}
+                {locale === 'tr' ? 'Yedekleme' : 'Towage'}
                 <Arrow className="transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
             </div>
           </div>
 
           <ol className="divide-y divide-navy-950/10 border-t border-navy-950/10">
-            {home.chartering.steps.map((step) => (
+            {home.planning.steps.map((step) => (
               <li key={step.no} className="grid gap-2 py-8 sm:grid-cols-[4rem_1fr] sm:gap-6">
                 <span className="eyebrow pt-1.5 text-navy-700/50 tabular-nums">{step.no}</span>
                 <div>
@@ -266,66 +264,23 @@ function CharteringProcess({ locale }: { locale: Locale }) {
   )
 }
 
-/* --------------------------------------------------- 06 MARINE SERVICES */
-function MarineServices({ locale }: { locale: Locale }) {
+/* ------------------------------------------------------------ 06 WHY US */
+function WhyUs({ locale }: { locale: Locale }) {
   return (
     <Section tone="navy">
       <Container>
-        <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-20">
-          <SectionHeading
-            eyebrow={home.marineServices.eyebrow[locale]}
-            no="06"
-            tone="dark"
-            title={home.marineServices.title[locale]}
-            lead={home.marineServices.lead[locale]}
-          />
-
-          <div className="flex items-end">
-            <div className="flex w-full flex-col gap-3 sm:flex-row">
-              <Link
-                href={href('marineServices', locale)}
-                className="group inline-flex flex-1 items-center justify-between gap-6 bg-white/10 px-6 py-4 text-sm font-medium text-white transition-colors hover:bg-white/20"
-              >
-                {locale === 'tr' ? 'Deniz Hizmetleri' : 'Marine Services'}
-                <Arrow className="transition-transform duration-300 group-hover:translate-x-1" />
-              </Link>
-              <Link
-                href={href('marineAssistance', locale)}
-                className="group inline-flex flex-1 items-center justify-between gap-6 bg-signal px-6 py-4 text-sm font-semibold text-navy-950 transition-colors hover:bg-signal-dark hover:text-white"
-              >
-                {ui.marineAssistanceShort[locale]}
-                <Arrow className="transition-transform duration-300 group-hover:translate-x-1" />
-              </Link>
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-14 grid gap-px bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
-          {towageOperations.map((op) => (
-            <div key={op.code} className="bg-navy-900 p-8">
-              <span className="eyebrow text-navy-300/70">{op.code}</span>
-              <h3 className="mt-4 text-lg font-semibold text-white">{op.title[locale]}</h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-navy-100/65">{op.body[locale]}</p>
-            </div>
-          ))}
-        </div>
-      </Container>
-    </Section>
-  )
-}
-
-/* ------------------------------------------------------------ 07 WHY US */
-function WhyUs({ locale }: { locale: Locale }) {
-  return (
-    <Section tone="light">
-      <Container>
-        <SectionHeading eyebrow={home.whyUs.eyebrow[locale]} no="07" title={home.whyUs.title[locale]} />
+        <SectionHeading
+          eyebrow={home.whyUs.eyebrow[locale]}
+          no="06"
+          tone="dark"
+          title={home.whyUs.title[locale]}
+        />
 
         <div className="mt-14 grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {home.whyUs.items.map((item) => (
-            <div key={item.title.en} className="border-t border-navy-950/15 pt-6">
-              <h3 className="text-base font-semibold text-navy-950">{item.title[locale]}</h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-navy-950/60">{item.body[locale]}</p>
+            <div key={item.title.en} className="border-t border-white/20 pt-6">
+              <h3 className="text-base font-semibold text-white">{item.title[locale]}</h3>
+              <p className="mt-2.5 text-sm leading-relaxed text-navy-100/70">{item.body[locale]}</p>
             </div>
           ))}
         </div>
@@ -334,28 +289,28 @@ function WhyUs({ locale }: { locale: Locale }) {
   )
 }
 
-/* -------------------------------------------------------- 08 OPERATIONS */
+/* -------------------------------------------------------- 07 OPERATIONS */
 function Operations({ locale }: { locale: Locale }) {
   const frames = [
     {
-      image: 'grain-hold-loading' as const,
+      image: 'vessel-with-tug' as const,
       caption: {
-        tr: 'Hububat yüklemesi — ambar ağzından yükleme kolu takibi',
-        en: 'Grain loading — following the loading arm from the hatch',
+        tr: 'Refakatli geçiş — römorkör pozisyonda, bağlanmaya hazır',
+        en: 'Escorted transit — the tug on station, ready to connect',
       },
     },
     {
-      image: 'container-lift' as const,
+      image: 'barge-tow' as const,
       caption: {
-        tr: 'Rıhtımda elleçleme — vinç ve yer ekibi koordinasyonu',
-        en: 'Handling on the quay — crane and shore gang coordination',
+        tr: 'Çekme seferi — halat donanımı ve hava penceresi planlı',
+        en: 'Tow voyage — towline rigged, weather window planned',
       },
     },
     {
-      image: 'project-blades-wide' as const,
+      image: 'assistance-at-sea' as const,
       caption: {
-        tr: 'Proje yükü seferi — güvertede istiflenmiş türbin kanatları',
-        en: 'Project cargo voyage — turbine blades stowed on deck',
+        tr: 'Acil müdahale — sahada durum değerlendirmesi',
+        en: 'Emergency response — assessing the situation on scene',
       },
     },
   ]
@@ -366,7 +321,7 @@ function Operations({ locale }: { locale: Locale }) {
         <div className="flex flex-col justify-between gap-8 sm:flex-row sm:items-end">
           <SectionHeading
             eyebrow={home.operations.eyebrow[locale]}
-            no="08"
+            no="07"
             title={home.operations.title[locale]}
             lead={home.operations.lead[locale]}
           />

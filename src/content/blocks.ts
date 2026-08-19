@@ -86,5 +86,5 @@ export type PageContent = {
     image?: ImageKey
   }
   blocks: Block[]
-  cta?: 'charter' | 'assistance'
+  cta?: 'quote' | 'emergency'
 }

@@ -12,11 +12,11 @@ export function ContactPage({ locale }: { locale: Locale }) {
     {
       code: '01',
       label: ui.emergencyLine[locale],
-      title: locale === 'tr' ? 'Acil deniz desteği' : 'Urgent marine assistance',
+      title: locale === 'tr' ? 'Acil römorkör ihtiyacı' : 'Urgent tug requirement',
       body:
         locale === 'tr'
-          ? 'Makine arızası, yedeksiz kalma, karaya oturma veya acil römorkör ihtiyacı. Gün ve saat fark etmez — telefonla ulaşın.'
-          : 'Machinery failure, loss of propulsion, grounding or an urgent tug requirement. Any day, any hour — call us.',
+          ? 'Makine arızası, yedeksiz kalma, sürüklenen demir veya acil çekme ihtiyacı. Gün ve saat fark etmez — telefonla ulaşın.'
+          : 'Machinery failure, loss of propulsion, dragging anchor or an urgent tow. Any day, any hour — call us.',
       value: site.contact.phone247,
       href: tel(site.contact.phone247),
       accent: true,
@@ -24,11 +24,11 @@ export function ContactPage({ locale }: { locale: Locale }) {
     {
       code: '02',
       label: locale === 'tr' ? 'Genel iletişim' : 'General enquiries',
-      title: locale === 'tr' ? 'Yük, tonaj ve tüm diğer konular' : 'Cargo, tonnage and everything else',
+      title: locale === 'tr' ? 'Teklif, planlama ve diğer konular' : 'Quotes, planning and everything else',
       body:
         locale === 'tr'
-          ? 'Chartering talepleri, devam eden işler, ticari ve kurumsal konular. Mesajınız ilgili masaya aynı gün içinde yönlendirilir.'
-          : 'Chartering enquiries, live business, commercial and corporate matters. Your message reaches the right desk the same day.',
+          ? 'Refakat ve çekme teklifleri, deneme testi planlaması, personel talepleri ve kurumsal konular. Mesajınız ilgili masaya aynı gün içinde yönlendirilir.'
+          : 'Escort and tow quotations, trial planning, crew requests and corporate matters. Your message reaches the right desk the same day.',
       value: site.contact.email,
       href: `mailto:${site.contact.email}`,
     },
@@ -47,13 +47,9 @@ export function ContactPage({ locale }: { locale: Locale }) {
         }
         lead={
           locale === 'tr'
-            ? 'Deniz desteği gerektiren durumlarda 7/24 operasyon hattımızı arayın. Chartering ve diğer tüm konular için kurumsal adresimize yazın; talebiniz aynı gün içinde ilgili masaya ulaşır.'
-            : 'For situations needing marine assistance, call our 24/7 operations line. For chartering and everything else, write to our corporate address; your enquiry reaches the right desk the same day.'
+            ? 'Acil römorkör ihtiyacında 7/24 operasyon hattımızı arayın. Teklif, planlama ve diğer tüm konular için kurumsal adresimize yazın; talebiniz aynı gün içinde ilgili masaya ulaşır.'
+            : 'For an urgent tug requirement, call our 24/7 operations line. For quotations, planning and everything else, write to our corporate address; your enquiry reaches the right desk the same day.'
         }
-        meta={[
-          { term: ui.emergencyLine[locale], value: site.contact.phone247 },
-          { term: locale === 'tr' ? 'Ofis' : 'Office', value: `${site.address.district} / ${site.address.city}` },
-        ]}
         image="turkish-port"
       />
 
@@ -171,23 +167,23 @@ export function ContactPage({ locale }: { locale: Locale }) {
           />
           <div className="mt-12 grid gap-3 sm:grid-cols-2">
             <Link
-              href={href('requestCharter', locale)}
+              href={href('serviceRequest', locale)}
               className="group flex items-center justify-between gap-6 bg-white px-7 py-6 text-navy-950 transition-colors hover:bg-navy-100"
             >
               <span>
-                <span className="block text-lg font-semibold">{ui.requestCharter[locale]}</span>
+                <span className="block text-lg font-semibold">{ui.requestQuote[locale]}</span>
                 <span className="mt-1 block text-sm text-navy-950/60">
-                  {locale === 'tr' ? 'Yük · liman · laycan' : 'Cargo · ports · laycan'}
+                  {locale === 'tr' ? 'Operasyon · gemi · tarih' : 'Operation · vessel · dates'}
                 </span>
               </span>
               <Arrow className="shrink-0 transition-transform duration-300 group-hover:translate-x-1.5" />
             </Link>
             <Link
-              href={href('marineAssistance', locale)}
+              href={href('emergencyRequest', locale)}
               className="group flex items-center justify-between gap-6 bg-signal px-7 py-6 text-navy-950 transition-colors hover:bg-signal-dark hover:text-white"
             >
               <span>
-                <span className="block text-lg font-semibold">{ui.marineAssistance[locale]}</span>
+                <span className="block text-lg font-semibold">{ui.emergencyRequest[locale]}</span>
                 <span className="mt-1 block text-sm opacity-70">
                   {locale === 'tr' ? 'Gemi · pozisyon · durum' : 'Vessel · position · condition'}
                 </span>

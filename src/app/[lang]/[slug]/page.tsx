@@ -4,7 +4,7 @@ import { PageHero } from '@/components/PageHero'
 import { Blocks } from '@/components/Blocks'
 import { CtaBand } from '@/components/CtaBand'
 import { ContactPage } from '@/components/ContactPage'
-import { CharterRequestPage, MarineAssistanceRequestPage } from '@/components/RequestPages'
+import { QuoteRequestPage, EmergencyRequestPage } from '@/components/RequestPages'
 import { CreditsPage } from '@/components/CreditsPage'
 import { contentPages } from '@/content/pages'
 import { locales, type Locale } from '@/content/site'
@@ -56,14 +56,14 @@ export default async function Page({
   const { locale, key } = resolved
 
   if (key === 'contact') return <><JsonLd data={breadcrumbSchema(key, locale)} /><ContactPage locale={locale} /></>
-  if (key === 'requestCharter') return <><JsonLd data={breadcrumbSchema(key, locale)} /><CharterRequestPage locale={locale} /></>
-  if (key === 'marineAssistance') return <><JsonLd data={breadcrumbSchema(key, locale)} /><MarineAssistanceRequestPage locale={locale} /></>
+  if (key === 'serviceRequest') return <><JsonLd data={breadcrumbSchema(key, locale)} /><QuoteRequestPage locale={locale} /></>
+  if (key === 'emergencyRequest') return <><JsonLd data={breadcrumbSchema(key, locale)} /><EmergencyRequestPage locale={locale} /></>
   if (key === 'credits') return <><JsonLd data={breadcrumbSchema(key, locale)} /><CreditsPage locale={locale} /></>
 
   const content = contentPages[key]
   if (!content) notFound()
 
-  const isService = services.some((s) => s.key === key) || key === 'towage' || key === 'escortTowage'
+  const isService = services.some((s) => s.key === key) || key === 'marineServices'
   const faqBlock = content.blocks.find((b) => b.type === 'faq')
 
   const schemas: object[] = [breadcrumbSchema(key, locale)]

@@ -15,31 +15,31 @@ export function Footer({ locale }: { locale: Locale }) {
       <div className="border-b border-white/10">
         <div className="mx-auto grid max-w-[110rem] gap-px px-6 sm:px-8 lg:grid-cols-2 lg:px-12">
           <Link
-            href={href('requestCharter', locale)}
+            href={href('serviceRequest', locale)}
             className="group flex items-center justify-between gap-6 border-b border-white/10 py-12 lg:border-b-0 lg:border-r lg:pr-12"
           >
             <span>
               <span className="eyebrow text-navy-300">01</span>
               <span className="mt-2 block text-2xl font-semibold tracking-tight sm:text-3xl">
-                {ui.requestCharter[locale]}
+                {ui.requestQuote[locale]}
               </span>
               <span className="mt-2 block max-w-md text-sm text-white/55">
                 {locale === 'tr'
-                  ? 'Yük, miktar, limanlar ve laycan bilgisiyle nitelikli bir teklif alın.'
-                  : 'Send cargo, quantity, ports and laycan for a qualified response.'}
+                  ? 'Operasyon türü, gemi bilgisi ve tarih ile nitelikli bir teklif alın.'
+                  : 'Send operation type, vessel details and dates for a qualified response.'}
               </span>
             </span>
             <Arrow className="h-6 w-6 shrink-0 transition-transform duration-300 group-hover:translate-x-1.5" />
           </Link>
 
           <Link
-            href={href('marineAssistance', locale)}
+            href={href('emergencyRequest', locale)}
             className="group flex items-center justify-between gap-6 py-12 lg:pl-12"
           >
             <span>
               <span className="eyebrow text-signal">02</span>
               <span className="mt-2 block text-2xl font-semibold tracking-tight sm:text-3xl">
-                {ui.marineAssistance[locale]}
+                {ui.emergencyRequest[locale]}
               </span>
               <span className="mt-2 block max-w-md text-sm text-white/55">
                 {locale === 'tr'

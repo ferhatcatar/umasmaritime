@@ -5,15 +5,15 @@ export const companyPage: PageContent = {
     eyebrow: { tr: 'Kurumsal', en: 'Company' },
     title: {
       tr: 'Denizcilik işi, sözünüzün ne kadar dayandığıyla ölçülür',
-      en: 'Shipping is measured by how well your word holds',
+      en: 'Maritime work is measured by how well your word holds',
     },
     lead: {
-      tr: 'Chartering, brokerlik, proje yükü ve deniz destek hizmetlerini tek operasyon disipliniyle yürüten bir denizcilik firmasıyız. İşimizin özü, bir tarafın taahhüdünü diğer tarafın güvenle planlayabilmesini sağlamaktır.',
-      en: 'We are a maritime company running chartering, brokerage, project cargo and marine support under one operating discipline. At the core of the work is making one party’s commitment something the other can plan around.',
+      tr: 'Refakat, yedekleme, deneme testleri, personel temini ve acil müdahale hizmetlerini tek operasyon disipliniyle yürüten bir denizcilik firmasıyız. İşimizin özü, verdiğimiz saatte doğru römorkörün doğru yerde olmasıdır.',
+      en: 'We are a maritime company running escort, towage, trials, crew supply and emergency response under one operating discipline. At the core of the work is having the right tug in the right place at the hour we promised.',
     },
-    image: 'terminal-aerial',
+    image: 'turkish-port',
   },
-  cta: 'charter',
+  cta: 'quote',
   blocks: [
     {
       type: 'prose',
@@ -22,17 +22,17 @@ export const companyPage: PageContent = {
       body: {
         tr: [
           // TODO: Sirket gecmisi netlestiginde bu paragraf gercek bilgilerle degistirilmeli.
-          'Türk limanlarında yerleşik, Karadeniz ve Akdeniz havzasında aktif, küresel pazarlarda muhabir ağı üzerinden çalışan bir denizcilik firmasıyız. Ekibimiz chartering masası, operasyon ve saha koordinasyonu olmak üzere üç ana fonksiyondan oluşur.',
-          'Aynı anda hem yük sahibinin hem armatörün diliyle konuşabilmek, bu işte teknik bir gerekliliktir. Bir tarafa verilen sözün diğer tarafta karşılığı olup olmadığını bilmeden kurulan bağlantı, sefer ortasında sorun üretir.',
+          'Marmara ve boğazlar hattında yerleşik, Türkiye kıyıları ile Karadeniz ve Akdeniz havzasında çalışan bir denizcilik firmasıyız. Ekibimiz operasyon masası, saha koordinasyonu ve personel yönetimi olmak üzere üç ana fonksiyondan oluşur.',
+          'Römorkör işi, taahhüt ile saha arasındaki mesafenin kapatılmasıdır. Bir geçişe refakat sözü verildiyse römorkörün o saatte, o pozisyonda ve o güçte olması gerekir; ara çözüm yoktur.',
           'Bu nedenle çalışma biçimimiz basittir: baştan gerçekçi konuş, yazılı kayıt tut, sorun büyümeden haber ver.',
         ],
         en: [
-          'We are a maritime company established in Turkish ports, active across the Black Sea and Mediterranean basins, and connected to global markets through correspondent partners. The team is built around three functions: the chartering desk, operations and field coordination.',
-          'Being able to speak the language of both the cargo interest and the shipowner is a technical requirement in this business. A connection made without knowing whether a promise given to one side is deliverable on the other produces problems mid-voyage.',
+          'We are a maritime company based on the Marmara and straits corridor, working along the Turkish coastline and across the Black Sea and Mediterranean basins. The team is built around three functions: the operations desk, field coordination and crew management.',
+          'Tug work is about closing the distance between a promise and the field. If an escort has been committed for a transit, the tug must be there at that hour, in that position, with that pull. There is no partial version.',
           'So our way of working is simple: be realistic from the start, keep everything on the record, and raise a problem before it grows.',
         ],
       },
-      photo: 'turkish-port',
+      photo: 'turkish-terminal',
     },
     {
       type: 'grid',
@@ -81,31 +81,31 @@ export const companyPage: PageContent = {
       title: { tr: 'Hangi işi hangi disiplinle yürütüyoruz', en: 'The discipline behind each service line' },
       items: [
         {
-          term: { tr: 'Chartering masası', en: 'Chartering desk' },
+          term: { tr: 'Refakat ve çekme', en: 'Escort and towage' },
           value: {
-            tr: 'Piyasa takibi, tonaj araştırması, teklif/pazarlık yönetimi ve recap hazırlığı.',
-            en: 'Market tracking, tonnage search, offer and negotiation management, recap preparation.',
+            tr: 'Geçiş planlaması, bollard pull hesabı, halat donanımı, tow survey ve sefer takibi.',
+            en: 'Transit planning, bollard pull calculation, towline rigging, tow survey and voyage monitoring.',
           },
         },
         {
-          term: { tr: 'Operasyon', en: 'Operations' },
+          term: { tr: 'Deneme testleri', en: 'Trials and testing' },
           value: {
-            tr: 'Yükleme/tahliye takibi, acente koordinasyonu, evrak akışı, laytime hesabı ve raporlama.',
-            en: 'Load and discharge follow-up, agency coordination, documentation, laytime calculation and reporting.',
+            tr: 'Bollard pull test düzeneği, ölçüm, gemi deneme seferi organizasyonu ve klas katılımı.',
+            en: 'Bollard pull test set-up, measurement, sea trial organisation and class attendance.',
           },
         },
         {
-          term: { tr: 'Proje ve ağır yük', en: 'Project and heavy lift' },
+          term: { tr: 'Personel', en: 'Crewing' },
           value: {
-            tr: 'Yük etüdü, yöntem seçimi, sabitleme planı ve çok bacaklı sevkiyat koordinasyonu.',
-            en: 'Cargo survey, method selection, securing plan and multi-leg shipment coordination.',
+            tr: 'Belge doğrulama, STCW uyumu, vardiya planlama ve yedekleme.',
+            en: 'Certificate verification, STCW compliance, watch planning and cover.',
           },
         },
         {
-          term: { tr: 'Deniz destek koordinasyonu', en: 'Marine support coordination' },
+          term: { tr: 'Acil müdahale koordinasyonu', en: 'Emergency coordination' },
           value: {
-            tr: 'Römorkör tedariki, saha koordinasyonu, liman otoritesi ve acente iletişimi, 7/24 nöbet.',
-            en: 'Tug sourcing, on-scene coordination, port authority and agency liaison, 24/7 duty cover.',
+            tr: 'Kaynak yönlendirme, liman otoritesi ve acente iletişimi, 7/24 nöbet.',
+            en: 'Mobilisation, port authority and agency liaison, 24/7 duty cover.',
           },
         },
       ],
@@ -114,8 +114,8 @@ export const companyPage: PageContent = {
       type: 'callout',
       title: { tr: 'Rolümüz konusunda şeffaflık', en: 'Transparency about our role' },
       body: {
-        tr: 'Hangi işte aracı, hangi işte operasyon koordinatörü olarak hareket ettiğimizi baştan yazılı olarak belirtiriz. Sahip olmadığımız bir filoyu ya da üstlenmediğimiz bir sıfatı ima etmeyiz.',
-        en: 'We state in writing, at the outset, where we act as intermediary and where as operational coordinator. We do not imply a fleet we do not own or a capacity we have not assumed.',
+        tr: 'Hangi işte doğrudan operasyonu yürüttüğümüzü, hangi işte koordinasyon sağladığımızı baştan yazılı olarak belirtiriz. Sahip olmadığımız bir filoyu ya da üstlenmediğimiz bir sıfatı ima etmeyiz; kurtarma (salvage) hizmeti vermiyoruz.',
+        en: 'We state in writing, at the outset, where we run the operation directly and where we provide coordination. We do not imply a fleet we do not own or a capacity we have not assumed, and we do not provide salvage services.',
       },
     },
     {

@@ -26,96 +26,90 @@ export type FieldGroup = {
 }
 
 /* -------------------------------------------------------------------------
-   A. REQUEST A CHARTER  (Rapor 10.A)
+   A. TEKLIF TALEBI - refakat, yedekleme, test, personel
    ------------------------------------------------------------------------- */
-export const charterForm: FieldGroup[] = [
+export const quoteForm: FieldGroup[] = [
   {
-    title: { tr: 'Yük bilgileri', en: 'Cargo details' },
+    title: { tr: 'Operasyon bilgileri', en: 'Operation details' },
     description: {
-      tr: 'Tonaj araştırmasına başlayabilmemiz için gereken asgari bilgi budur.',
-      en: 'This is the minimum we need to start the tonnage search.',
+      tr: 'Uygun römorkörü ve planı belirleyebilmemiz için gereken asgari bilgi budur.',
+      en: 'This is the minimum we need to identify the right tug and build the plan.',
     },
     fields: [
       {
-        name: 'cargoType',
-        label: { tr: 'Yük tipi', en: 'Cargo type' },
+        name: 'serviceType',
+        label: { tr: 'Talep edilen hizmet', en: 'Service required' },
+        type: 'select',
+        required: true,
+        span: 6,
+        options: [
+          { value: 'escort', label: { tr: 'Refakat (escort)', en: 'Escort towage' } },
+          { value: 'towage', label: { tr: 'Yedekleme / çekme', en: 'Towage' } },
+          { value: 'bollard-pull', label: { tr: 'Bollard pull testi', en: 'Bollard pull test' } },
+          { value: 'sea-trial', label: { tr: 'Gemi deneme seferi', en: 'Sea trial' } },
+          { value: 'standby', label: { tr: 'Standby / hazır bekleme', en: 'Standby' } },
+          { value: 'crew', label: { tr: 'Personel temini', en: 'Crew supply' } },
+          { value: 'other', label: { tr: 'Diğer', en: 'Other' } },
+        ],
+      },
+      {
+        name: 'area',
+        label: { tr: 'Operasyon bölgesi / liman', en: 'Area of operation / port' },
         type: 'text',
         required: true,
         span: 6,
-        placeholder: { tr: 'Örn. sıcak haddelenmiş rulo sac', en: 'e.g. hot rolled steel coils' },
+        placeholder: { tr: 'Örn. İstanbul Boğazı, Tuzla tersaneler bölgesi', en: 'e.g. Istanbul Strait, Tuzla shipyard area' },
       },
       {
-        name: 'quantity',
-        label: { tr: 'Miktar', en: 'Quantity' },
+        name: 'vesselName',
+        label: { tr: 'Gemi / ünite adı', en: 'Vessel or unit name' },
         type: 'text',
-        required: true,
         span: 6,
-        placeholder: { tr: 'Örn. 12.000 MT +/- %10', en: 'e.g. 12,000 MT +/- 10%' },
-      },
-      {
-        name: 'loadingPort',
-        label: { tr: 'Yükleme limanı', en: 'Loading port' },
-        type: 'text',
-        required: true,
-        span: 6,
-        placeholder: { tr: 'Liman / ülke', en: 'Port / country' },
-      },
-      {
-        name: 'dischargePort',
-        label: { tr: 'Tahliye limanı', en: 'Discharge port' },
-        type: 'text',
-        required: true,
-        span: 6,
-        placeholder: { tr: 'Liman / ülke', en: 'Port / country' },
-      },
-      {
-        name: 'laycanFrom',
-        label: { tr: 'Laycan başlangıcı', en: 'Laycan from' },
-        type: 'date',
-        required: true,
-        span: 6,
-      },
-      {
-        name: 'laycanTo',
-        label: { tr: 'Laycan bitişi', en: 'Laycan to' },
-        type: 'date',
-        required: true,
-        span: 6,
-      },
-      {
-        name: 'dimensions',
-        label: { tr: 'Yük ölçüleri / özel gereklilikler', en: 'Cargo dimensions / special requirements' },
-        type: 'textarea',
-        span: 12,
-        hint: {
-          tr: 'Gabari dışı parça, ağırlık merkezi, ambalaj biçimi veya elleçleme kısıtı varsa belirtiniz.',
-          en: 'Note any out-of-gauge pieces, centre of gravity, packing or handling restrictions.',
-        },
+        placeholder: { tr: 'Biliniyorsa', en: 'If known' },
       },
       {
         name: 'vesselType',
-        label: { tr: 'Tercih edilen gemi tipi', en: 'Preferred vessel type' },
-        type: 'select',
+        label: { tr: 'Gemi / ünite tipi', en: 'Vessel or unit type' },
+        type: 'text',
         span: 6,
-        options: [
-          { value: 'no-preference', label: { tr: 'Tercih yok', en: 'No preference' } },
-          { value: 'coaster', label: { tr: 'Coaster (1.500–6.000 DWT)', en: 'Coaster (1,500–6,000 DWT)' } },
-          { value: 'handysize', label: { tr: 'Handysize (10.000–35.000 DWT)', en: 'Handysize (10,000–35,000 DWT)' } },
-          { value: 'supramax', label: { tr: 'Handymax / Supramax', en: 'Handymax / Supramax' } },
-          { value: 'mpp', label: { tr: 'MPP / Heavy Lift', en: 'MPP / Heavy Lift' } },
-        ],
+        placeholder: { tr: 'Örn. tanker, mavna, ponton, yüzer vinç', en: 'e.g. tanker, barge, pontoon, floating crane' },
       },
       {
-        name: 'charterType',
-        label: { tr: 'Charter tipi', en: 'Charter type' },
-        type: 'select',
+        name: 'dimensions',
+        label: { tr: 'LOA / Beam / Draft', en: 'LOA / Beam / Draft' },
+        type: 'text',
         span: 6,
-        options: [
-          { value: 'voyage', label: { tr: 'Voyage Charter', en: 'Voyage Charter' } },
-          { value: 'time', label: { tr: 'Time Charter', en: 'Time Charter' } },
-          { value: 'coa', label: { tr: 'Contract of Affreightment', en: 'Contract of Affreightment' } },
-          { value: 'undecided', label: { tr: 'Belirsiz / tavsiye bekliyorum', en: 'Undecided / open to advice' } },
-        ],
+        placeholder: { tr: 'Örn. 180 m / 28 m / 9,5 m', en: 'e.g. 180 m / 28 m / 9.5 m' },
+      },
+      {
+        name: 'gtDwt',
+        label: { tr: 'GT / DWT', en: 'GT / DWT' },
+        type: 'text',
+        span: 6,
+      },
+      {
+        name: 'startDate',
+        label: { tr: 'Planlanan tarih', en: 'Planned date' },
+        type: 'date',
+        required: true,
+        span: 6,
+      },
+      {
+        name: 'duration',
+        label: { tr: 'Tahmini süre', en: 'Estimated duration' },
+        type: 'text',
+        span: 6,
+        placeholder: { tr: 'Örn. tek geçiş, 3 gün, 2 hafta', en: 'e.g. single transit, 3 days, 2 weeks' },
+      },
+      {
+        name: 'scope',
+        label: { tr: 'Operasyonun kapsamı', en: 'Scope of the operation' },
+        type: 'textarea',
+        span: 12,
+        hint: {
+          tr: 'Çekme ise başlangıç ve varış noktası; refakat ise geçiş güzergâhı; test ise kapsam; personel ise görev ve vardiya düzeni.',
+          en: 'For a tow: origin and destination. For escort: the transit route. For testing: the scope. For crew: rank and watch pattern.',
+        },
       },
     ],
   },
@@ -128,8 +122,8 @@ export const charterForm: FieldGroup[] = [
         type: 'textarea',
         span: 12,
         placeholder: {
-          tr: 'Tekrarlayan sevkiyat, bütçe beklentisi, önceki fixture bilgisi vb.',
-          en: 'Repeat business, budget expectation, previous fixture details, etc.',
+          tr: 'Tekrarlayan iş, klas/sörveyör gereksinimi, özel ekipman ihtiyacı vb.',
+          en: 'Repeat business, class or surveyor requirements, special equipment needs, etc.',
         },
       },
     ],
@@ -141,20 +135,15 @@ export const charterForm: FieldGroup[] = [
       { name: 'company', label: { tr: 'Şirket', en: 'Company' }, type: 'text', required: true, span: 6 },
       { name: 'email', label: { tr: 'E-posta', en: 'Email' }, type: 'email', required: true, span: 6 },
       { name: 'phone', label: { tr: 'Telefon', en: 'Phone' }, type: 'tel', required: true, span: 6 },
-      {
-        name: 'country',
-        label: { tr: 'Ülke', en: 'Country' },
-        type: 'text',
-        span: 6,
-      },
+      { name: 'country', label: { tr: 'Ülke', en: 'Country' }, type: 'text', span: 6 },
     ],
   },
 ]
 
 /* -------------------------------------------------------------------------
-   B. MARINE ASSISTANCE REQUEST  (Rapor 10.B)
+   B. ACIL MUDAHALE TALEBI
    ------------------------------------------------------------------------- */
-export const assistanceForm: FieldGroup[] = [
+export const emergencyForm: FieldGroup[] = [
   {
     title: { tr: 'Gemi bilgileri', en: 'Vessel details' },
     description: {
@@ -208,12 +197,11 @@ export const assistanceForm: FieldGroup[] = [
         required: true,
         span: 6,
         options: [
-          { value: 'harbour-towage', label: { tr: 'Liman yedekleme', en: 'Harbour towage' } },
+          { value: 'emergency-tow', label: { tr: 'Acil çekme / emniyetli bölgeye götürme', en: 'Emergency tow / move to safety' } },
           { value: 'sea-towage', label: { tr: 'Açık deniz yedekleme', en: 'Sea towage' } },
           { value: 'escort', label: { tr: 'Refakat (escort)', en: 'Escort towage' } },
           { value: 'standby', label: { tr: 'Standby / hazır bekleme', en: 'Standby' } },
-          { value: 'assistance', label: { tr: 'Deniz desteği / acil müdahale', en: 'Marine assistance / emergency' } },
-          { value: 'salvage', label: { tr: 'Kurtarma', en: 'Salvage' } },
+          { value: 'reconnect', label: { tr: 'Kopan çekme halatının yeniden bağlanması', en: 'Reconnecting a parted tow' } },
           { value: 'other', label: { tr: 'Diğer', en: 'Other' } },
         ],
       },

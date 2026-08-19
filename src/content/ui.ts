@@ -13,10 +13,10 @@ export const ui = {
   allServices: { tr: 'Tüm hizmetler', en: 'All services' },
   language: { tr: 'Dil', en: 'Language' },
 
-  requestCharter: { tr: 'Charter Talebi Gönder', en: 'Request a Charter' },
-  requestCharterShort: { tr: 'Charter Talebi', en: 'Request a Charter' },
-  marineAssistance: { tr: 'Deniz Destek Talebi', en: 'Marine Assistance' },
-  marineAssistanceShort: { tr: 'Deniz Desteği', en: 'Marine Assistance' },
+  requestQuote: { tr: 'Teklif Talebi Gönder', en: 'Request a Quote' },
+  requestQuoteShort: { tr: 'Teklif Talebi', en: 'Request a Quote' },
+  emergencyRequest: { tr: 'Acil Müdahale Talebi', en: 'Emergency Request' },
+  emergencyRequestShort: { tr: 'Acil Müdahale', en: 'Emergency' },
   contactUs: { tr: 'Bize ulaşın', en: 'Contact us' },
   learnMore: { tr: 'Detaylar', en: 'Learn more' },
   readMore: { tr: 'Devamını oku', en: 'Read more' },
@@ -24,8 +24,8 @@ export const ui = {
 
   emergencyLine: { tr: '7/24 Operasyon Hattı', en: '24/7 Operations Line' },
   emergencyNote: {
-    tr: 'Acil deniz desteği ve operasyonel talepler için gün ve saat fark etmeksizin ulaşabilirsiniz.',
-    en: 'Reachable at any hour for urgent marine assistance and operational requests.',
+    tr: 'Acil römorkör ihtiyacı ve operasyonel talepler için gün ve saat fark etmeksizin ulaşabilirsiniz.',
+    en: 'Reachable at any hour for urgent tug requirements and operational requests.',
   },
 
   phone: { tr: 'Telefon', en: 'Phone' },

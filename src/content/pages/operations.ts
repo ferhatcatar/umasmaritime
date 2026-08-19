@@ -8,12 +8,12 @@ export const operationsPage: PageContent = {
       en: 'There is a field record behind the work we describe',
     },
     lead: {
-      tr: 'Bu sayfa referans listesi değil, operasyon kaydıdır. Her giriş gerçek bir sefere, yedeklemeye veya proje sevkiyatına aittir; ne yapıldığı ve hangi kararın neden alındığı kısaca anlatılır.',
-      en: 'This page is not a reference list but an operational record. Each entry belongs to a real voyage, tow or project shipment, with a short note on what was done and why.',
+      tr: 'Bu sayfa referans listesi değil, operasyon kaydıdır. Her giriş gerçek bir refakat geçişine, çekme seferine veya deneme testine aittir; ne yapıldığı ve hangi kararın neden alındığı kısaca anlatılır.',
+      en: 'This page is not a reference list but an operational record. Each entry belongs to a real escort transit, tow voyage or trial, with a short note on what was done and why.',
     },
     image: 'quay-aerial',
   },
-  cta: 'charter',
+  cta: 'quote',
   blocks: [
     {
       type: 'callout',
@@ -37,18 +37,18 @@ export const operationsPage: PageContent = {
         },
         {
           code: '02',
-          title: { tr: 'Yük ve miktar', en: 'Cargo and quantity' },
-          body: { tr: 'Yük tipi, ambalaj biçimi ve taşınan miktar.', en: 'Cargo type, packing and quantity carried.' },
+          title: { tr: 'Operasyon türü', en: 'Type of operation' },
+          body: { tr: 'Refakat, çekme, deneme testi, standby veya acil müdahale.', en: 'Escort, tow, trial, standby or emergency response.' },
         },
         {
           code: '03',
-          title: { tr: 'Gemi tipi', en: 'Vessel type' },
-          body: { tr: 'Segment ve tonaj; kreynli/kreynsiz ayrımı.', en: 'Segment and tonnage; geared or gearless.' },
+          title: { tr: 'Gemi ve römorkör', en: 'Vessel and tug' },
+          body: { tr: 'Çekilen veya refakat edilen ünite ile kullanılan çekme gücü.', en: 'The unit towed or escorted, and the bollard pull deployed.' },
         },
         {
           code: '04',
           title: { tr: 'Zorluk', en: 'The difficulty' },
-          body: { tr: 'Operasyonu zorlaştıran unsur: draft, hava, gabari, süre baskısı.', en: 'What made it hard: draft, weather, clearance, time pressure.' },
+          body: { tr: 'Operasyonu zorlaştıran unsur: akıntı, hava, trafik, süre baskısı.', en: 'What made it hard: current, weather, traffic, time pressure.' },
         },
         {
           code: '05',
@@ -72,13 +72,6 @@ export const operationsPage: PageContent = {
       },
       items: [
         {
-          image: 'bulk-carrier-silos',
-          caption: {
-            tr: 'Dökme yük seferi — yükleme limanı ve terminal koordinasyonu',
-            en: 'Dry bulk voyage — load port and terminal coordination',
-          },
-        },
-        {
           image: 'vessel-with-tug',
           caption: {
             tr: 'Refakatli geçiş — römorkör pozisyonu ve iletişim planı',
@@ -86,10 +79,17 @@ export const operationsPage: PageContent = {
           },
         },
         {
-          image: 'project-blades-sea',
+          image: 'barge-tow',
           caption: {
-            tr: 'Proje sevkiyatı — gabari dışı yükün deniz bacağı',
-            en: 'Project shipment — the sea leg of an out-of-gauge cargo',
+            tr: 'Çekme seferi — halat donanımı ve hava penceresi planlaması',
+            en: 'Tow voyage — towline rigging and weather window planning',
+          },
+        },
+        {
+          image: 'assistance-at-sea',
+          caption: {
+            tr: 'Acil müdahale — sahada durum değerlendirmesi ve bağlantı',
+            en: 'Emergency response — on-scene assessment and connection',
           },
         },
       ],
@@ -97,7 +97,7 @@ export const operationsPage: PageContent = {
     {
       type: 'related',
       title: { tr: 'İlgili sayfalar', en: 'Related pages' },
-      keys: ['company', 'cargoes', 'operatingAreas'],
+      keys: ['company', 'marineServices', 'operatingAreas'],
     },
   ],
 }

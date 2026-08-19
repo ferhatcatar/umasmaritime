@@ -1,60 +1,50 @@
 import { Container, Section, Photo } from './ui'
 import { PageHero } from './PageHero'
 import { RequestForm } from './forms/RequestForm'
-import { submitCharterRequest, submitAssistanceRequest } from '@/lib/actions'
-import { charterForm, assistanceForm } from '@/lib/requests'
+import { submitQuoteRequest, submitEmergencyRequest } from '@/lib/actions'
+import { quoteForm, emergencyForm } from '@/lib/requests'
 import { site, type Locale } from '@/content/site'
 import { ui } from '@/content/ui'
 
-export function CharterRequestPage({ locale }: { locale: Locale }) {
+export function QuoteRequestPage({ locale }: { locale: Locale }) {
   return (
     <>
       <PageHero
         locale={locale}
-        pageKey="requestCharter"
+        pageKey="serviceRequest"
         eyebrow={locale === 'tr' ? 'Talep formu' : 'Request form'}
         title={
           locale === 'tr'
-            ? 'Yükünüzü anlatın, tonaj alternatiflerini birlikte değerlendirelim'
-            : 'Tell us about your cargo and we will work through the tonnage options'
+            ? 'Operasyonunuzu anlatın, uygun römorkörü birlikte belirleyelim'
+            : 'Tell us about the operation and we will work out the right tug together'
         }
         lead={
           locale === 'tr'
-            ? 'Aşağıdaki bilgiler, gerçekçi bir değerlendirme yapabilmemiz için gereken asgari çerçevedir. Eksik alan varsa yine gönderin — tamamlayıcı soruları biz sorarız.'
+            ? 'Aşağıdaki bilgiler gerçekçi bir değerlendirme yapabilmemiz için gereken asgari çerçevedir. Eksik alan varsa yine gönderin — tamamlayıcı soruları biz sorarız.'
             : 'The fields below are the minimum frame we need for a realistic assessment. If something is missing, send it anyway — we will come back with the follow-up questions.'
         }
+        image="barge-tow"
         meta={[
-          {
-            term: { tr: 'İlk dönüş', en: 'First response' }[locale] as string,
-            value: locale === 'tr' ? 'Aynı iş günü' : 'Same working day',
-          },
-          {
-            term: locale === 'tr' ? 'Tonaj alternatifi' : 'Tonnage options',
-            value: locale === 'tr' ? '24–48 saat' : '24–48 hours',
-          },
-          {
-            term: locale === 'tr' ? 'Doğrudan e-posta' : 'Direct email',
-            value: site.contact.email,
-          },
+          { term: locale === 'tr' ? 'İlk dönüş' : 'First response', value: locale === 'tr' ? 'Aynı iş günü' : 'Same working day' },
+          { term: locale === 'tr' ? 'Teklif' : 'Quotation', value: locale === 'tr' ? '24–48 saat' : '24–48 hours' },
+          { term: locale === 'tr' ? 'Doğrudan e-posta' : 'Direct email', value: site.contact.email },
         ]}
-        image="bulk-carrier-silos"
       />
 
       <Section tone="light">
         <Container>
           <div className="grid gap-14 lg:grid-cols-[1fr_20rem] lg:gap-20">
-            <RequestForm locale={locale} groups={charterForm} action={submitCharterRequest} />
+            <RequestForm locale={locale} groups={quoteForm} action={submitQuoteRequest} />
             <aside className="lg:sticky lg:top-32 lg:self-start">
               <SideNote
-                locale={locale}
                 title={locale === 'tr' ? 'Neden bu kadar alan var?' : 'Why so many fields?'}
                 body={
                   locale === 'tr'
-                    ? 'Ad-soyad-telefon isteyen genel bir form, size “size döneceğiz” demekten başka bir şey üretmez. Yük, liman ve laycan bilindiğinde ilk cevabımız tahmin değil, değerlendirme olur.'
-                    : 'A generic name-and-phone form produces nothing but “we will get back to you”. With cargo, ports and laycan in hand, our first reply is an assessment rather than a guess.'
+                    ? 'Ad-soyad-telefon isteyen genel bir form, size “size döneceğiz” demekten başka bir şey üretmez. Gemi boyutu, bölge ve tarih bilindiğinde ilk cevabımız tahmin değil, değerlendirme olur.'
+                    : 'A generic name-and-phone form produces nothing but “we will get back to you”. With vessel dimensions, area and dates in hand, our first reply is an assessment rather than a guess.'
                 }
               />
-              <Photo image="grain-hold-arm" locale={locale} ratio="aspect-[4/3]" className="mt-8" />
+              <Photo image="vessel-with-tug" locale={locale} ratio="aspect-[4/3]" className="mt-8" />
             </aside>
           </div>
         </Container>
@@ -63,28 +53,28 @@ export function CharterRequestPage({ locale }: { locale: Locale }) {
   )
 }
 
-export function MarineAssistanceRequestPage({ locale }: { locale: Locale }) {
+export function EmergencyRequestPage({ locale }: { locale: Locale }) {
   return (
     <>
       <PageHero
         locale={locale}
-        pageKey="marineAssistance"
+        pageKey="emergencyRequest"
         eyebrow={ui.emergencyLine[locale]}
         title={
           locale === 'tr'
-            ? 'Deniz destek talebi — durumu paylaşın, değerlendirmeye başlayalım'
-            : 'Marine assistance request — share the situation and we will start assessing'
+            ? 'Acil müdahale talebi — durumu paylaşın, değerlendirmeye başlayalım'
+            : 'Emergency request — share the situation and we will start assessing'
         }
         lead={
           locale === 'tr'
             ? 'Acil bir durum varsa önce telefonla arayın; formu sonra doldurabilirsiniz. Dakikalar sonradan telafi edilemeyen tek kaynaktır.'
             : 'If the situation is urgent, call first and complete the form afterwards. Minutes are the one resource that cannot be recovered later.'
         }
+        image="port-night"
         meta={[
           { term: ui.emergencyLine[locale], value: site.contact.phone247 },
           { term: locale === 'tr' ? 'E-posta' : 'Email', value: site.contact.email },
         ]}
-        image="port-night"
       />
 
       {/* Acil arama seridi - form doldurmadan once telefon */}
@@ -111,13 +101,12 @@ export function MarineAssistanceRequestPage({ locale }: { locale: Locale }) {
           <div className="grid gap-14 lg:grid-cols-[1fr_20rem] lg:gap-20">
             <RequestForm
               locale={locale}
-              groups={assistanceForm}
-              action={submitAssistanceRequest}
+              groups={emergencyForm}
+              action={submitEmergencyRequest}
               accent="signal"
             />
             <aside className="lg:sticky lg:top-32 lg:self-start">
               <SideNote
-                locale={locale}
                 title={locale === 'tr' ? 'Bilgi eksikse bekletmeyin' : 'Do not hold back on missing detail'}
                 body={
                   locale === 'tr'
@@ -126,13 +115,12 @@ export function MarineAssistanceRequestPage({ locale }: { locale: Locale }) {
                 }
               />
               <SideNote
-                locale={locale}
                 className="mt-6"
                 title={locale === 'tr' ? 'Ekleyebilecekleriniz' : 'Useful attachments'}
                 body={
                   locale === 'tr'
-                    ? 'AIS ekran görüntüsü, genel yerleşim planı, hasar fotoğrafı, sörvey raporu veya liman otoritesi yazışması.'
-                    : 'An AIS screenshot, general arrangement plan, damage photographs, a survey report or port authority correspondence.'
+                    ? 'AIS ekran görüntüsü, genel yerleşim planı, hasar fotoğrafı veya liman otoritesi yazışması.'
+                    : 'An AIS screenshot, general arrangement plan, damage photographs or port authority correspondence.'
                 }
               />
             </aside>
@@ -144,12 +132,10 @@ export function MarineAssistanceRequestPage({ locale }: { locale: Locale }) {
 }
 
 function SideNote({
-  locale,
   title,
   body,
   className = '',
 }: {
-  locale: Locale
   title: string
   body: string
   className?: string

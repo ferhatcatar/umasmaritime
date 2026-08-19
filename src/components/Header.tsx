@@ -99,7 +99,7 @@ export function Header({ locale }: { locale: Locale }) {
               </button>
 
               {servicesOpen && (
-                <div className="absolute top-full left-0 w-[42rem] pt-2">
+                <div className="absolute top-full left-0 w-[46rem] pt-2">
                   <div className="grid grid-cols-2 gap-px border border-navy-950/10 bg-navy-950/10 shadow-2xl shadow-navy-950/10">
                     {serviceLinks.map((key) => {
                       const blurb = blurbFor(key, locale)
@@ -133,10 +133,10 @@ export function Header({ locale }: { locale: Locale }) {
 
           <div className="flex items-center gap-3">
             <Link
-              href={href('requestCharter', locale)}
+              href={href('serviceRequest', locale)}
               className="hidden items-center gap-2 bg-navy-700 px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-navy-600 xl:inline-flex"
             >
-              {ui.requestCharterShort[locale]}
+              {ui.requestQuoteShort[locale]}
               <Arrow />
             </Link>
 
@@ -198,12 +198,12 @@ export function Header({ locale }: { locale: Locale }) {
             </ul>
 
             <div className="mt-10 grid gap-3">
-              <Link href={href('requestCharter', locale)} className="flex items-center justify-between bg-white px-5 py-4 text-navy-950">
-                <span className="font-medium">{ui.requestCharter[locale]}</span>
+              <Link href={href('serviceRequest', locale)} className="flex items-center justify-between bg-white px-5 py-4 text-navy-950">
+                <span className="font-medium">{ui.requestQuote[locale]}</span>
                 <Arrow />
               </Link>
-              <Link href={href('marineAssistance', locale)} className="flex items-center justify-between bg-signal px-5 py-4 font-semibold text-navy-950">
-                <span>{ui.marineAssistance[locale]}</span>
+              <Link href={href('emergencyRequest', locale)} className="flex items-center justify-between bg-signal px-5 py-4 font-semibold text-navy-950">
+                <span>{ui.emergencyRequest[locale]}</span>
                 <Arrow />
               </Link>
             </div>

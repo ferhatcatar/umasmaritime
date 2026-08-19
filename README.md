@@ -1,7 +1,8 @@
-# Denizcilik Web Sitesi — Chartering & Marine Services
+# UMAS Maritime — Web Sitesi
 
-Benchmark & Strateji Raporu'nda (18.08.2026) tanımlanan bilgi mimarisi, içerik modeli,
-dönüşüm yapısı ve SEO stratejisinin uygulanmış hali.
+Refakat (escort), yedekleme (towage), deneme testleri, personel temini ve acil
+müdahale hizmetleri üzerine kurulu kurumsal site. Benchmark & Strateji Raporu'ndaki
+bilgi mimarisi, içerik modeli ve SEO yaklaşımı bu konumlandırmaya uyarlanmıştır.
 
 **Stack:** Next.js 16 (App Router) · React 19 · Tailwind CSS 4 · TypeScript
 
@@ -28,6 +29,7 @@ npm run typecheck  # tip kontrolü
 | 3 | Gerçek operasyon fotoğrafları | `<Photo brief="…">` kullanılan yerler |
 | 4 | Fiilen çalışılmayan liman/bölgelerin çıkarılması | `src/content/taxonomy.ts` → `operatingAreas` |
 | 5 | Sunulmayan hizmet varsa menüden ve içerikten çıkarma | `src/lib/routes.ts` + `src/content/pages/` |
+| 5b | Kurtarma (salvage) yapılmadığı `/acil-mudahale` SSS'inde yazılı — doğrulayın | `src/content/pages/emergency.ts` |
 | 6 | Canlı alan adı | `.env` → `NEXT_PUBLIC_SITE_URL` |
 | 7 | Form e-posta teslimi | `.env` → `RESEND_API_KEY`, `REQUEST_INBOX_EMAIL` |
 | 8 | Kurumsal metinlerin şirket tarafından onayı | `src/content/pages/*.ts` |
@@ -64,9 +66,11 @@ Blok tipleri: `prose` · `grid` · `steps` · `datalist` · `callout` · `faq` �
 sitemap ve dil değiştirici bu tek haritadan üretilir.
 
 ```
-/tr/gemi-kiralama          ↔  /en/ship-chartering
-/tr/yedekleme-hizmetleri   ↔  /en/towage-services
 /tr/refakat-hizmeti        ↔  /en/escort-towage
+/tr/yedekleme-hizmetleri   ↔  /en/towage-services
+/tr/deneme-testleri        ↔  /en/sea-trials
+/tr/personel-temini        ↔  /en/crew-supply
+/tr/acil-mudahale          ↔  /en/emergency-response
 ```
 
 Yeni sayfa eklemek: `routes.ts`'e kayıt → `seo.ts`'e başlık/açıklama →
@@ -81,8 +85,8 @@ Rapor bölüm 10 uyarınca genel iletişim formu yerine iki iş odaklı form:
 
 | Form | URL (TR / EN) | Alanlar |
 |------|---------------|---------|
-| Charter Request | `/tr/charter-talebi` · `/en/request-a-charter` | Yük, miktar, limanlar, laycan, ölçüler, gemi tipi, dosya, iletişim |
-| Marine Assistance | `/tr/deniz-destek-talebi` · `/en/marine-assistance-request` | Gemi adı, IMO, pozisyon, durum, LOA/Beam/Draft, GT/DWT, aciliyet, ekler, 7/24 iletişim |
+| Teklif Talebi | `/tr/teklif-talebi` · `/en/request-a-quote` | Hizmet türü, bölge, gemi/ünite bilgisi, LOA/Beam/Draft, GT/DWT, tarih, süre, kapsam, dosya, iletişim |
+| Acil Müdahale | `/tr/acil-mudahale-talebi` · `/en/emergency-request` | Gemi adı, IMO, pozisyon, durum, LOA/Beam/Draft, GT/DWT, aciliyet, ekler, 7/24 iletişim |
 
 **Teknik:** React Server Actions (`src/lib/actions.ts`). Sunucu tarafı doğrulama,
 honeypot bot koruması, dosya eki (en fazla 3 / 8 MB), TR/EN hata mesajları.
@@ -162,7 +166,7 @@ bu adres sayfaların hiçbirinde görünmez, `site.requestInbox` içinde tutulur
 
 ## Görseller
 
-26 görsel `public/images/` altında, kayıtları `src/content/images.ts` içinde.
+12 görsel `public/images/` altında, kayıtları `src/content/images.ts` içinde.
 Her görselin genişlik/yükseklik, TR/EN alt metni, blur önizlemesi ve lisans bilgisi kayıtlı.
 
 | Nerede | Ne |
@@ -170,7 +174,7 @@ Her görselin genişlik/yükseklik, TR/EN alt metni, blur önizlemesi ve lisans 
 | Sayfa başlıkları | Koyu lacivert perde altında tam genişlik arka plan |
 | Metin blokları | Yan sütunda 4:5 dikey kadraj |
 | Foto bantları | Tam genişlik, saha notu üzerine yazılı |
-| Foto ızgaraları | Yükler ve operasyonlar sayfalarında 3–4 kare |
+| Foto ızgaraları | Operasyonlar sayfasında 3 kare |
 
 **Tümü `next/image` ile:** AVIF/WebP dönüşümü, cihaz genişliğine göre boyutlandırma,
 lazy loading, blur önizleme. Ana sayfa hero görseli `priority` ile LCP'ye öncelikli.

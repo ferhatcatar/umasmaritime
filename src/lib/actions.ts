@@ -1,7 +1,7 @@
 'use server'
 
 import { site, type Locale } from '@/content/site'
-import { charterForm, assistanceForm, MAX_FILES, MAX_TOTAL_BYTES, type FieldGroup } from '@/lib/requests'
+import { quoteForm, emergencyForm, MAX_FILES, MAX_TOTAL_BYTES, type FieldGroup } from '@/lib/requests'
 import type { FormState } from '@/lib/formState'
 
 
@@ -187,12 +187,12 @@ async function deliver(
 }
 
 async function handle(
-  kind: 'charter' | 'assistance',
+  kind: 'quote' | 'emergency',
   _prev: FormState,
   formData: FormData,
 ): Promise<FormState> {
   const locale = (formData.get('locale') === 'en' ? 'en' : 'tr') as Locale
-  const groups = kind === 'charter' ? charterForm : assistanceForm
+  const groups = kind === 'quote' ? quoteForm : emergencyForm
 
   // Bot tuzagi: gorunmez alan doluysa sessizce basarili don.
   if (formData.get('company_website')) return { status: 'success' }
@@ -206,14 +206,14 @@ async function handle(
   }
 
   const subject =
-    kind === 'charter'
-      ? `[CHARTER] ${values.cargoType} · ${values.quantity} · ${values.loadingPort} → ${values.dischargePort}`
-      : `[${values.urgency === 'emergency' ? 'ACİL' : 'ASSISTANCE'}] ${values.vesselName} (IMO ${values.imo}) · ${values.position}`
+    kind === 'quote'
+      ? `[TEKLİF] ${values.serviceType} · ${values.area} · ${values.startDate}`
+      : `[${values.urgency === 'emergency' ? 'ACİL' : 'MÜDAHALE'}] ${values.vesselName} (IMO ${values.imo}) · ${values.position}`
 
   const title =
-    kind === 'charter'
-      ? locale === 'tr' ? 'Yeni Charter Talebi' : 'New Charter Request'
-      : locale === 'tr' ? 'Yeni Deniz Destek Talebi' : 'New Marine Assistance Request'
+    kind === 'quote'
+      ? locale === 'tr' ? 'Yeni Teklif Talebi' : 'New Quote Request'
+      : locale === 'tr' ? 'Yeni Acil Müdahale Talebi' : 'New Emergency Request'
 
   const body = renderEmail(title, groups, values, locale, {
     Kaynak: `${site.url} (${locale.toUpperCase()})`,
@@ -230,10 +230,10 @@ async function handle(
   }
 }
 
-export async function submitCharterRequest(prev: FormState, formData: FormData): Promise<FormState> {
-  return handle('charter', prev, formData)
+export async function submitQuoteRequest(prev: FormState, formData: FormData): Promise<FormState> {
+  return handle('quote', prev, formData)
 }
 
-export async function submitAssistanceRequest(prev: FormState, formData: FormData): Promise<FormState> {
-  return handle('assistance', prev, formData)
+export async function submitEmergencyRequest(prev: FormState, formData: FormData): Promise<FormState> {
+  return handle('emergency', prev, formData)
 }

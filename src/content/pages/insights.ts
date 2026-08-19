@@ -4,16 +4,16 @@ export const insightsPage: PageContent = {
   hero: {
     eyebrow: { tr: 'Bilgi merkezi', en: 'Insights' },
     title: {
-      tr: 'Sözleşmenin ve piyasanın nasıl çalıştığına dair notlar',
-      en: 'Notes on how the contract and the market actually work',
+      tr: 'Operasyonun gerçekte nasıl yürüdüğüne dair notlar',
+      en: 'Notes on how the operation actually runs',
     },
     lead: {
-      tr: 'Bu bölüm pazarlama metni için değil; charter party maddeleri, laytime, yük mevzuatı ve piyasa dinamikleri hakkında işe yarar notlar içindir. Yeni içerikler operasyon deneyimimizden çıkarılarak eklenir.',
-      en: 'This section is not marketing copy. It holds working notes on charter party clauses, laytime, cargo regulation and market dynamics — added as they come out of our own operational experience.',
+      tr: 'Bu bölüm pazarlama metni için değil; bollard pull hesabı, tow survey, refakat planlaması ve personel mevzuatı hakkında işe yarar notlar içindir. Yeni içerikler operasyon deneyimimizden çıkarılarak eklenir.',
+      en: 'This section is not marketing copy. It holds working notes on bollard pull calculation, tow survey, escort planning and crewing regulation — added as they come out of our own operational experience.',
     },
     image: 'sea-dusk',
   },
-  cta: 'charter',
+  cta: 'quote',
   blocks: [
     {
       type: 'grid',
@@ -27,51 +27,51 @@ export const insightsPage: PageContent = {
       columns: 3,
       items: [
         {
-          code: 'LAY',
-          title: { tr: 'Laytime ve demuraj hesabı', en: 'Laytime and demurrage calculation' },
+          code: 'BPT',
+          title: { tr: 'Bollard pull hesabı', en: 'Bollard pull calculation' },
           body: {
-            tr: 'NOR’un geçerli sayılma koşulları, SOF okuma, istisna maddeleri ve hesabın pratikte nerede tartışmaya düştüğü.',
-            en: 'When a NOR is valid, how to read an SOF, exception clauses, and where the calculation actually gets disputed.',
+            tr: 'Gemi boyutu, yanal yüzey alanı, hava ve akıntıya göre gereken çekme gücünün belirlenmesi.',
+            en: 'Determining required pull from vessel size, windage, weather and current.',
           },
         },
         {
-          code: 'CP',
-          title: { tr: 'Charter party maddeleri', en: 'Charter party clauses' },
+          code: 'TSV',
+          title: { tr: 'Tow survey neyi kontrol eder', en: 'What a tow survey checks' },
           body: {
-            tr: 'GENCON ve NYPE üzerinden en sık müzakere edilen rider maddeleri ve bunların operasyondaki karşılığı.',
-            en: 'The rider clauses most often negotiated on GENCON and NYPE, and what each one means in operation.',
+            tr: 'Bağlantı noktaları, halat donanımı, denize elverişlilik ve yedek ekipman listesi.',
+            en: 'Connection points, towline arrangement, seaworthiness and the spare gear list.',
           },
         },
         {
-          code: 'IMS',
-          title: { tr: 'IMSBC ve dökme yük güvenliği', en: 'IMSBC and bulk cargo safety' },
+          code: 'ESC',
+          title: { tr: 'Refakat kararı ne zaman verilir', en: 'When an escort is justified' },
           body: {
-            tr: 'TML, nem içeriği, kendiliğinden ısınma ve grup sınıflandırmasının yükleme kararına etkisi.',
-            en: 'TML, moisture content, self-heating and how group classification affects the loading decision.',
+            tr: 'Geçiş tipi, gemi boyutu, yük riski ve hava koşulunun karar üzerindeki etkisi.',
+            en: 'How transit type, vessel size, cargo risk and weather feed the decision.',
           },
         },
         {
-          code: 'MKT',
-          title: { tr: 'Navlun piyasası okuma', en: 'Reading the freight market' },
+          code: 'WX',
+          title: { tr: 'Hava penceresi seçimi', en: 'Choosing a weather window' },
           body: {
-            tr: 'Endeks hareketleri, tonaj arzı ve mevsimsellik arasındaki ilişkinin küçük segmentlere yansıması.',
-            en: 'How index movements, tonnage supply and seasonality translate into the smaller segments.',
+            tr: 'Uzun mesafe çekmede rüzgâr, dalga ve görüş sınırlarının sefer başlangıcına etkisi.',
+            en: 'How wind, sea state and visibility limits set the departure decision on long tows.',
           },
         },
         {
-          code: 'PRJ',
-          title: { tr: 'Proje yükünde ön etüt', en: 'Pre-study in project cargo' },
+          code: 'TRL',
+          title: { tr: 'Deneme seferi hazırlığı', en: 'Preparing a sea trial' },
           body: {
-            tr: 'Sipariş aşamasında yapılan sevkiyat etüdünün toplam maliyete etkisi ve etütte sorulması gereken sorular.',
-            en: 'What a transport study at order stage does to total cost, and the questions it needs to ask.',
+            tr: 'Saha seçimi, ölçüm ekipmanı, katılımcılar ve raporlanacak kalemler.',
+            en: 'Area selection, measurement equipment, attendees and the items to be reported.',
           },
         },
         {
-          code: 'TOW',
-          title: { tr: 'Yedekleme planlaması', en: 'Towage planning' },
+          code: 'CRW',
+          title: { tr: 'STCW ve belge takibi', en: 'STCW and certificate tracking' },
           body: {
-            tr: 'Bollard pull hesabı, hava penceresi seçimi ve tow survey sürecinin pratik adımları.',
-            en: 'Bollard pull calculation, choosing a weather window and the practical steps of a tow survey.',
+            tr: 'Yeterlik belgeleri, sağlık raporu ve bayrak devleti onaylarının geçerlilik yönetimi.',
+            en: 'Managing validity of competency certificates, medicals and flag state endorsements.',
           },
         },
       ],
@@ -80,8 +80,8 @@ export const insightsPage: PageContent = {
       type: 'callout',
       title: { tr: 'Bir konuda görüş mü gerekiyor?', en: 'Need a view on something specific?' },
       body: {
-        tr: 'Bir madde, bir hesap ya da bir liman kısıtı hakkında hızlı bir değerlendirme gerekiyorsa yazın. Ticari bir talep olmasa da sorunuza cevap veririz.',
-        en: 'If you need a quick read on a clause, a calculation or a port restriction, write to us. We will answer even where there is no commercial enquiry behind it.',
+        tr: 'Bir hesap, bir geçiş kısıtı ya da bir belge sorusu için hızlı değerlendirme gerekiyorsa yazın. Ticari bir talep olmasa da sorunuza cevap veririz.',
+        en: 'If you need a quick read on a calculation, a transit restriction or a certification question, write to us. We will answer even where there is no commercial enquiry behind it.',
       },
     },
     {
@@ -96,7 +96,7 @@ export const insightsPage: PageContent = {
     {
       type: 'related',
       title: { tr: 'İlgili sayfalar', en: 'Related pages' },
-      keys: ['chartering', 'shipbroking', 'cargoes'],
+      keys: ['escortTowage', 'towage', 'trials'],
     },
   ],
 }

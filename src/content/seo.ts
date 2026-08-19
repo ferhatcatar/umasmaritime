@@ -4,219 +4,204 @@ import type { PageKey } from '@/lib/routes'
 type SeoEntry = { title: string; description: string; keywords: string[] }
 
 /**
- * Rapor bolum 12: SEO ekseni = hizmet adi + yuk tipi + cografya.
+ * SEO ekseni: hizmet adi + operasyon tipi + cografya.
  * Basliklar 60, aciklamalar 155 karakter civarinda tutulmustur.
- * TODO: sirket adi netlestiginde basliklardaki marka soneki guncellenmeli.
  */
 export const seo: Record<PageKey, Record<Locale, SeoEntry>> = {
   home: {
     tr: {
-      title: 'Gemi Kiralama, Brokerlik ve Denizcilik Hizmetleri',
+      title: 'Römorkör Refakat, Yedekleme ve Denizcilik Hizmetleri',
       description:
-        'Türkiye merkezli gemi kiralama, gemi brokerliği, proje yükü, yedekleme ve acil deniz desteği. Karadeniz, Akdeniz ve küresel pazarlarda 7/24 operasyon.',
-      keywords: ['gemi kiralama', 'gemi brokerliği', 'chartering', 'yedekleme hizmeti', 'proje yükü taşımacılığı'],
+        'Boğaz geçişlerinde refakat, açık deniz yedekleme, bollard pull ve gemi deneme testleri, personel temini ve 7/24 acil müdahale. Marmara, Boğazlar ve Türkiye kıyıları.',
+      keywords: ['römorkör hizmeti', 'refakat römorkörü', 'yedekleme hizmeti', 'bollard pull testi', 'gemi personeli temini'],
     },
     en: {
-      title: 'International Ship Chartering & Marine Services',
+      title: 'Escort Towage, Marine Towing & Trials — UMAS Maritime',
       description:
-        'Türkiye-based ship chartering, brokerage, project cargo, towage and emergency marine assistance across the Black Sea, Mediterranean and global markets. 24/7.',
-      keywords: ['ship chartering', 'shipbroking', 'towage services', 'project cargo', 'marine services Turkey'],
+        'Escort towage on strait transits, ocean and coastal towing, bollard pull and sea trials, crew supply and 24/7 emergency response across Türkiye and the Black Sea.',
+      keywords: ['escort towage', 'towage services', 'bollard pull test', 'sea trials', 'marine crew supply'],
     },
   },
   company: {
     tr: {
       title: 'Kurumsal — Ekip, Yetkinlik ve Çalışma Biçimimiz',
       description:
-        'Kim olduğumuz, hangi işleri hangi disiplinle yürüttüğümüz ve gemi sahibi, yük sahibi ve acentelerle nasıl çalıştığımız.',
-      keywords: ['denizcilik firması', 'chartering şirketi', 'kurumsal'],
+        'Kim olduğumuz, refakat ve yedekleme işini hangi disiplinle yürüttüğümüz ve armatör, acente ve tersanelerle nasıl çalıştığımız.',
+      keywords: ['denizcilik firması', 'römorkör firması', 'kurumsal'],
     },
     en: {
       title: 'Company — Team, Capability and How We Work',
       description:
-        'Who we are, the disciplines behind each service line, and how we work with shipowners, charterers and agents.',
-      keywords: ['maritime company', 'chartering company Turkey', 'about'],
-    },
-  },
-  chartering: {
-    tr: {
-      title: 'Gemi Kiralama (Chartering) — Voyage & Time Charter',
-      description:
-        'Dökme yük, çelik, hububat ve proje yükü için voyage ve time charter çözümleri. Doğru tonaj, uygun laycan ve piyasaya oturan anlaşma.',
-      keywords: ['gemi kiralama', 'voyage charter', 'time charter', 'dökme yük kiralama', 'coaster kiralama'],
-    },
-    en: {
-      title: 'Ship Chartering — Voyage & Time Charter Solutions',
-      description:
-        'Voyage and time charter solutions for dry bulk, steel, grain and project cargo. Right tonnage, workable laycan and a fixture that holds.',
-      keywords: ['ship chartering', 'voyage charter', 'time charter', 'dry bulk chartering', 'coaster chartering'],
-    },
-  },
-  shipbroking: {
-    tr: {
-      title: 'Gemi Brokerliği — Yük-Gemi Eşleştirme ve Fixture',
-      description:
-        'Coaster’dan supramax’a tonaj ağı, pazarlık yönetimi, recap hazırlığı ve post-fixture takibi. Piyasa okumasıyla desteklenen brokerlik.',
-      keywords: ['gemi brokerliği', 'shipbroking', 'fixture', 'kuru yük brokerliği'],
-    },
-    en: {
-      title: 'Ship Brokerage — Cargo–Vessel Matching & Fixtures',
-      description:
-        'Tonnage network from coaster to supramax, negotiation management, recap preparation and post-fixture follow-up, backed by market reading.',
-      keywords: ['shipbroking', 'ship brokerage', 'dry cargo broker', 'fixture', 'post-fixture'],
-    },
-  },
-  projectCargo: {
-    tr: {
-      title: 'Proje Yükü Taşımacılığı — Ağır ve Gabari Dışı Yük',
-      description:
-        'Ağır ünite, RES bileşeni, endüstriyel makine ve gabari dışı yükler için gemi seçimi, yükleme yöntemi ve uçtan uca koordinasyon.',
-      keywords: ['proje yükü', 'ağır yük taşımacılığı', 'gabari dışı yük', 'heavy lift', 'RES yükü'],
-    },
-    en: {
-      title: 'Project Cargo — Heavy Lift & Out-of-Gauge Transport',
-      description:
-        'Vessel selection, loading method and end-to-end coordination for heavy units, wind components, industrial machinery and out-of-gauge cargo.',
-      keywords: ['project cargo', 'heavy lift shipping', 'out of gauge cargo', 'breakbulk project'],
+        'Who we are, the discipline behind our escort and towage work, and how we work with owners, agents and shipyards.',
+      keywords: ['maritime company', 'tug operator Turkey', 'about'],
     },
   },
   marineServices: {
     tr: {
-      title: 'Deniz Hizmetleri — Yedekleme, Refakat ve Deniz Desteği',
+      title: 'Deniz Hizmetleri — Refakat, Yedekleme ve Deneme Testleri',
       description:
-        'Liman yedekleme, açık deniz yedekleme, refakat, manevra desteği ve standby hizmetleri; operasyon tipine göre ayrı planlanır.',
-      keywords: ['deniz hizmetleri', 'römorkör hizmeti', 'yedekleme', 'marine services'],
+        'Refakat, açık deniz yedekleme, bollard pull testi, gemi deneme seferi, standby ve personel temini; her biri operasyon tipine göre ayrı planlanır.',
+      keywords: ['deniz hizmetleri', 'römorkör hizmeti', 'marine services', 'standby römorkör'],
     },
     en: {
-      title: 'Marine Services — Towage, Escort and Assistance',
+      title: 'Marine Services — Escort, Towage, Trials and Standby',
       description:
-        'Harbour towage, sea towage, escort, manoeuvring support and standby — each planned separately by operation type, coordinated from one desk.',
-      keywords: ['marine services', 'tug services', 'towage', 'standby vessel'],
-    },
-  },
-  towage: {
-    tr: {
-      title: 'Yedekleme Hizmetleri — Liman ve Açık Deniz Römorkörü',
-      description:
-        'Rıhtım manevrası, dar su yolu geçişi ve limanlar arası çekme operasyonlarında römorkör desteği ve saha koordinasyonu.',
-      keywords: ['yedekleme hizmetleri', 'römorkör', 'liman yedekleme', 'açık deniz yedekleme', 'sea towage'],
-    },
-    en: {
-      title: 'Towage Services — Harbour and Ocean Towage',
-      description:
-        'Tug support and on-scene coordination for berthing manoeuvres, restricted waterway transits and inter-port tows.',
-      keywords: ['towage services', 'harbour towage', 'ocean towage', 'tug boat services', 'barge tow'],
+        'Escort, ocean towage, bollard pull testing, sea trials, standby and crew supply — each planned separately by operation type.',
+      keywords: ['marine services', 'tug services', 'standby vessel', 'marine support Turkey'],
     },
   },
   escortTowage: {
     tr: {
-      title: 'Refakat Hizmeti (Escort Towage) — Kısıtlı Su Yolları',
+      title: 'Refakat Hizmeti (Escort Towage) — Boğaz Geçişleri',
       description:
-        'Boğaz geçişleri, dar kanallar ve hassas yüklerde dümen veya makine kaybı ihtimaline karşı hazır bekleyen refakat römorkörü.',
-      keywords: ['refakat hizmeti', 'escort towage', 'boğaz geçişi römorkör', 'refakat römorkörü'],
+        'Boğaz ve kanal geçişlerinde, hassas yük ve büyük boyutlu gemilerde dümen veya makine kaybına karşı hazır bekleyen refakat römorkörü.',
+      keywords: ['refakat hizmeti', 'escort towage', 'boğaz geçişi römorkör', 'refakat römorkörü', 'İstanbul Boğazı römorkör'],
     },
     en: {
-      title: 'Escort Towage — Restricted Waterway Transits',
+      title: 'Escort Towage — Strait and Canal Transits',
       description:
-        'An escort tug held in readiness for strait transits, narrow channels and sensitive cargoes, against loss of steering or propulsion.',
-      keywords: ['escort towage', 'escort tug', 'strait transit escort', 'tanker escort'],
+        'An escort tug held in readiness for strait and canal transits, sensitive cargoes and large vessels, against loss of steering or propulsion.',
+      keywords: ['escort towage', 'escort tug', 'strait transit escort', 'tanker escort', 'Bosphorus escort tug'],
     },
   },
-  salvage: {
+  towage: {
     tr: {
-      title: 'Kurtarma ve Acil Müdahale — 7/24 Deniz Desteği',
+      title: 'Yedekleme Hizmetleri — Açık Deniz Çekme ve Mavna',
       description:
-        'Karaya oturma, makine arızası ve yedeksiz kalma durumlarında durum değerlendirmesi, kaynak yönlendirme ve saha koordinasyonu.',
-      keywords: ['gemi kurtarma', 'salvage', 'acil deniz müdahalesi', 'karaya oturma'],
+        'Mavna, ponton, yüzer ekipman ve seyir kabiliyeti kısıtlı gemilerin limanlar arası çekilmesi. Tow survey, halat donanımı ve hava penceresi planlaması dahil.',
+      keywords: ['yedekleme hizmetleri', 'römorkör', 'açık deniz yedekleme', 'mavna çekme', 'ponton çekme'],
     },
     en: {
-      title: 'Salvage & Emergency Response — 24/7 Marine Assistance',
+      title: 'Towage Services — Ocean and Coastal Towing',
       description:
-        'Assessment, resource mobilisation and on-scene coordination for grounding, machinery failure and loss of propulsion. Answered around the clock.',
-      keywords: ['salvage', 'emergency response', 'marine casualty', 'refloating', 'emergency towing'],
+        'Inter-port tows of barges, pontoons, floating equipment and vessels with restricted manoeuvrability, including tow survey and weather-window planning.',
+      keywords: ['towage services', 'ocean towage', 'barge tow', 'dead ship tow', 'tug boat services'],
     },
   },
-  cargoes: {
+  trials: {
     tr: {
-      title: 'Taşıdığımız Yükler — Çelik, Hububat, Gübre, Proje',
+      title: 'Bollard Pull Testi ve Gemi Deneme Seferleri',
       description:
-        'Çelik ürünleri, hububat, gübre, kömür, mineral, çimento, makine ve proje yükü. Her yük tipinin kendi istifleme ve mevzuat gereklilikleri.',
-      keywords: ['çelik yükü', 'hububat taşımacılığı', 'gübre taşımacılığı', 'dökme yük', 'kırkambar'],
+        'Römorkörler için sertifikalandırmaya uygun bollard pull testi; gemiler için hız, dönüş dairesi, tornistan ve makine deneme seferleri.',
+      keywords: ['bollard pull testi', 'çekme gücü testi', 'gemi deneme seferi', 'sea trial', 'hız denemesi'],
     },
     en: {
-      title: 'Cargoes We Handle — Steel, Grain, Fertilizer, Project',
+      title: 'Bollard Pull Tests and Sea Trials',
       description:
-        'Steel products, grain, fertilizer, coal, minerals, cement, machinery and project cargo — each with its own stowage and regulatory requirements.',
-      keywords: ['steel cargo chartering', 'grain shipping', 'fertilizer cargo', 'dry bulk cargo', 'breakbulk'],
+        'Certification-grade bollard pull testing for tugs, and speed, turning circle, crash-stop and machinery trials for vessels.',
+      keywords: ['bollard pull test', 'sea trials', 'speed trial', 'turning circle test', 'tug performance test'],
+    },
+  },
+  crewing: {
+    tr: {
+      title: 'Gemi Personeli Temini — Kaptan, Makinist ve Tayfa',
+      description:
+        'Römorkör, hizmet teknesi ve saha operasyonları için belgeli kaptan, makinist, zabit ve tayfa temini. STCW uyumu ve belge takibi dahil.',
+      keywords: ['gemi personeli temini', 'römorkör kaptanı', 'makinist temini', 'denizci temini', 'STCW personel'],
+    },
+    en: {
+      title: 'Marine Crew Supply — Masters, Engineers and Ratings',
+      description:
+        'Certificated masters, engineers, officers and ratings for tugs, workboats and shore operations, with STCW compliance and certificate tracking.',
+      keywords: ['marine crew supply', 'tug master', 'marine manning', 'STCW crew', 'crew agency Turkey'],
+    },
+  },
+  emergency: {
+    tr: {
+      title: 'Acil Müdahale — 7/24 Römorkör ve Deniz Desteği',
+      description:
+        'Makine arızası, yedeksiz kalma ve sürüklenen demir durumlarında acil römorkör müdahalesi, emniyetli bölgeye çekme ve saha koordinasyonu.',
+      keywords: ['acil müdahale', 'acil römorkör', 'makine arızası çekme', '7/24 römorkör'],
+    },
+    en: {
+      title: 'Emergency Response — 24/7 Tug Assistance',
+      description:
+        'Urgent tug response, tow to a place of safety and on-scene coordination for machinery failure, loss of propulsion and dragging anchor.',
+      keywords: ['emergency towing', 'emergency tug', 'vessel assistance', 'dead ship tow', '24/7 marine response'],
     },
   },
   operatingAreas: {
     tr: {
-      title: 'Operasyon Bölgeleri — Türkiye, Karadeniz, Akdeniz',
+      title: 'Operasyon Bölgeleri — Marmara, Boğazlar ve Türkiye',
       description:
-        'Türk limanları, Karadeniz havzası, Doğu ve Batı Akdeniz ile muhabir ağ üzerinden küresel pazarlarda faaliyet.',
-      keywords: ['Karadeniz chartering', 'Akdeniz denizcilik', 'Türk limanları', 'operasyon bölgeleri'],
+        'İstanbul ve Çanakkale boğazları, Marmara limanları, Türkiye kıyıları ile Karadeniz ve Akdeniz havzalarında faaliyet.',
+      keywords: ['İstanbul Boğazı römorkör', 'Marmara römorkör', 'Karadeniz yedekleme', 'operasyon bölgeleri'],
     },
     en: {
-      title: 'Operating Areas — Türkiye, Black Sea, Mediterranean',
+      title: 'Operating Areas — Marmara, Turkish Straits and Beyond',
       description:
-        'Active across Turkish ports, the Black Sea basin, the Eastern and Western Mediterranean, and global markets through correspondent partners.',
-      keywords: ['Black Sea chartering', 'Mediterranean chartering', 'Turkish ports', 'short sea shipping'],
+        'Active across the Istanbul and Çanakkale straits, the Marmara ports, the Turkish coastline and the Black Sea and Mediterranean basins.',
+      keywords: ['Turkish Straits tug', 'Bosphorus towage', 'Black Sea towage', 'Marmara marine services'],
     },
   },
   operations: {
     tr: {
       title: 'Operasyonlar — Saha Kayıtları ve Vaka Anlatımları',
       description:
-        'Yürüttüğümüz sefer, yedekleme ve proje yükü operasyonlarından kısa saha kayıtları; kararlar ve sonuçlar.',
-      keywords: ['denizcilik operasyonları', 'vaka çalışması', 'proje yükü örnekleri'],
+        'Yürüttüğümüz refakat geçişleri, çekme seferleri ve deneme testlerinden kısa saha kayıtları; kararlar ve sonuçlar.',
+      keywords: ['denizcilik operasyonları', 'römorkör operasyonu', 'vaka çalışması'],
     },
     en: {
       title: 'Operations — Field Records and Case Notes',
       description:
-        'Short field records from voyages, towage jobs and project cargo operations we have run — the decisions and the outcomes.',
-      keywords: ['maritime operations', 'case study', 'project cargo examples'],
+        'Short field records from escort transits, tow voyages and trials we have run — the decisions and the outcomes.',
+      keywords: ['maritime operations', 'towage case study', 'escort operation'],
     },
   },
   insights: {
     tr: {
-      title: 'Bilgi Merkezi — Piyasa ve Operasyon Rehberleri',
+      title: 'Bilgi Merkezi — Bollard Pull, Tow Survey ve Refakat',
       description:
-        'Charter party maddeleri, laycan yönetimi, IMSBC yükümlülükleri ve piyasa dinamikleri üzerine uygulamaya dönük içerikler.',
-      keywords: ['charter party', 'laycan', 'IMSBC', 'denizcilik rehberi', 'navlun piyasası'],
+        'Bollard pull hesabı, tow survey, refakat kararı, hava penceresi seçimi ve STCW belge takibi üzerine uygulamaya dönük notlar.',
+      keywords: ['bollard pull hesabı', 'tow survey', 'refakat planlama', 'denizcilik rehberi'],
     },
     en: {
-      title: 'Insights — Market and Operational Guides',
+      title: 'Insights — Bollard Pull, Tow Survey and Escort Planning',
       description:
-        'Practical notes on charter party clauses, laycan management, IMSBC obligations and freight market dynamics.',
-      keywords: ['charter party clauses', 'laycan', 'IMSBC code', 'freight market', 'shipping guide'],
+        'Practical notes on bollard pull calculation, tow survey, escort decisions, weather windows and STCW certificate tracking.',
+      keywords: ['bollard pull calculation', 'tow survey', 'escort planning', 'towing guide'],
     },
   },
   contact: {
     tr: {
       title: 'İletişim — 7/24 Operasyon Hattı ve Talep Kanalları',
       description:
-        'Chartering ve operasyon ekiplerimize doğrudan ulaşın. Acil deniz desteği için 7/24 operasyon hattı açıktır.',
-      keywords: ['denizcilik iletişim', '7/24 operasyon hattı', 'chartering iletişim'],
+        'Operasyon ekibimize doğrudan ulaşın. Acil römorkör ihtiyacı ve deniz desteği için 7/24 operasyon hattı açıktır.',
+      keywords: ['denizcilik iletişim', '7/24 operasyon hattı', 'römorkör iletişim'],
     },
     en: {
       title: 'Contact — 24/7 Operations Desk and Request Channels',
       description:
-        'Reach our chartering and operations teams directly. The 24/7 operations line is open for urgent marine assistance.',
-      keywords: ['maritime contact', '24/7 operations', 'chartering contact'],
+        'Reach our operations team directly. The 24/7 operations line is open for urgent tug requirements and marine assistance.',
+      keywords: ['maritime contact', '24/7 operations', 'tug contact'],
     },
   },
-  requestCharter: {
+  serviceRequest: {
     tr: {
-      title: 'Charter Talebi Gönder — Yük ve Laycan Bilgisiyle',
+      title: 'Teklif Talebi — Refakat, Yedekleme ve Test',
       description:
-        'Yük tipi, miktar, yükleme ve tahliye limanı ile laycan bilgisini paylaşın; uygun tonaj alternatiflerini birlikte değerlendirelim.',
-      keywords: ['charter talebi', 'gemi kiralama teklifi', 'navlun teklifi'],
+        'Operasyon türü, gemi bilgisi, bölge ve tarih paylaşın; uygun römorkör ve fiyat alternatiflerini birlikte değerlendirelim.',
+      keywords: ['römorkör teklifi', 'yedekleme teklifi', 'refakat teklifi', 'bollard pull teklifi'],
     },
     en: {
-      title: 'Request a Charter — Cargo, Ports and Laycan',
+      title: 'Request a Quote — Escort, Towage and Testing',
       description:
-        'Share cargo type, quantity, load and discharge ports and laycan; we will come back with suitable tonnage alternatives.',
-      keywords: ['request a charter', 'charter enquiry', 'freight quote', 'vessel enquiry'],
+        'Share operation type, vessel details, area and dates; we will come back with suitable tug and pricing alternatives.',
+      keywords: ['towage quote', 'escort tug quote', 'bollard pull quote', 'marine services enquiry'],
+    },
+  },
+  emergencyRequest: {
+    tr: {
+      title: 'Acil Müdahale Talebi — 7/24 Operasyon Formu',
+      description:
+        'Gemi adı, IMO numarası, mevcut pozisyon ve durum bilgisiyle acil müdahale talebi oluşturun. Talepler 7/24 karşılanır.',
+      keywords: ['acil müdahale talebi', 'acil römorkör talebi', 'deniz desteği'],
+    },
+    en: {
+      title: 'Emergency Request — 24/7 Operations Form',
+      description:
+        'Raise an urgent request with vessel name, IMO number, current position and condition. Answered around the clock.',
+      keywords: ['emergency tug request', 'vessel in distress', 'urgent marine assistance'],
     },
   },
   credits: {
@@ -231,20 +216,6 @@ export const seo: Record<PageKey, Record<Locale, SeoEntry>> = {
       description:
         'Source, author and licence details for the maritime imagery used temporarily on this site.',
       keywords: ['image credits', 'licence', 'attribution'],
-    },
-  },
-  marineAssistance: {
-    tr: {
-      title: 'Deniz Destek Talebi — 7/24 Acil Müdahale Formu',
-      description:
-        'Gemi adı, IMO numarası, mevcut pozisyon ve durum bilgisiyle acil deniz desteği talebi oluşturun. Talepler 7/24 karşılanır.',
-      keywords: ['acil deniz desteği', 'römorkör talebi', 'kurtarma talebi'],
-    },
-    en: {
-      title: 'Marine Assistance Request — 24/7 Emergency Form',
-      description:
-        'Raise an urgent marine assistance request with vessel name, IMO number, current position and condition. Answered around the clock.',
-      keywords: ['marine assistance', 'emergency tug request', 'salvage request', 'vessel in distress'],
     },
   },
 }
