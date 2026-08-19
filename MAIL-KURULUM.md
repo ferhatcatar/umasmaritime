@@ -1,8 +1,8 @@
 # Microsoft 365 — Kurulum Rehberi
 ## umasmaritime.com
 
-> **Karar (18.08.2026):** Microsoft 365 **İş Temel**, 4 kullanıcı, **aylık ödeme**.
-> Kişi başı $7,00/ay (Teams dahil) veya $5,40/ay (Teams'siz).
+> **Karar (19.08.2026):** Microsoft 365 **İş Temel (Teams dahil)**, **3 kullanıcı**,
+> **aylık ödeme**. Kişi başı $7,00/ay + 4 adet ücretsiz paylaşımlı kutu.
 > Masaüstü Office gerektiği netleşen kişi sonradan **İş Standart**'a ($14,00) yükseltilir —
 > "İş Temel + Uygulamalar" kombinasyonu ($17) gereksizdir, sade Standart daha ucuzdur.
 >
@@ -22,16 +22,16 @@ Sıra önemlidir. Alan adı doğrulanmadan kutu açılmaz, DNS oturmadan mail ak
 | Bir kredi kartı | M365 aboneliği için |
 | Mevcut mail varsa listesi | Taşınacaksa (bkz. Adım 9) |
 
-**Lisans ihtiyacı: 4 adet İş Temel.** Paylaşımlı kutular (`info@`, `chartering@`,
+**Lisans ihtiyacı: 3 adet İş Temel.** Paylaşımlı kutular (`info@`, `chartering@`,
 `operations@`, `accounting@`) **lisans gerektirmez** — Exchange Online'ın standart özelliğidir,
-her biri 50 GB'a kadar ücretsizdir. Miktar alanına **4** yazılacak, 8 değil.
+her biri 50 GB'a kadar ücretsizdir. Miktar alanına **3** yazılacak, 7 değil.
 
 ---
 
 ## 1 — Aboneliği al
 
 1. `microsoft.com/tr-tr/microsoft-365/business/microsoft-365-business-basic` → **Hemen satın alın**
-2. Kullanıcı sayısı: **4** · Ödeme: **aylık taahhüt** (koltuk azaltma esnekliği için)
+2. Kullanıcı sayısı: **3** · Ödeme: **aylık taahhüt** (koltuk azaltma esnekliği için)
 3. "Zaten sahip olduğum bir alan adını kullanmak istiyorum" → `umasmaritime.com`
 4. İlk hesabı `ferhat.catar@umasmaritime.com` olarak oluştur (bu hesap Genel Yönetici olur)
 
@@ -104,10 +104,11 @@ Doğrudan `reject`'e geçmek kendi maillerinizi kestirir.
 
 | Ad Soyad | Kullanıcı adı | Lisans |
 |---|---|---|
-| Ferhat Catar | `ferhat.catar@umasmaritime.com` | Business Standard |
-| Ufuk Ozgen | `ufuk.ozgen@umasmaritime.com` | Business Standard |
-| Zeki Daglioglu | `zeki.daglioglu@umasmaritime.com` | Business Standard |
-| Sinan Altuntas | `sinan.altuntas@umasmaritime.com` | Business Standard |
+| Ferhat Catar | `ferhat.catar@umasmaritime.com` | İş Temel |
+| Ufuk Ozgen | `ufuk.ozgen@umasmaritime.com` | İş Temel |
+| Zeki Daglioglu | `zeki.daglioglu@umasmaritime.com` | İş Temel |
+
+> Dördüncü kişi sonradan katılırsa aylık ödemede tek tıkla lisans eklenir.
 
 > Türkçe karakter kullanmama kararınız doğru. Uluslararası karşı taraflar `ç`, `ğ`, `ş`
 > içeren adresleri yazamaz veya mail sunucuları reddeder.
@@ -123,7 +124,7 @@ adres `zeki.daglioglu@` kalır. İkisi ayrıdır.
 
 | Kutu | Üyeler | Amaç |
 |---|---|---|
-| `info@umasmaritime.com` | 4 kişi | Genel — siteden gelen genel talepler |
+| `info@umasmaritime.com` | 3 kişi | Genel — siteden gelen genel talepler |
 | `chartering@umasmaritime.com` | Chartering ile ilgilenenler | Yük/tonaj talepleri, teklif zincirleri |
 | `operations@umasmaritime.com` | Operasyonla ilgilenenler | Yükleme/tahliye, acente, evrak, acil talepler |
 | `accounting@umasmaritime.com` | Muhasebe + yönetim | Fatura, navlun, demuraj |
@@ -144,7 +145,7 @@ gönderilmiş öğelerde kayıtlıdır.
 ### 6.1 MFA — çok faktörlü doğrulama
 **entra.microsoft.com** → Properties → **Security defaults: Enabled**
 
-Ücretsizdir ve 4 hesabın tamamını kapsar. İstisna açmayın.
+Ücretsizdir ve 3 hesabın tamamını kapsar. İstisna açmayın.
 
 ### 6.2 Yönlendirme kuralı alarmı
 **security.microsoft.com** → Policies → Alert policy →
@@ -216,7 +217,7 @@ RESEND_API_KEY       = re_xxxxxxxxxxxx
 RESEND_FROM_EMAIL    = website@mail.umasmaritime.com
 ```
 
-Talepler `operations@` paylaşımlı kutusuna düşer, dört kişi de görür.
+Talepler `operations@` paylaşımlı kutusuna düşer, üç kişi de görür.
 Formda girilen e-posta `Reply-To` olarak ayarlanır — kutudan doğrudan cevap
 verildiğinde talep sahibine gider.
 
@@ -252,7 +253,7 @@ bu maddenin yazılı olmamasından çıkar. Teknik önlem değil, disiplin mesel
 - [ ] Alan adı doğrulandı
 - [ ] Eski MX kayıtları silindi, yeni MX girildi
 - [ ] SPF, DKIM (2 CNAME + portalda etkinleştirme), DMARC `p=none` girildi
-- [ ] 4 kullanıcı açıldı ve lisanslandı
+- [ ] 3 kullanıcı açıldı ve lisanslandı
 - [ ] 4 paylaşımlı kutu açıldı, üyeler ve "Farklı gönder" izni verildi
 - [ ] Security defaults (MFA) açıldı
 - [ ] Yönlendirme kuralı alarmı kuruldu
