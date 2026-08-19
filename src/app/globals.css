@@ -1,0 +1,130 @@
+@import 'tailwindcss';
+
+/* ==========================================================================
+   TASARIM SISTEMI
+   Rapor bolum 13: industrial / premium / technical / international / minimal.
+   Klise mavi gradient ve capa ikonlari yok; koyu lacivert zemin, yuksek
+   kontrastli tipografi, ince cizgiler ve genis harf araligi.
+   ========================================================================== */
+
+@theme {
+  /* Rapordaki resmi palet */
+  --color-navy-950: #07131f; /* Deep Navy */
+  --color-navy-900: #0b2942; /* Marine Blue */
+  --color-navy-800: #0e3355;
+  --color-navy-700: #18527a; /* Steel Blue */
+  --color-navy-600: #216a9c;
+  --color-navy-500: #3d89bd;
+  --color-navy-300: #8fb9d6;
+  --color-navy-100: #d6e5ef;
+  --color-offwhite: #f7f9fa;
+
+  /* Sinyal rengi - yalnizca 24/7 acil mudahale baglaminda kullanilir */
+  --color-signal: #e4a11b;
+  --color-signal-dark: #b47c0c;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: var(--font-mono-tech), ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --breakpoint-3xl: 96rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-offwhite);
+    color: var(--color-navy-950);
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'ss01';
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: var(--color-navy-700);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-navy-600);
+    outline-offset: 3px;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  /* Ust etiket: KUCUK, GENIS ARALIKLI, TEKNIK */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  /* Ince ust cizgi + numara ile bolum basligi */
+  .rule-top {
+    border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  }
+
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    transition: background-size 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .link-underline:hover {
+    background-size: 100% 1px;
+  }
+}
+
+/* Gercek fotograf gelene kadar kullanilan teknik doku.
+   Rapor: stok gorsel yerine notr, kurumsal yuzeyler. */
+.surface-technical {
+  background-color: var(--color-navy-950);
+  background-image:
+    linear-gradient(115deg, color-mix(in srgb, var(--color-navy-700) 45%, transparent) 0%, transparent 55%),
+    linear-gradient(to top, color-mix(in srgb, var(--color-navy-950) 92%, transparent) 0%, transparent 60%),
+    repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, #fff 4%, transparent) 0px,
+      color-mix(in srgb, #fff 4%, transparent) 1px,
+      transparent 1px,
+      transparent 56px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      color-mix(in srgb, #fff 3%, transparent) 0px,
+      color-mix(in srgb, #fff 3%, transparent) 1px,
+      transparent 1px,
+      transparent 56px
+    );
+}
+
+.surface-hero {
+  background-color: var(--color-navy-950);
+  background-image:
+    radial-gradient(120% 90% at 78% 8%, color-mix(in srgb, var(--color-navy-700) 55%, transparent) 0%, transparent 62%),
+    radial-gradient(85% 70% at 10% 100%, color-mix(in srgb, var(--color-navy-900) 90%, transparent) 0%, transparent 70%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
