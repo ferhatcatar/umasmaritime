@@ -13,8 +13,8 @@ export const home = {
       en: 'Aegean · Mediterranean · Marmara',
     } as L,
     title: {
-      tr: 'Yatınızı uzman ekiple dilediğiniz noktaya götürüyoruz.',
-      en: 'We take your yacht to the point you choose, with a professional crew.',
+      tr: 'Rotanızı siz belirleyin, gerisini biz üstlenelim.',
+      en: 'Set the course — we take care of the rest.',
     } as L,
     lead: {
       tr: 'Transfer seferleri, belgeli kaptan ve mürettebat temini, rutin bakım-tutum ve arıza müdahalesi. Üçü de aynı ekipte, aynı sorumlulukta.',
