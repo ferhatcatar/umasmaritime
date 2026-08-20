@@ -4,99 +4,85 @@ export const insightsPage: PageContent = {
   hero: {
     eyebrow: { tr: 'Bilgi merkezi', en: 'Insights' },
     title: {
-      tr: 'Operasyonun gerçekte nasıl yürüdüğüne dair notlar',
-      en: 'Notes on how the operation actually runs',
+      tr: 'Tekne sahibinin işine yarayan notlar',
+      en: 'Notes that are of use to an owner',
     },
     lead: {
-      tr: 'Bu bölüm pazarlama metni için değil; bollard pull hesabı, tow survey, refakat planlaması ve personel mevzuatı hakkında işe yarar notlar içindir. Yeni içerikler operasyon deneyimimizden çıkarılarak eklenir.',
-      en: 'This section is not marketing copy. It holds working notes on bollard pull calculation, tow survey, escort planning and crewing regulation — added as they come out of our own operational experience.',
+      tr: 'Bu bölüm pazarlama metni için değil; hava penceresi, kışlama, sigorta ve belge konularında işe yarar notlar içindir. Yeni içerikler kendi saha deneyimimizden çıkarılarak eklenir.',
+      en: 'This section is not marketing copy. It holds working notes on weather windows, winterisation, insurance and certification — added as they come out of our own experience.',
     },
-    image: 'sea-dusk',
+    image: 'coast-dusk',
   },
   cta: 'quote',
   blocks: [
     {
       type: 'grid',
-      eyebrow: { tr: 'Konu başlıkları', en: 'Topics' },
-      title: { tr: 'Hazırlanmakta olan içerikler', en: 'Content in preparation' },
-      lead: {
-        // TODO: Ilk yazilar yayinlandiginda bu blok gercek makale kartlariyla degistirilmeli.
-        tr: 'Aşağıdaki başlıklar üzerinde çalışıyoruz. Belirli bir konuda hızlıca bilgi gerekiyorsa doğrudan sorabilirsiniz — cevap yazıdan önce gelir.',
-        en: 'These are the topics we are working on. If you need an answer on one of them sooner, just ask — the answer will arrive before the article does.',
-      },
+      eyebrow: { tr: 'Hazırlanan konular', en: 'Topics in preparation' },
+      title: { tr: 'Yakında buraya eklenecekler', en: 'Coming to this page' },
       columns: 3,
       items: [
         {
-          code: 'BPT',
-          title: { tr: 'Bollard pull hesabı', en: 'Bollard pull calculation' },
-          body: {
-            tr: 'Gemi boyutu, yanal yüzey alanı, hava ve akıntıya göre gereken çekme gücünün belirlenmesi.',
-            en: 'Determining required pull from vessel size, windage, weather and current.',
-          },
-        },
-        {
-          code: 'TSV',
-          title: { tr: 'Tow survey neyi kontrol eder', en: 'What a tow survey checks' },
-          body: {
-            tr: 'Bağlantı noktaları, halat donanımı, denize elverişlilik ve yedek ekipman listesi.',
-            en: 'Connection points, towline arrangement, seaworthiness and the spare gear list.',
-          },
-        },
-        {
-          code: 'ESC',
-          title: { tr: 'Refakat kararı ne zaman verilir', en: 'When an escort is justified' },
-          body: {
-            tr: 'Geçiş tipi, gemi boyutu, yük riski ve hava koşulunun karar üzerindeki etkisi.',
-            en: 'How transit type, vessel size, cargo risk and weather feed the decision.',
-          },
-        },
-        {
           code: 'WX',
-          title: { tr: 'Hava penceresi seçimi', en: 'Choosing a weather window' },
+          title: { tr: 'Ege’de hava penceresi seçimi', en: 'Choosing a weather window in the Aegean' },
           body: {
-            tr: 'Uzun mesafe çekmede rüzgâr, dalga ve görüş sınırlarının sefer başlangıcına etkisi.',
-            en: 'How wind, sea state and visibility limits set the departure decision on long tows.',
+            tr: 'Öğleden sonra kuvvetlenen rüzgâr, sığınma limanları ve kalkış saatinin sefere etkisi.',
+            en: 'The afternoon build, ports of refuge and how departure time shapes the passage.',
           },
         },
         {
-          code: 'TRL',
-          title: { tr: 'Deneme seferi hazırlığı', en: 'Preparing a sea trial' },
+          code: 'INS',
+          title: { tr: 'Poliçeniz transferi kapsıyor mu?', en: 'Does your policy cover a delivery?' },
           body: {
-            tr: 'Saha seçimi, ölçüm ekipmanı, katılımcılar ve raporlanacak kalemler.',
-            en: 'Area selection, measurement equipment, attendees and the items to be reported.',
+            tr: 'Kaptan yeterliliği, mürettebat sayısı, mevsim ve mesafe sınırı maddelerinin okunması.',
+            en: 'Reading the clauses on skipper qualification, crew numbers, season and distance limits.',
+          },
+        },
+        {
+          code: 'WIN',
+          title: { tr: 'Kışlama kontrol listesi', en: 'A winterisation checklist' },
+          body: {
+            tr: 'Devrelerin boşaltılması, akü koruma, havalandırma ve baharda geri açma sırası.',
+            en: 'Draining systems, battery care, ventilation and the order of recommissioning in spring.',
           },
         },
         {
           code: 'CRW',
-          title: { tr: 'STCW ve belge takibi', en: 'STCW and certificate tracking' },
+          title: { tr: 'Yeterlik belgeleri ne anlama gelir', en: 'What the certificates actually mean' },
           body: {
-            tr: 'Yeterlik belgeleri, sağlık raporu ve bayrak devleti onaylarının geçerlilik yönetimi.',
-            en: 'Managing validity of competency certificates, medicals and flag state endorsements.',
+            tr: 'Amatör ve profesyonel yeterlikler, tekne boyu ve bölge sınırlamaları.',
+            en: 'Amateur and professional tickets, and the limits they carry on length and area.',
+          },
+        },
+        {
+          code: 'FUEL',
+          title: { tr: 'Transferde yakıt planlaması', en: 'Fuel planning on a delivery' },
+          body: {
+            tr: 'Tüketim hesabı, ikmal noktaları ve emniyet payının belirlenmesi.',
+            en: 'Consumption calculation, fuelling stops and setting the reserve.',
+          },
+        },
+        {
+          code: 'BRT',
+          title: { tr: 'Marina bağlama yeri ayarlamak', en: 'Securing a berth' },
+          body: {
+            tr: 'Sezon içinde yer bulma, kiriş/boy kısıtları ve varış öncesi teyit.',
+            en: 'Finding space in season, beam and length limits, and confirming before arrival.',
           },
         },
       ],
     },
     {
       type: 'callout',
-      title: { tr: 'Bir konuda görüş mü gerekiyor?', en: 'Need a view on something specific?' },
+      title: { tr: 'Sorunuz varsa yazın', en: 'If you have a question, write' },
       body: {
-        tr: 'Bir hesap, bir geçiş kısıtı ya da bir belge sorusu için hızlı değerlendirme gerekiyorsa yazın. Ticari bir talep olmasa da sorunuza cevap veririz.',
-        en: 'If you need a quick read on a calculation, a transit restriction or a certification question, write to us. We will answer even where there is no commercial enquiry behind it.',
-      },
-    },
-    {
-      type: 'photoband',
-      image: 'sea-dusk',
-      height: 'short',
-      caption: {
-        tr: 'Piyasa da hava gibidir: yönü değil, ne zaman döneceği tartışılır.',
-        en: 'The market is like the weather: the argument is never about direction but about timing.',
+        tr: 'Bir hava penceresi, bir bakım kalemi ya da poliçe maddesi hakkında hızlı bir görüş gerekiyorsa yazın. Ticari bir talep olmasa da cevap veririz.',
+        en: 'If you need a quick read on a weather window, a maintenance item or a policy clause, write to us. We will answer even where there is no commercial enquiry behind it.',
       },
     },
     {
       type: 'related',
       title: { tr: 'İlgili sayfalar', en: 'Related pages' },
-      keys: ['escortTowage', 'towage', 'trials'],
+      keys: ['maintenance', 'delivery', 'crew'],
     },
   ],
 }

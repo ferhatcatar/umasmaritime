@@ -15,17 +15,16 @@ export const ui = {
 
   requestQuote: { tr: 'Teklif Talebi Gönder', en: 'Request a Quote' },
   requestQuoteShort: { tr: 'Teklif Talebi', en: 'Request a Quote' },
-  emergencyRequest: { tr: 'Acil Müdahale Talebi', en: 'Emergency Request' },
-  emergencyRequestShort: { tr: 'Acil Müdahale', en: 'Emergency' },
+
   contactUs: { tr: 'Bize ulaşın', en: 'Contact us' },
   learnMore: { tr: 'Detaylar', en: 'Learn more' },
   readMore: { tr: 'Devamını oku', en: 'Read more' },
   backToServices: { tr: 'Hizmetlere dön', en: 'Back to services' },
 
-  emergencyLine: { tr: '7/24 Operasyon Hattı', en: '24/7 Operations Line' },
-  emergencyNote: {
-    tr: 'Acil römorkör ihtiyacı ve operasyonel talepler için gün ve saat fark etmeksizin ulaşabilirsiniz.',
-    en: 'Reachable at any hour for urgent tug requirements and operational requests.',
+  topLine: { tr: 'Ege · Akdeniz · Marmara', en: 'Aegean · Mediterranean · Marmara' },
+  topNote: {
+    tr: 'Yat transferi, personel temini ve teknik bakım — Ege, Akdeniz ve Marmara kıyılarında.',
+    en: 'Yacht delivery, crew supply and technical maintenance along the Aegean, Mediterranean and Marmara coasts.',
   },
 
   phone: { tr: 'Telefon', en: 'Phone' },

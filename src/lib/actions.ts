@@ -1,7 +1,7 @@
 'use server'
 
 import { site, type Locale } from '@/content/site'
-import { quoteForm, emergencyForm, MAX_FILES, MAX_TOTAL_BYTES, type FieldGroup } from '@/lib/requests'
+import { quoteForm, MAX_FILES, MAX_TOTAL_BYTES, type FieldGroup } from '@/lib/requests'
 import type { FormState } from '@/lib/formState'
 
 
@@ -187,12 +187,11 @@ async function deliver(
 }
 
 async function handle(
-  kind: 'quote' | 'emergency',
   _prev: FormState,
   formData: FormData,
 ): Promise<FormState> {
   const locale = (formData.get('locale') === 'en' ? 'en' : 'tr') as Locale
-  const groups = kind === 'quote' ? quoteForm : emergencyForm
+  const groups = quoteForm
 
   // Bot tuzagi: gorunmez alan doluysa sessizce basarili don.
   if (formData.get('company_website')) return { status: 'success' }
@@ -205,15 +204,8 @@ async function handle(
     return { status: 'error', errors, message: undefined }
   }
 
-  const subject =
-    kind === 'quote'
-      ? `[TEKLİF] ${values.serviceType} · ${values.area} · ${values.startDate}`
-      : `[${values.urgency === 'emergency' ? 'ACİL' : 'MÜDAHALE'}] ${values.vesselName} (IMO ${values.imo}) · ${values.position}`
-
-  const title =
-    kind === 'quote'
-      ? locale === 'tr' ? 'Yeni Teklif Talebi' : 'New Quote Request'
-      : locale === 'tr' ? 'Yeni Acil Müdahale Talebi' : 'New Emergency Request'
+  const subject = `[TEKLİF] ${values.serviceType} · ${values.vesselType} ${values.length} · ${values.location}`
+  const title = locale === 'tr' ? 'Yeni Teklif Talebi' : 'New Quote Request'
 
   const body = renderEmail(title, groups, values, locale, {
     Kaynak: `${site.url} (${locale.toUpperCase()})`,
@@ -231,9 +223,5 @@ async function handle(
 }
 
 export async function submitQuoteRequest(prev: FormState, formData: FormData): Promise<FormState> {
-  return handle('quote', prev, formData)
-}
-
-export async function submitEmergencyRequest(prev: FormState, formData: FormData): Promise<FormState> {
-  return handle('emergency', prev, formData)
+  return handle(prev, formData)
 }

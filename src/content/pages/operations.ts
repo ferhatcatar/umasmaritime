@@ -2,63 +2,64 @@ import type { PageContent } from '../blocks'
 
 export const operationsPage: PageContent = {
   hero: {
-    eyebrow: { tr: 'Operasyonlar', en: 'Operations' },
+    eyebrow: { tr: 'Seferler', en: 'Passages' },
     title: {
-      tr: 'Anlattığımız işin arkasında saha kaydı var',
-      en: 'There is a field record behind the work we describe',
+      tr: 'Yaptığımız işin kaydı burada tutulur',
+      en: 'This is where the record of our work is kept',
     },
     lead: {
-      tr: 'Bu sayfa referans listesi değil, operasyon kaydıdır. Her giriş gerçek bir refakat geçişine, çekme seferine veya deneme testine aittir; ne yapıldığı ve hangi kararın neden alındığı kısaca anlatılır.',
-      en: 'This page is not a reference list but an operational record. Each entry belongs to a real escort transit, tow voyage or trial, with a short note on what was done and why.',
+      tr: 'Bu sayfa referans listesi değil, sefer kaydıdır. Her giriş gerçek bir transfere, bakım işine veya sezon çalışmasına aittir; ne yapıldığı ve hangi kararın neden alındığı kısaca anlatılır.',
+      en: 'This page is not a reference list but a record of passages. Each entry belongs to a real delivery, maintenance job or season, with a short note on what was done and why.',
     },
-    image: 'quay-aerial',
+    image: 'yacht-open-sea',
   },
   cta: 'quote',
   blocks: [
     {
       type: 'callout',
-      title: { tr: 'Bu bölüm gerçek arşivle doldurulacaktır', en: 'This section will be filled with the real archive' },
+      title: { tr: 'Bu bölüm henüz doldurulmadı', en: 'This section is not yet populated' },
       body: {
-        // TODO: Gercek operasyon fotograflari ve vaka anlatimlari eklendiginde bu uyari kaldirilmali.
-        tr: 'Aşağıdaki yapı, şirketin kendi operasyon fotoğrafları ve vaka anlatımları için hazırlanmıştır. Stok görsel kullanılmayacaktır; her kayıt tarih, bölge, yük ve gemi tipi bilgisiyle birlikte yayınlanacaktır.',
-        en: 'The structure below is prepared for the company’s own operational photographs and case notes. No stock imagery will be used; each record will be published with date, region, cargo and vessel type.',
+        tr: 'İlk sefer kayıtları tamamlandıkça buraya eklenecek. Gerçek fotoğraf ve gerçek sefer olmadan bu sayfaya içerik konulmayacak — uydurma referans yazmıyoruz.',
+        en: 'The first records will be added here as passages are completed. Nothing goes on this page without a real photograph and a real passage behind it; we do not invent references.',
       },
     },
     {
       type: 'grid',
-      eyebrow: { tr: 'Kayıt yapısı', en: 'Record structure' },
-      title: { tr: 'Her operasyon kaydında yer alacak bilgiler', en: 'What each operational record will carry' },
-      columns: 3,
+      eyebrow: { tr: 'Kayıt biçimi', en: 'Record format' },
+      title: { tr: 'Her kayıtta ne yer alacak', en: 'What each entry will carry' },
+      columns: 2,
       items: [
         {
           code: '01',
-          title: { tr: 'Tarih ve bölge', en: 'Date and region' },
-          body: { tr: 'Operasyonun yapıldığı dönem, yükleme ve tahliye limanları.', en: 'The period of the operation and the load and discharge ports.' },
+          title: { tr: 'Tekne ve güzergâh', en: 'Boat and route' },
+          body: {
+            tr: 'Tekne tipi ve boyu, çıkış ve varış limanı, mesafe ve sefer süresi.',
+            en: 'Vessel type and length, departure and arrival port, distance and passage time.',
+          },
         },
         {
           code: '02',
-          title: { tr: 'Operasyon türü', en: 'Type of operation' },
-          body: { tr: 'Refakat, çekme, deneme testi, standby veya acil müdahale.', en: 'Escort, tow, trial, standby or emergency response.' },
+          title: { tr: 'Koşullar', en: 'Conditions' },
+          body: {
+            tr: 'Mevsim, hava penceresi, karşılaşılan rüzgâr ve deniz durumu.',
+            en: 'Season, weather window, the wind and sea actually met.',
+          },
         },
         {
           code: '03',
-          title: { tr: 'Gemi ve römorkör', en: 'Vessel and tug' },
-          body: { tr: 'Çekilen veya refakat edilen ünite ile kullanılan çekme gücü.', en: 'The unit towed or escorted, and the bollard pull deployed.' },
+          title: { tr: 'Zorlayan unsur', en: 'What made it hard' },
+          body: {
+            tr: 'Teknik kısıt, süre baskısı, marina uygunluğu veya beklenmeyen arıza.',
+            en: 'A technical limitation, time pressure, berth availability or an unexpected fault.',
+          },
         },
         {
           code: '04',
-          title: { tr: 'Zorluk', en: 'The difficulty' },
-          body: { tr: 'Operasyonu zorlaştıran unsur: akıntı, hava, trafik, süre baskısı.', en: 'What made it hard: current, weather, traffic, time pressure.' },
-        },
-        {
-          code: '05',
-          title: { tr: 'Karar', en: 'The decision' },
-          body: { tr: 'Alınan çözüm ve neden bu yolun seçildiği.', en: 'The solution adopted and why that route was chosen.' },
-        },
-        {
-          code: '06',
-          title: { tr: 'Sonuç', en: 'The outcome' },
-          body: { tr: 'Sonuç ve varsa çıkarılan operasyonel ders.', en: 'The result, and the operational lesson where there was one.' },
+          title: { tr: 'Sonuç', en: 'Outcome' },
+          body: {
+            tr: 'Nasıl çözüldüğü, teslimde ne durumda olduğu ve sahibine ne raporlandığı.',
+            en: 'How it was resolved, her condition at handover and what was reported to the owner.',
+          },
         },
       ],
       tone: 'muted',
@@ -72,24 +73,24 @@ export const operationsPage: PageContent = {
       },
       items: [
         {
-          image: 'vessel-with-tug',
+          image: 'yacht-underway',
           caption: {
-            tr: 'Refakatli geçiş — römorkör pozisyonu ve iletişim planı',
-            en: 'Escorted transit — tug positioning and communication plan',
+            tr: 'Transfer seferi — seyir halinde, günlük pozisyon raporu',
+            en: 'Delivery passage — under way, daily position report',
           },
         },
         {
-          image: 'barge-tow',
+          image: 'gulets-anchor',
           caption: {
-            tr: 'Çekme seferi — halat donanımı ve hava penceresi planlaması',
-            en: 'Tow voyage — towline rigging and weather window planning',
+            tr: 'Demir yeri — hava penceresi beklenirken',
+            en: 'At anchor — waiting out a weather window',
           },
         },
         {
-          image: 'assistance-at-sea',
+          image: 'engine-room-work',
           caption: {
-            tr: 'Acil müdahale — sahada durum değerlendirmesi ve bağlantı',
-            en: 'Emergency response — on-scene assessment and connection',
+            tr: 'Bakım işi — makine dairesinde fotoğraflı kayıt',
+            en: 'Maintenance job — photographed record in the engine room',
           },
         },
       ],
@@ -97,7 +98,7 @@ export const operationsPage: PageContent = {
     {
       type: 'related',
       title: { tr: 'İlgili sayfalar', en: 'Related pages' },
-      keys: ['company', 'marineServices', 'operatingAreas'],
+      keys: ['company', 'delivery', 'contact'],
     },
   ],
 }

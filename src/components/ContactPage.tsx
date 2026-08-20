@@ -1,34 +1,35 @@
 import Link from 'next/link'
-import { Container, Section, SectionHeading, Photo, Arrow } from './ui'
+import { Container, Section, SectionHeading, Photo, Arrow, DataList } from './ui'
 import { PageHero } from './PageHero'
 import { href } from '@/lib/routes'
 import { site, type Locale } from '@/content/site'
 import { ui } from '@/content/ui'
+import { coverage } from '@/content/taxonomy'
+
+const tel = (n: string) => `tel:${n.replace(/\s/g, '')}`
 
 export function ContactPage({ locale }: { locale: Locale }) {
-  const tel = (n: string) => `tel:${n.replace(/\s/g, '')}`
-
   const channels = [
     {
       code: '01',
-      label: ui.emergencyLine[locale],
-      title: locale === 'tr' ? 'Acil römorkör ihtiyacı' : 'Urgent tug requirement',
+      label: locale === 'tr' ? 'Telefon' : 'Phone',
+      title: locale === 'tr' ? 'Konuşmak daha hızlıysa arayın' : 'If talking is quicker, call',
       body:
         locale === 'tr'
-          ? 'Makine arızası, yedeksiz kalma, sürüklenen demir veya acil çekme ihtiyacı. Gün ve saat fark etmez — telefonla ulaşın.'
-          : 'Machinery failure, loss of propulsion, dragging anchor or an urgent tow. Any day, any hour — call us.',
-      value: site.contact.phone247,
-      href: tel(site.contact.phone247),
+          ? 'Tekne durumu, tarih ve güzergâh çoğu zaman beş dakikalık bir görüşmede netleşir. Yazışmayı sonra tamamlarız.'
+          : 'Vessel condition, dates and route usually become clear in a five-minute call. The paperwork can follow.',
+      value: site.contact.phone,
+      href: tel(site.contact.phone),
       accent: true,
     },
     {
       code: '02',
-      label: locale === 'tr' ? 'Genel iletişim' : 'General enquiries',
-      title: locale === 'tr' ? 'Teklif, planlama ve diğer konular' : 'Quotes, planning and everything else',
+      label: locale === 'tr' ? 'E-posta' : 'Email',
+      title: locale === 'tr' ? 'Yazılı gelsin, kayda geçsin' : 'Put it in writing',
       body:
         locale === 'tr'
-          ? 'Refakat ve çekme teklifleri, deneme testi planlaması, personel talepleri ve kurumsal konular. Mesajınız ilgili masaya aynı gün içinde yönlendirilir.'
-          : 'Escort and tow quotations, trial planning, crew requests and corporate matters. Your message reaches the right desk the same day.',
+          ? 'Transfer, personel ve bakım talepleri ile ticari ve kurumsal konular. Mesajınız ekibin tamamına ulaşır; biri görmezse diğeri cevaplar.'
+          : 'Delivery, crew and maintenance enquiries, plus commercial matters. Your message reaches the whole team; if one of us misses it, another replies.',
       value: site.contact.email,
       href: `mailto:${site.contact.email}`,
     },
@@ -42,47 +43,57 @@ export function ContactPage({ locale }: { locale: Locale }) {
         eyebrow={locale === 'tr' ? 'İletişim' : 'Contact'}
         title={
           locale === 'tr'
-            ? 'Acil durumda telefon, diğer her şey için tek adres'
-            : 'The phone for emergencies, one address for everything else'
+            ? 'Teknenizi anlatın, gerisini konuşalım'
+            : 'Tell us about the boat and we will take it from there'
         }
         lead={
           locale === 'tr'
-            ? 'Acil römorkör ihtiyacında 7/24 operasyon hattımızı arayın. Teklif, planlama ve diğer tüm konular için kurumsal adresimize yazın; talebiniz aynı gün içinde ilgili masaya ulaşır.'
-            : 'For an urgent tug requirement, call our 24/7 operations line. For quotations, planning and everything else, write to our corporate address; your enquiry reaches the right desk the same day.'
+            ? 'Transfer, personel ve bakım talepleriniz için doğrudan yazın veya arayın. Tekne bilgisi ve tarihle geldiğinizde aynı gün içinde dönüş yaparız.'
+            : 'Write or call directly for delivery, crew and maintenance enquiries. Come with the vessel details and dates and we will reply the same day.'
         }
-        image="turkish-port"
+        image="marina-tr"
+        meta={[
+          { term: locale === 'tr' ? 'Kapsam' : 'Coverage', value: locale === 'tr' ? 'Ege · Akdeniz · Marmara' : 'Aegean · Med · Marmara' },
+          { term: locale === 'tr' ? 'E-posta' : 'Email', value: site.contact.email },
+        ]}
       />
 
       <Section tone="light">
         <Container>
-          <div className="grid gap-px border border-navy-950/10 bg-navy-950/10 sm:grid-cols-2">
-            {channels.map((channel) => (
-              <div
-                key={channel.code}
-                className={`flex flex-col p-8 lg:p-10 ${channel.accent ? 'bg-navy-950 text-white' : 'bg-offwhite'}`}
+          <SectionHeading
+            eyebrow={locale === 'tr' ? 'Kanallar' : 'Channels'}
+            title={locale === 'tr' ? 'İki yol, aynı ekip' : 'Two routes, the same team'}
+            lead={
+              locale === 'tr'
+                ? 'Gelen her mesaj ekibin tamamının gördüğü tek kutuya düşer. İş türüne göre ayrı adres ezberlemenize gerek yok.'
+                : 'Every message lands in one inbox the whole team sees. There is no separate address to remember for each kind of job.'
+            }
+          />
+
+          <div className="mt-14 grid gap-px border border-navy-950/10 bg-navy-950/10 md:grid-cols-2">
+            {channels.map((ch) => (
+              <a
+                key={ch.code}
+                href={ch.href}
+                className={`group flex flex-col p-8 transition-colors lg:p-10 ${
+                  ch.accent ? 'bg-navy-950 text-white hover:bg-navy-900' : 'bg-offwhite hover:bg-white'
+                }`}
               >
-                <span className={`eyebrow ${channel.accent ? 'text-signal' : 'text-navy-700/50'}`}>
-                  {channel.code} · {channel.label}
+                <span className={`eyebrow ${ch.accent ? 'text-signal' : 'text-navy-700/50'}`}>
+                  {ch.code} — {ch.label}
                 </span>
-                <h2 className={`mt-4 text-xl font-semibold ${channel.accent ? 'text-white' : 'text-navy-950'}`}>
-                  {channel.title}
-                </h2>
-                <p
-                  className={`mt-2.5 flex-1 text-sm leading-relaxed ${
-                    channel.accent ? 'text-navy-100/70' : 'text-navy-950/60'
-                  }`}
-                >
-                  {channel.body}
+                <h3 className={`mt-5 text-xl font-semibold tracking-tight ${ch.accent ? 'text-white' : 'text-navy-950'}`}>
+                  {ch.title}
+                </h3>
+                <p className={`mt-3 flex-1 text-sm leading-relaxed ${ch.accent ? 'text-navy-100/70' : 'text-navy-950/60'}`}>
+                  {ch.body}
                 </p>
-                <a
-                  href={channel.href}
-                  className={`mt-7 font-mono text-base transition-opacity hover:opacity-70 ${
-                    channel.accent ? 'text-signal' : 'text-navy-700'
-                  }`}
+                <span
+                  className={`mt-7 font-mono text-base tracking-wide ${ch.accent ? 'text-signal' : 'text-navy-700'}`}
                 >
-                  {channel.value}
-                </a>
-              </div>
+                  {ch.value}
+                </span>
+              </a>
             ))}
           </div>
         </Container>
@@ -90,106 +101,73 @@ export function ContactPage({ locale }: { locale: Locale }) {
 
       <Section tone="muted">
         <Container>
-          <div className="grid gap-14 lg:grid-cols-[1fr_1fr] lg:gap-20">
+          <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-20">
             <div>
               <SectionHeading
                 eyebrow={locale === 'tr' ? 'Ofis' : 'Office'}
                 title={locale === 'tr' ? 'Nerede bulunuyoruz' : 'Where we are'}
               />
-              <address className="mt-8 space-y-1 text-lg leading-relaxed text-navy-950/75 not-italic">
-                <p className="font-semibold text-navy-950">{site.legalName}</p>
-                <p>{site.address.street}</p>
-                <p>
-                  {site.address.postalCode} {site.address.district} / {site.address.city}
-                </p>
-                <p>{site.address.country}</p>
+              <address className="mt-8 text-base leading-relaxed text-navy-950/75 not-italic">
+                <strong className="font-semibold text-navy-950">{site.legalName}</strong>
+                <br />
+                {site.address.street}
+                <br />
+                {site.address.postalCode} {site.address.district} / {site.address.city}
+                <br />
+                {site.address.country}
               </address>
 
-              <dl className="mt-10 divide-y divide-navy-950/10 border-t border-navy-950/10 text-sm">
-                <div className="flex justify-between gap-6 py-3.5">
-                  <dt className="eyebrow pt-0.5 text-navy-700">{ui.phone[locale]}</dt>
-                  <dd>
-                    <a href={tel(site.contact.phone)} className="font-mono text-navy-950">
-                      {site.contact.phone}
-                    </a>
-                  </dd>
-                </div>
-                <div className="flex justify-between gap-6 py-3.5">
-                  <dt className="eyebrow pt-0.5 text-navy-700">{ui.whatsapp[locale]}</dt>
-                  <dd>
-                    <a
-                      href={`https://wa.me/${site.contact.whatsapp}`}
-                      rel="noopener noreferrer"
-                      target="_blank"
-                      className="font-mono text-navy-950"
-                    >
-                      +{site.contact.whatsapp}
-                    </a>
-                  </dd>
-                </div>
-                <div className="flex justify-between gap-6 py-3.5">
-                  <dt className="eyebrow pt-0.5 text-navy-700">{ui.email[locale]}</dt>
-                  <dd>
-                    <a href={`mailto:${site.contact.email}`} className="text-navy-950">
-                      {site.contact.email}
-                    </a>
-                  </dd>
-                </div>
-              </dl>
+              <div className="mt-8 border-t border-navy-950/10">
+                <DataList
+                  items={[
+                    { term: locale === 'tr' ? 'Telefon' : 'Phone', value: site.contact.phone },
+                    ...(site.contact.whatsapp
+                      ? [{ term: 'WhatsApp', value: `+${site.contact.whatsapp}` }]
+                      : []),
+                    { term: locale === 'tr' ? 'E-posta' : 'Email', value: site.contact.email },
+                    { term: locale === 'tr' ? 'Çalışma alanı' : 'Area', value: coverage[locale] },
+                  ]}
+                />
+              </div>
             </div>
 
-            {/* TODO: Gercek adres netlesince buraya Google Maps embed konulabilir. */}
-            <Photo
-              image="harbour-aerial"
-              locale={locale}
-              ratio="aspect-[4/3]"
-              className="self-start"
-            />
+            {/* TODO: Adres netlesince buraya Google Maps embed konulabilir. */}
+            <Photo image="bay-aerial" locale={locale} ratio="aspect-[4/3]" className="self-start" />
           </div>
         </Container>
       </Section>
 
       <Section tone="navy">
         <Container>
-          <SectionHeading
-            tone="dark"
-            eyebrow={locale === 'tr' ? 'Talep formları' : 'Request forms'}
-            title={
-              locale === 'tr'
-                ? 'Yazılı bir talep göndermek istiyorsanız'
-                : 'If you would rather send a written request'
-            }
-            lead={
-              locale === 'tr'
-                ? 'İş türüne göre ayrılmış formlar, ilk cevabın tahmin yerine değerlendirme olmasını sağlar.'
-                : 'Forms split by type of business let our first reply be an assessment rather than a guess.'
-            }
-          />
-          <div className="mt-12 grid gap-3 sm:grid-cols-2">
-            <Link
-              href={href('serviceRequest', locale)}
-              className="group flex items-center justify-between gap-6 bg-white px-7 py-6 text-navy-950 transition-colors hover:bg-navy-100"
-            >
-              <span>
-                <span className="block text-lg font-semibold">{ui.requestQuote[locale]}</span>
-                <span className="mt-1 block text-sm text-navy-950/60">
-                  {locale === 'tr' ? 'Operasyon · gemi · tarih' : 'Operation · vessel · dates'}
+          <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-20">
+            <SectionHeading
+              eyebrow={locale === 'tr' ? 'Teklif formu' : 'Quote form'}
+              tone="dark"
+              title={
+                locale === 'tr'
+                  ? 'Yazılı bir teklif istiyorsanız'
+                  : 'If you would rather have it in writing'
+              }
+              lead={
+                locale === 'tr'
+                  ? 'Tekne bilgisi, güzergâh ve tarihi soran form, ilk cevabın tahmin yerine değerlendirme olmasını sağlar.'
+                  : 'A form that asks for vessel details, route and dates makes the first reply an assessment rather than a guess.'
+              }
+            />
+            <div className="flex items-end">
+              <Link
+                href={href('serviceRequest', locale)}
+                className="group inline-flex w-full items-center justify-between gap-6 bg-white px-6 py-5 text-navy-950 transition-colors hover:bg-navy-100"
+              >
+                <span>
+                  <span className="block font-medium">{ui.requestQuote[locale]}</span>
+                  <span className="mt-1 block text-xs text-navy-950/55">
+                    {locale === 'tr' ? 'Tekne · güzergâh · tarih' : 'Vessel · route · dates'}
+                  </span>
                 </span>
-              </span>
-              <Arrow className="shrink-0 transition-transform duration-300 group-hover:translate-x-1.5" />
-            </Link>
-            <Link
-              href={href('emergencyRequest', locale)}
-              className="group flex items-center justify-between gap-6 bg-signal px-7 py-6 text-navy-950 transition-colors hover:bg-signal-dark hover:text-white"
-            >
-              <span>
-                <span className="block text-lg font-semibold">{ui.emergencyRequest[locale]}</span>
-                <span className="mt-1 block text-sm opacity-70">
-                  {locale === 'tr' ? 'Gemi · pozisyon · durum' : 'Vessel · position · condition'}
-                </span>
-              </span>
-              <Arrow className="shrink-0 transition-transform duration-300 group-hover:translate-x-1.5" />
-            </Link>
+                <Arrow className="transition-transform duration-300 group-hover:translate-x-1" />
+              </Link>
+            </div>
           </div>
         </Container>
       </Section>

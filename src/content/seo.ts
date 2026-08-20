@@ -4,204 +4,134 @@ import type { PageKey } from '@/lib/routes'
 type SeoEntry = { title: string; description: string; keywords: string[] }
 
 /**
- * SEO ekseni: hizmet adi + operasyon tipi + cografya.
+ * SEO ekseni: hizmet adi + tekne tipi + cografya (Ege / Akdeniz / Marmara).
  * Basliklar 60, aciklamalar 155 karakter civarinda tutulmustur.
  */
 export const seo: Record<PageKey, Record<Locale, SeoEntry>> = {
   home: {
     tr: {
-      title: 'Römorkör Refakat, Yedekleme ve Denizcilik Hizmetleri',
+      title: 'Yat Transferi, Yat Personeli ve Bakım Hizmetleri',
       description:
-        'Boğaz geçişlerinde refakat, açık deniz yedekleme, bollard pull ve gemi deneme testleri, personel temini ve 7/24 acil müdahale. Marmara, Boğazlar ve Türkiye kıyıları.',
-      keywords: ['römorkör hizmeti', 'refakat römorkörü', 'yedekleme hizmeti', 'bollard pull testi', 'gemi personeli temini'],
+        'Ege, Akdeniz ve Marmara kıyılarında yat transferi, belgeli kaptan ve mürettebat temini, rutin bakım-tutum ve arıza müdahalesi. UMAS Maritime.',
+      keywords: ['yat transferi', 'yat delivery', 'yat personeli', 'yat kaptanı', 'yat bakım onarım'],
     },
     en: {
-      title: 'Escort Towage, Marine Towing & Trials — UMAS Maritime',
+      title: 'Yacht Delivery, Crew and Maintenance — UMAS Maritime',
       description:
-        'Escort towage on strait transits, ocean and coastal towing, bollard pull and sea trials, crew supply and 24/7 emergency response across Türkiye and the Black Sea.',
-      keywords: ['escort towage', 'towage services', 'bollard pull test', 'sea trials', 'marine crew supply'],
+        'Yacht delivery, certificated masters and crew, routine maintenance and breakdown response along the Aegean, Mediterranean and Marmara coasts.',
+      keywords: ['yacht delivery Turkey', 'yacht crew', 'yacht maintenance', 'yacht skipper hire', 'Aegean yacht delivery'],
     },
   },
   company: {
     tr: {
-      title: 'Kurumsal — Ekip, Yetkinlik ve Çalışma Biçimimiz',
+      title: 'Kurumsal — Nasıl Çalışıyoruz',
       description:
-        'Kim olduğumuz, refakat ve yedekleme işini hangi disiplinle yürüttüğümüz ve armatör, acente ve tersanelerle nasıl çalıştığımız.',
-      keywords: ['denizcilik firması', 'römorkör firması', 'kurumsal'],
+        'Yat transferi, personel temini ve teknik bakımı tek elden yürüten bir denizcilik firmasıyız. Çalışma kurallarımız ve kapsamımız.',
+      keywords: ['yat hizmetleri firması', 'denizcilik firması', 'kurumsal'],
     },
     en: {
-      title: 'Company — Team, Capability and How We Work',
+      title: 'Company — How We Work',
       description:
-        'Who we are, the discipline behind our escort and towage work, and how we work with owners, agents and shipyards.',
-      keywords: ['maritime company', 'tug operator Turkey', 'about'],
+        'A marine company running yacht delivery, crew supply and technical maintenance under one roof. Our working rules and our scope.',
+      keywords: ['yacht services company', 'marine services Turkey', 'about'],
     },
   },
-  marineServices: {
+  delivery: {
     tr: {
-      title: 'Deniz Hizmetleri — Refakat, Yedekleme ve Deneme Testleri',
+      title: 'Yat Transferi — Ege, Akdeniz ve Marmara',
       description:
-        'Refakat, açık deniz yedekleme, bollard pull testi, gemi deneme seferi, standby ve personel temini; her biri operasyon tipine göre ayrı planlanır.',
-      keywords: ['deniz hizmetleri', 'römorkör hizmeti', 'marine services', 'standby römorkör'],
+        'Yatınızı belgeli ekiple gideceği limana götürüyoruz. Sefer öncesi kontrol, hava penceresi, rota planı, günlük pozisyon raporu ve varışta teslim.',
+      keywords: ['yat transferi', 'yat delivery', 'tekne nakli', 'yat teslim seferi', 'yat götürme hizmeti'],
     },
     en: {
-      title: 'Marine Services — Escort, Towage, Trials and Standby',
+      title: 'Yacht Delivery — Aegean, Mediterranean, Marmara',
       description:
-        'Escort, ocean towage, bollard pull testing, sea trials, standby and crew supply — each planned separately by operation type.',
-      keywords: ['marine services', 'tug services', 'standby vessel', 'marine support Turkey'],
+        'We deliver your yacht with a certificated crew: pre-departure inspection, weather window, passage plan, daily position reports and handover on arrival.',
+      keywords: ['yacht delivery', 'yacht delivery Turkey', 'boat transport by sea', 'delivery skipper', 'Mediterranean yacht delivery'],
     },
   },
-  escortTowage: {
+  crew: {
     tr: {
-      title: 'Refakat Hizmeti (Escort Towage) — Boğaz Geçişleri',
+      title: 'Yat Personeli — Kaptan, Makinist ve Mürettebat',
       description:
-        'Boğaz ve kanal geçişlerinde, hassas yük ve büyük boyutlu gemilerde dümen veya makine kaybına karşı hazır bekleyen refakat römorkörü.',
-      keywords: ['refakat hizmeti', 'escort towage', 'boğaz geçişi römorkör', 'refakat römorkörü', 'İstanbul Boğazı römorkör'],
+        'Yatınız için belgeli kaptan, makinist, mürettebat ve aşçı temini. Sezonluk, sefer bazlı veya gün bazlı; belge ve deneyim önceden doğrulanır.',
+      keywords: ['yat personeli', 'yat kaptanı', 'yat mürettebatı', 'tekne kaptanı kiralama', 'sezonluk yat personeli'],
     },
     en: {
-      title: 'Escort Towage — Strait and Canal Transits',
+      title: 'Yacht Crew — Masters, Engineers and Deckhands',
       description:
-        'An escort tug held in readiness for strait and canal transits, sensitive cargoes and large vessels, against loss of steering or propulsion.',
-      keywords: ['escort towage', 'escort tug', 'strait transit escort', 'tanker escort', 'Bosphorus escort tug'],
+        'Certificated masters, engineers, deckhands and cooks for your yacht — by season, by passage or by the day, with papers verified in advance.',
+      keywords: ['yacht crew', 'hire yacht skipper', 'yacht deckhand', 'yacht engineer', 'seasonal yacht crew'],
     },
   },
-  towage: {
+  maintenance: {
     tr: {
-      title: 'Yedekleme Hizmetleri — Açık Deniz Çekme ve Mavna',
+      title: 'Yat Bakım ve Onarım — Kışlama ve Arıza',
       description:
-        'Mavna, ponton, yüzer ekipman ve seyir kabiliyeti kısıtlı gemilerin limanlar arası çekilmesi. Tow survey, halat donanımı ve hava penceresi planlaması dahil.',
-      keywords: ['yedekleme hizmetleri', 'römorkör', 'açık deniz yedekleme', 'mavna çekme', 'ponton çekme'],
+        'Rutin bakım-tutum, kışlama, sezon açılışı ve arıza müdahalesi. Makine, elektrik ve tesisat işleri fotoğraflı raporla belgelenir.',
+      keywords: ['yat bakım', 'yat onarım', 'tekne bakımı', 'yat kışlama', 'yat motor bakımı'],
     },
     en: {
-      title: 'Towage Services — Ocean and Coastal Towing',
+      title: 'Yacht Maintenance & Repair — Winterisation and Faults',
       description:
-        'Inter-port tows of barges, pontoons, floating equipment and vessels with restricted manoeuvrability, including tow survey and weather-window planning.',
-      keywords: ['towage services', 'ocean towage', 'barge tow', 'dead ship tow', 'tug boat services'],
-    },
-  },
-  trials: {
-    tr: {
-      title: 'Bollard Pull Testi ve Gemi Deneme Seferleri',
-      description:
-        'Römorkörler için sertifikalandırmaya uygun bollard pull testi; gemiler için hız, dönüş dairesi, tornistan ve makine deneme seferleri.',
-      keywords: ['bollard pull testi', 'çekme gücü testi', 'gemi deneme seferi', 'sea trial', 'hız denemesi'],
-    },
-    en: {
-      title: 'Bollard Pull Tests and Sea Trials',
-      description:
-        'Certification-grade bollard pull testing for tugs, and speed, turning circle, crash-stop and machinery trials for vessels.',
-      keywords: ['bollard pull test', 'sea trials', 'speed trial', 'turning circle test', 'tug performance test'],
-    },
-  },
-  crewing: {
-    tr: {
-      title: 'Gemi Personeli Temini — Kaptan, Makinist ve Tayfa',
-      description:
-        'Römorkör, hizmet teknesi ve saha operasyonları için belgeli kaptan, makinist, zabit ve tayfa temini. STCW uyumu ve belge takibi dahil.',
-      keywords: ['gemi personeli temini', 'römorkör kaptanı', 'makinist temini', 'denizci temini', 'STCW personel'],
-    },
-    en: {
-      title: 'Marine Crew Supply — Masters, Engineers and Ratings',
-      description:
-        'Certificated masters, engineers, officers and ratings for tugs, workboats and shore operations, with STCW compliance and certificate tracking.',
-      keywords: ['marine crew supply', 'tug master', 'marine manning', 'STCW crew', 'crew agency Turkey'],
-    },
-  },
-  emergency: {
-    tr: {
-      title: 'Acil Müdahale — 7/24 Römorkör ve Deniz Desteği',
-      description:
-        'Makine arızası, yedeksiz kalma ve sürüklenen demir durumlarında acil römorkör müdahalesi, emniyetli bölgeye çekme ve saha koordinasyonu.',
-      keywords: ['acil müdahale', 'acil römorkör', 'makine arızası çekme', '7/24 römorkör'],
-    },
-    en: {
-      title: 'Emergency Response — 24/7 Tug Assistance',
-      description:
-        'Urgent tug response, tow to a place of safety and on-scene coordination for machinery failure, loss of propulsion and dragging anchor.',
-      keywords: ['emergency towing', 'emergency tug', 'vessel assistance', 'dead ship tow', '24/7 marine response'],
-    },
-  },
-  operatingAreas: {
-    tr: {
-      title: 'Operasyon Bölgeleri — Marmara, Boğazlar ve Türkiye',
-      description:
-        'İstanbul ve Çanakkale boğazları, Marmara limanları, Türkiye kıyıları ile Karadeniz ve Akdeniz havzalarında faaliyet.',
-      keywords: ['İstanbul Boğazı römorkör', 'Marmara römorkör', 'Karadeniz yedekleme', 'operasyon bölgeleri'],
-    },
-    en: {
-      title: 'Operating Areas — Marmara, Turkish Straits and Beyond',
-      description:
-        'Active across the Istanbul and Çanakkale straits, the Marmara ports, the Turkish coastline and the Black Sea and Mediterranean basins.',
-      keywords: ['Turkish Straits tug', 'Bosphorus towage', 'Black Sea towage', 'Marmara marine services'],
+        'Routine maintenance, winterisation, season fit-out and breakdown response. Engine, electrical and plumbing work documented with photographs.',
+      keywords: ['yacht maintenance', 'yacht repair', 'winterisation', 'boat servicing Turkey', 'yacht engine service'],
     },
   },
   operations: {
     tr: {
-      title: 'Operasyonlar — Saha Kayıtları ve Vaka Anlatımları',
+      title: 'Seferler — Saha Kayıtları',
       description:
-        'Yürüttüğümüz refakat geçişleri, çekme seferleri ve deneme testlerinden kısa saha kayıtları; kararlar ve sonuçlar.',
-      keywords: ['denizcilik operasyonları', 'römorkör operasyonu', 'vaka çalışması'],
+        'Yürüttüğümüz transfer, bakım ve sezon çalışmalarından kısa saha kayıtları; kararlar ve sonuçlar.',
+      keywords: ['yat transfer örnekleri', 'sefer kaydı', 'referans'],
     },
     en: {
-      title: 'Operations — Field Records and Case Notes',
+      title: 'Passages — Field Records',
       description:
-        'Short field records from escort transits, tow voyages and trials we have run — the decisions and the outcomes.',
-      keywords: ['maritime operations', 'towage case study', 'escort operation'],
+        'Short field records from the deliveries, maintenance jobs and seasons we have run — the decisions and the outcomes.',
+      keywords: ['yacht delivery case study', 'passage record', 'references'],
     },
   },
   insights: {
     tr: {
-      title: 'Bilgi Merkezi — Bollard Pull, Tow Survey ve Refakat',
+      title: 'Bilgi Merkezi — Hava Penceresi, Kışlama, Sigorta',
       description:
-        'Bollard pull hesabı, tow survey, refakat kararı, hava penceresi seçimi ve STCW belge takibi üzerine uygulamaya dönük notlar.',
-      keywords: ['bollard pull hesabı', 'tow survey', 'refakat planlama', 'denizcilik rehberi'],
+        'Ege’de hava penceresi seçimi, kışlama kontrol listesi, poliçe maddeleri ve yeterlik belgeleri üzerine uygulamaya dönük notlar.',
+      keywords: ['yat sigortası transfer', 'kışlama listesi', 'hava penceresi', 'yeterlik belgesi'],
     },
     en: {
-      title: 'Insights — Bollard Pull, Tow Survey and Escort Planning',
+      title: 'Insights — Weather Windows, Winterisation, Insurance',
       description:
-        'Practical notes on bollard pull calculation, tow survey, escort decisions, weather windows and STCW certificate tracking.',
-      keywords: ['bollard pull calculation', 'tow survey', 'escort planning', 'towing guide'],
+        'Practical notes on choosing a weather window in the Aegean, winterisation checklists, policy clauses and certificates of competency.',
+      keywords: ['yacht insurance delivery', 'winterisation checklist', 'weather window', 'skipper certificate'],
     },
   },
   contact: {
     tr: {
-      title: 'İletişim — 7/24 Operasyon Hattı ve Talep Kanalları',
+      title: 'İletişim — Teklif ve Bilgi',
       description:
-        'Operasyon ekibimize doğrudan ulaşın. Acil römorkör ihtiyacı ve deniz desteği için 7/24 operasyon hattı açıktır.',
-      keywords: ['denizcilik iletişim', '7/24 operasyon hattı', 'römorkör iletişim'],
+        'Transfer, personel ve bakım talepleriniz için doğrudan bize ulaşın. Tekne bilgisi ve tarihle yazın, aynı gün dönüş yapalım.',
+      keywords: ['yat hizmetleri iletişim', 'yat transferi teklif', 'iletişim'],
     },
     en: {
-      title: 'Contact — 24/7 Operations Desk and Request Channels',
+      title: 'Contact — Quotes and Enquiries',
       description:
-        'Reach our operations team directly. The 24/7 operations line is open for urgent tug requirements and marine assistance.',
-      keywords: ['maritime contact', '24/7 operations', 'tug contact'],
+        'Reach us directly for delivery, crew and maintenance enquiries. Write with the vessel details and dates and we will come back the same day.',
+      keywords: ['yacht services contact', 'yacht delivery quote', 'contact'],
     },
   },
   serviceRequest: {
     tr: {
-      title: 'Teklif Talebi — Refakat, Yedekleme ve Test',
+      title: 'Teklif Talebi — Transfer, Personel, Bakım',
       description:
-        'Operasyon türü, gemi bilgisi, bölge ve tarih paylaşın; uygun römorkör ve fiyat alternatiflerini birlikte değerlendirelim.',
-      keywords: ['römorkör teklifi', 'yedekleme teklifi', 'refakat teklifi', 'bollard pull teklifi'],
+        'Tekne bilgisi, güzergâh ve tarih paylaşın; gerçekçi bir süre ve fiyat için ihtiyacımız olan bilgiler bu formda.',
+      keywords: ['yat transferi teklif', 'yat personeli talebi', 'yat bakım teklifi'],
     },
     en: {
-      title: 'Request a Quote — Escort, Towage and Testing',
+      title: 'Request a Quote — Delivery, Crew, Maintenance',
       description:
-        'Share operation type, vessel details, area and dates; we will come back with suitable tug and pricing alternatives.',
-      keywords: ['towage quote', 'escort tug quote', 'bollard pull quote', 'marine services enquiry'],
-    },
-  },
-  emergencyRequest: {
-    tr: {
-      title: 'Acil Müdahale Talebi — 7/24 Operasyon Formu',
-      description:
-        'Gemi adı, IMO numarası, mevcut pozisyon ve durum bilgisiyle acil müdahale talebi oluşturun. Talepler 7/24 karşılanır.',
-      keywords: ['acil müdahale talebi', 'acil römorkör talebi', 'deniz desteği'],
-    },
-    en: {
-      title: 'Emergency Request — 24/7 Operations Form',
-      description:
-        'Raise an urgent request with vessel name, IMO number, current position and condition. Answered around the clock.',
-      keywords: ['emergency tug request', 'vessel in distress', 'urgent marine assistance'],
+        'Share the vessel details, route and dates. This form carries everything we need for a realistic duration and price.',
+      keywords: ['yacht delivery quote', 'yacht crew enquiry', 'yacht maintenance quote'],
     },
   },
   credits: {

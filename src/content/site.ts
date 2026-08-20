@@ -17,10 +17,10 @@ export const site = {
   brand: 'UMAS',
   brandSuffix: 'MARITIME',
 
-  /** Cati kimlik: romorkor hizmetleri ekseninde */
+  /** Cati kimlik: yat hizmetleri ekseninde */
   tagline: {
-    tr: 'Refakat, Yedekleme & Denizcilik Hizmetleri',
-    en: 'Escort, Towage & Marine Services',
+    tr: 'Yat Transferi, Personel ve Teknik Servis',
+    en: 'Yacht Delivery, Crew and Technical Support',
   },
 
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.umasmaritime.com',

@@ -1,8 +1,22 @@
 # UMAS Maritime — Web Sitesi
 
-Refakat (escort), yedekleme (towage), deneme testleri, personel temini ve acil
-müdahale hizmetleri üzerine kurulu kurumsal site. Benchmark & Strateji Raporu'ndaki
-bilgi mimarisi, içerik modeli ve SEO yaklaşımı bu konumlandırmaya uyarlanmıştır.
+**Yat hizmetleri** üzerine kurulu kurumsal site: yat transferi (delivery),
+yat personeli temini ve bakım-onarım. Ege, Akdeniz ve Marmara kıyıları.
+
+### Kapsam dışı — bilinçli olarak
+
+Aşağıdaki hizmetler sitede **hiçbir biçimde iddia edilmez**:
+
+| Hizmet | Sebep |
+|---|---|
+| Refakat (escort) | Türk karasularında pilotaj teşkilatları ve Kıyı Emniyeti yetkisinde; kabotaj gereği Türk bayraklı römorkör zorunlu |
+| Acil müdahale / kurtarma | Aynı yetki alanı |
+| Römorkörcülük (towage) | İlerleyen aşamada değerlendirilecek |
+| Tersane işleri | Gövde onarımı, motor revizyonu, boya, büyük tadilat — yönlendirme yapılır |
+| Denizcilik eğitimi | Sertifika kursu verilmiyor |
+
+Bu sınırlar `src/lib/routes.ts` ve `src/content/pages/company.ts` içinde yazılıdır.
+Yeni hizmet eklemeden önce yetki ve mevzuat kontrolü yapılmalıdır.
 
 **Stack:** Next.js 16 (App Router) · React 19 · Tailwind CSS 4 · TypeScript
 
@@ -66,11 +80,10 @@ Blok tipleri: `prose` · `grid` · `steps` · `datalist` · `callout` · `faq` �
 sitemap ve dil değiştirici bu tek haritadan üretilir.
 
 ```
-/tr/refakat-hizmeti        ↔  /en/escort-towage
-/tr/yedekleme-hizmetleri   ↔  /en/towage-services
-/tr/deneme-testleri        ↔  /en/sea-trials
-/tr/personel-temini        ↔  /en/crew-supply
-/tr/acil-mudahale          ↔  /en/emergency-response
+/tr/yat-transferi     ↔  /en/yacht-delivery
+/tr/yat-personeli     ↔  /en/yacht-crew
+/tr/yat-bakim-onarim  ↔  /en/yacht-maintenance
+/tr/seferler          ↔  /en/passages
 ```
 
 Yeni sayfa eklemek: `routes.ts`'e kayıt → `seo.ts`'e başlık/açıklama →
@@ -85,8 +98,7 @@ Rapor bölüm 10 uyarınca genel iletişim formu yerine iki iş odaklı form:
 
 | Form | URL (TR / EN) | Alanlar |
 |------|---------------|---------|
-| Teklif Talebi | `/tr/teklif-talebi` · `/en/request-a-quote` | Hizmet türü, bölge, gemi/ünite bilgisi, LOA/Beam/Draft, GT/DWT, tarih, süre, kapsam, dosya, iletişim |
-| Acil Müdahale | `/tr/acil-mudahale-talebi` · `/en/emergency-request` | Gemi adı, IMO, pozisyon, durum, LOA/Beam/Draft, GT/DWT, aciliyet, ekler, 7/24 iletişim |
+| Teklif Talebi | `/tr/teklif-talebi` · `/en/request-a-quote` | Hizmet türü, zamanlama, tekne tipi/marka/boy/yıl, konum, varış, teknik durum, talep, sigorta, dosya, iletişim |
 
 **Teknik:** React Server Actions (`src/lib/actions.ts`). Sunucu tarafı doğrulama,
 honeypot bot koruması, dosya eki (en fazla 3 / 8 MB), TR/EN hata mesajları.
@@ -166,7 +178,7 @@ bu adres sayfaların hiçbirinde görünmez, `site.requestInbox` içinde tutulur
 
 ## Görseller
 
-12 görsel `public/images/` altında, kayıtları `src/content/images.ts` içinde.
+18 görsel `public/images/` altında, kayıtları `src/content/images.ts` içinde.
 Her görselin genişlik/yükseklik, TR/EN alt metni, blur önizlemesi ve lisans bilgisi kayıtlı.
 
 | Nerede | Ne |

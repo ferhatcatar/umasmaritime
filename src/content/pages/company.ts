@@ -4,133 +4,95 @@ export const companyPage: PageContent = {
   hero: {
     eyebrow: { tr: 'Kurumsal', en: 'Company' },
     title: {
-      tr: 'Denizcilik işi, sözünüzün ne kadar dayandığıyla ölçülür',
-      en: 'Maritime work is measured by how well your word holds',
+      tr: 'Tekneniz emanet edildiğinde, emanet gibi davranılır',
+      en: 'When a boat is entrusted to us, she is treated as such',
     },
     lead: {
-      tr: 'Refakat, yedekleme, deneme testleri, personel temini ve acil müdahale hizmetlerini tek operasyon disipliniyle yürüten bir denizcilik firmasıyız. İşimizin özü, verdiğimiz saatte doğru römorkörün doğru yerde olmasıdır.',
-      en: 'We are a maritime company running escort, towage, trials, crew supply and emergency response under one operating discipline. At the core of the work is having the right tug in the right place at the hour we promised.',
+      tr: 'Yat transferi, personel temini ve teknik bakım hizmetlerini tek elden yürüten bir denizcilik firmasıyız. Ege, Akdeniz ve Marmara kıyılarında çalışıyoruz.',
+      en: 'We are a marine company running yacht delivery, crew supply and technical maintenance under one roof, working along the Aegean, Mediterranean and Marmara coasts.',
     },
-    image: 'turkish-port',
+    image: 'marina-aerial-tr',
+    meta: [
+      { term: { tr: 'Kapsam', en: 'Coverage' }, value: { tr: 'Ege · Akdeniz · Marmara', en: 'Aegean · Med · Marmara' } },
+      { term: { tr: 'Hizmet hatları', en: 'Service lines' }, value: { tr: 'Transfer · Personel · Bakım', en: 'Delivery · Crew · Maintenance' } },
+    ],
   },
   cta: 'quote',
   blocks: [
     {
       type: 'prose',
       eyebrow: { tr: 'Kim olduğumuz', en: 'Who we are' },
-      title: { tr: 'Türkiye merkezli, uluslararası çalışan bir operasyon ekibi', en: 'A Türkiye-based operations team working internationally' },
+      title: { tr: 'Üç iş, tek sorumluluk', en: 'Three services, one responsibility' },
       body: {
         tr: [
-          // TODO: Sirket gecmisi netlestiginde bu paragraf gercek bilgilerle degistirilmeli.
-          'Marmara ve boğazlar hattında yerleşik, Türkiye kıyıları ile Karadeniz ve Akdeniz havzasında çalışan bir denizcilik firmasıyız. Ekibimiz operasyon masası, saha koordinasyonu ve personel yönetimi olmak üzere üç ana fonksiyondan oluşur.',
-          'Römorkör işi, taahhüt ile saha arasındaki mesafenin kapatılmasıdır. Bir geçişe refakat sözü verildiyse römorkörün o saatte, o pozisyonda ve o güçte olması gerekir; ara çözüm yoktur.',
-          'Bu nedenle çalışma biçimimiz basittir: baştan gerçekçi konuş, yazılı kayıt tut, sorun büyümeden haber ver.',
+          'Bir yat sahibinin karşılaştığı işler genelde birbirinden kopuktur: transferi bir ekip yapar, bakımı başka biri üstlenir, mürettebatı üçüncü bir yerden bulursunuz. Arada kalan boşluklar da tekne sahibinin problemi olur.',
+          'Biz bu üçünü tek elde topluyoruz. Transferi yapan ekip, teknenin bakım geçmişini biliyor; bakımı yapan kişi, teknenin nasıl kullanıldığını görüyor. Bilgi bir yerde birikiyor.',
+          'Ölçeğimiz küçük ve bunu saklamıyoruz. Kaldıramayacağımız işi almıyor, yapamayacağımız tarihi vermiyoruz. Kapsamımız dışındaki işlerde doğru adresi söylemek de hizmetin parçası.',
         ],
         en: [
-          'We are a maritime company based on the Marmara and straits corridor, working along the Turkish coastline and across the Black Sea and Mediterranean basins. The team is built around three functions: the operations desk, field coordination and crew management.',
-          'Tug work is about closing the distance between a promise and the field. If an escort has been committed for a transit, the tug must be there at that hour, in that position, with that pull. There is no partial version.',
-          'So our way of working is simple: be realistic from the start, keep everything on the record, and raise a problem before it grows.',
+          'The jobs a yacht owner faces are usually disconnected: one crew does the delivery, someone else handles maintenance, the crew comes from a third place. The gaps between them become the owner’s problem.',
+          'We bring the three together. The crew running the delivery knows the maintenance history; the person doing the maintenance sees how she is used. The knowledge accumulates in one place.',
+          'We are small and we do not hide it. We do not take work we cannot carry or give dates we cannot keep. Pointing you to the right address for work outside our scope is part of the service too.',
         ],
       },
-      photo: 'turkish-terminal',
-    },
-    {
-      type: 'grid',
-      eyebrow: { tr: 'Çalışma ilkelerimiz', en: 'How we work' },
-      title: { tr: 'Dört ilke, her dosyada aynı', en: 'Four principles, applied to every file' },
-      columns: 2,
-      tone: 'muted',
-      items: [
-        {
-          code: '01',
-          title: { tr: 'Gerçekçi taahhüt', en: 'Realistic commitment' },
-          body: {
-            tr: 'Tutulamayacak bir tarih ya da seviye vermeyiz. İşi almak için verilen iyimser söz, sonradan iki tarafı da zarara sokar.',
-            en: 'We do not give a date or a level we cannot hold. An optimistic promise made to win the job costs both sides later.',
-          },
-        },
-        {
-          code: '02',
-          title: { tr: 'Yazılı kayıt', en: 'Everything on the record' },
-          body: {
-            tr: 'Mutabakatlar recap ve yazışmayla kayıt altına alınır. Sözlü anlaşma, ihtilaf anında kimseyi korumaz.',
-            en: 'Agreements are captured in recaps and correspondence. A verbal understanding protects nobody when a dispute arises.',
-          },
-        },
-        {
-          code: '03',
-          title: { tr: 'Erken uyarı', en: 'Early warning' },
-          body: {
-            tr: 'Gecikme, hasar veya sapma ihtimali belirdiğinde beklemeyiz. Kötü haber, geç geldiğinde daha pahalıdır.',
-            en: 'When a delay, damage or deviation becomes likely, we do not wait. Bad news gets more expensive the later it arrives.',
-          },
-        },
-        {
-          code: '04',
-          title: { tr: 'Tek sorumlu', en: 'A named owner' },
-          body: {
-            tr: 'Her dosyanın adı belli bir sorumlusu vardır. Muhatap değişikliğinde bilgi kaybı yaşanmaz.',
-            en: 'Every file has a named owner, so information is not lost when the point of contact changes.',
-          },
-        },
-      ],
+      photo: 'marina-tr',
     },
     {
       type: 'datalist',
-      eyebrow: { tr: 'Yetkinlik alanları', en: 'Capabilities' },
-      title: { tr: 'Hangi işi hangi disiplinle yürütüyoruz', en: 'The discipline behind each service line' },
+      eyebrow: { tr: 'Çalışma biçimi', en: 'How we work' },
+      title: { tr: 'Her işte geçerli dört kural', en: 'Four rules that apply to every job' },
+      tone: 'muted',
       items: [
         {
-          term: { tr: 'Refakat ve çekme', en: 'Escort and towage' },
+          term: { tr: 'Yazılı teklif', en: 'Written quotation' },
           value: {
-            tr: 'Geçiş planlaması, bollard pull hesabı, halat donanımı, tow survey ve sefer takibi.',
-            en: 'Transit planning, bollard pull calculation, towline rigging, tow survey and voyage monitoring.',
+            tr: 'Kapsam, süre ve bedel işe başlamadan yazılı olarak belirlenir. Sözlü mutabakatla iş başlamaz.',
+            en: 'Scope, duration and price are agreed in writing before work starts. Nothing begins on a verbal understanding.',
           },
         },
         {
-          term: { tr: 'Deneme testleri', en: 'Trials and testing' },
+          term: { tr: 'Onaysız iş yok', en: 'No unapproved work' },
           value: {
-            tr: 'Bollard pull test düzeneği, ölçüm, gemi deneme seferi organizasyonu ve klas katılımı.',
-            en: 'Bollard pull test set-up, measurement, sea trial organisation and class attendance.',
+            tr: 'İş sırasında ortaya çıkan ek kalemler ayrıca sorulur; onaylanmayan hiçbir kalem faturaya girmez.',
+            en: 'Anything discovered mid-job is raised separately; nothing unapproved reaches the invoice.',
           },
         },
         {
-          term: { tr: 'Personel', en: 'Crewing' },
+          term: { tr: 'Fotoğraflı kayıt', en: 'Photographic record' },
           value: {
-            tr: 'Belge doğrulama, STCW uyumu, vardiya planlama ve yedekleme.',
-            en: 'Certificate verification, STCW compliance, watch planning and cover.',
+            tr: 'Yapılan iş fotoğrafla belgelenir. Siz teknede olsanız da olmasanız da aynı rapor iletilir.',
+            en: 'Work is documented with photographs. The same report is issued whether or not you were aboard.',
           },
         },
         {
-          term: { tr: 'Acil müdahale koordinasyonu', en: 'Emergency coordination' },
+          term: { tr: 'Gerçekçi tarih', en: 'Realistic dates' },
           value: {
-            tr: 'Kaynak yönlendirme, liman otoritesi ve acente iletişimi, 7/24 nöbet.',
-            en: 'Mobilisation, port authority and agency liaison, 24/7 duty cover.',
+            tr: 'Hava beklenmesi gerekiyorsa beklenir. İşi almak için verilen iyimser tarih, iki tarafı da zarara sokar.',
+            en: 'If weather has to be waited out, it is waited out. An optimistic date given to win the job costs both sides.',
           },
         },
       ],
     },
     {
-      type: 'callout',
-      title: { tr: 'Rolümüz konusunda şeffaflık', en: 'Transparency about our role' },
-      body: {
-        tr: 'Hangi işte doğrudan operasyonu yürüttüğümüzü, hangi işte koordinasyon sağladığımızı baştan yazılı olarak belirtiriz. Sahip olmadığımız bir filoyu ya da üstlenmediğimiz bir sıfatı ima etmeyiz; kurtarma (salvage) hizmeti vermiyoruz.',
-        en: 'We state in writing, at the outset, where we run the operation directly and where we provide coordination. We do not imply a fleet we do not own or a capacity we have not assumed, and we do not provide salvage services.',
+      type: 'photoband',
+      image: 'bay-aerial',
+      caption: {
+        tr: 'Ege, Akdeniz ve Marmara kıyılarında çalışıyoruz — bildiğimiz sular, bildiğimiz marinalar.',
+        en: 'We work the Aegean, Mediterranean and Marmara coasts — waters we know, marinas we know.',
       },
     },
     {
-      type: 'photoband',
-      image: 'turkish-terminal',
-      height: 'short',
-      caption: {
-        tr: 'Türk limanlarında yerleşik ağ — acente, römorkör ve terminal ilişkileri kuruludur.',
-        en: 'An established network in Turkish ports — agency, tug and terminal relationships are in place.',
+      type: 'callout',
+      title: { tr: 'Kapsam konusunda net olalım', en: 'Let us be clear about scope' },
+      body: {
+        tr: 'Yat transferi, personel temini ve rutin bakım-onarım yapıyoruz. Tersane işleri — gövde onarımı, motor revizyonu, boya ve büyük tadilat — kapsamımız dışındadır; bu işlerde uygun tersaneye yönlendirir, isterseniz süreci sizin adınıza takip ederiz. Denizcilik eğitimi ve sertifika kursu vermiyoruz.',
+        en: 'We provide yacht delivery, crew supply and routine maintenance. Yard work — hull repair, engine overhaul, paintwork and major refit — falls outside our scope; we refer you to a suitable yard and, if you wish, follow the job on your behalf. We do not run maritime training or certification courses.',
       },
     },
     {
       type: 'related',
       title: { tr: 'Devamı', en: 'Continue' },
-      keys: ['operations', 'operatingAreas', 'contact'],
+      keys: ['delivery', 'operations', 'contact'],
     },
   ],
 }

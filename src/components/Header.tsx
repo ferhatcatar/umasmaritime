@@ -56,17 +56,14 @@ export function Header({ locale }: { locale: Locale }) {
       {/* 7/24 operasyon seridi - rapor: 24/7 erisilebilirligi gorunur kilma */}
       <div className="bg-navy-950 text-white/70">
         <div className="mx-auto flex max-w-[110rem] items-center justify-between gap-4 px-6 py-2 text-xs sm:px-8 lg:px-12">
-          <p className="hidden truncate sm:block">{ui.emergencyNote[locale]}</p>
+          <p className="hidden truncate sm:block">{ui.topNote[locale]}</p>
           <div className="flex items-center gap-5">
             <a
               href={`tel:${site.contact.phone247.replace(/\s/g, '')}`}
               className="flex items-center gap-2 font-medium text-white transition-opacity hover:opacity-70"
             >
-              <span className="relative flex h-1.5 w-1.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-signal opacity-75" />
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-signal" />
-              </span>
-              <span className="eyebrow !tracking-[0.18em] text-white/60">{ui.emergencyLine[locale]}</span>
+              <span className="inline-flex h-1.5 w-1.5 rounded-full bg-signal" aria-hidden />
+              <span className="eyebrow !tracking-[0.18em] text-white/60">{ui.topLine[locale]}</span>
               <span className="font-mono tabular-nums">{site.contact.phone247}</span>
             </a>
             <LanguageSwitch locale={locale} other={other} currentKey={currentKey} />
@@ -202,14 +199,14 @@ export function Header({ locale }: { locale: Locale }) {
                 <span className="font-medium">{ui.requestQuote[locale]}</span>
                 <Arrow />
               </Link>
-              <Link href={href('emergencyRequest', locale)} className="flex items-center justify-between bg-signal px-5 py-4 font-semibold text-navy-950">
-                <span>{ui.emergencyRequest[locale]}</span>
+              <Link href={href('serviceRequest', locale)} className="flex items-center justify-between bg-signal px-5 py-4 font-semibold text-navy-950">
+                <span>{ui.contactUs[locale]}</span>
                 <Arrow />
               </Link>
             </div>
 
             <div className="mt-10 border-t border-white/10 pt-6 text-sm text-white/60">
-              <p className="eyebrow text-navy-300">{ui.emergencyLine[locale]}</p>
+              <p className="eyebrow text-navy-300">{ui.topLine[locale]}</p>
               <a href={`tel:${site.contact.phone247.replace(/\s/g, '')}`} className="mt-2 block font-mono text-lg text-white">
                 {site.contact.phone247}
               </a>

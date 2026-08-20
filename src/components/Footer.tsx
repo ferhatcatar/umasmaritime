@@ -25,26 +25,26 @@ export function Footer({ locale }: { locale: Locale }) {
               </span>
               <span className="mt-2 block max-w-md text-sm text-white/55">
                 {locale === 'tr'
-                  ? 'Operasyon türü, gemi bilgisi ve tarih ile nitelikli bir teklif alın.'
-                  : 'Send operation type, vessel details and dates for a qualified response.'}
+                  ? 'Tekne bilgisi, güzergâh ve tarih ile gerçekçi bir teklif alın.'
+                  : 'Send vessel details, route and dates for a realistic quotation.'}
               </span>
             </span>
             <Arrow className="h-6 w-6 shrink-0 transition-transform duration-300 group-hover:translate-x-1.5" />
           </Link>
 
           <Link
-            href={href('emergencyRequest', locale)}
+            href={href('contact', locale)}
             className="group flex items-center justify-between gap-6 py-12 lg:pl-12"
           >
             <span>
               <span className="eyebrow text-signal">02</span>
               <span className="mt-2 block text-2xl font-semibold tracking-tight sm:text-3xl">
-                {ui.emergencyRequest[locale]}
+                {ui.contactUs[locale]}
               </span>
               <span className="mt-2 block max-w-md text-sm text-white/55">
                 {locale === 'tr'
-                  ? 'Gemi, pozisyon ve durum bilgisiyle 7/24 operasyon ekibimize ulaşın.'
-                  : 'Reach our 24/7 operations desk with vessel, position and condition.'}
+                  ? 'Sorunuz varsa doğrudan yazın; ticari bir talep olmasa da cevap veririz.'
+                  : 'If you have a question, write directly; we answer even without a commercial enquiry.'}
               </span>
             </span>
             <Arrow className="h-6 w-6 shrink-0 transition-transform duration-300 group-hover:translate-x-1.5" />
@@ -71,7 +71,7 @@ export function Footer({ locale }: { locale: Locale }) {
             <p className="eyebrow text-navy-300">{ui.contactUs[locale]}</p>
             <ul className="mt-5 space-y-3 text-sm">
               <li>
-                <span className="block text-xs text-white/40">{ui.emergencyLine[locale]}</span>
+                <span className="block text-xs text-white/40">{locale === 'tr' ? 'Telefon' : 'Phone'}</span>
                 <a href={`tel:${site.contact.phone247.replace(/\s/g, '')}`} className="font-mono text-white transition-opacity hover:opacity-70">
                   {site.contact.phone247}
                 </a>

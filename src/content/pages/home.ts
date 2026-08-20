@@ -4,168 +4,143 @@ type L = Record<Locale, string>
 
 /**
  * ANA SAYFA METINLERI
- * 01 HERO / 02 WHAT WE DO / 03 COVERAGE / 04 OPERATION TYPES
- * 05 HOW WE PLAN / 06 TRIALS & CREW / 07 WHY US / 08 OPERATIONS / 09 REQUEST
+ * 01 HERO / 02 WHAT WE DO / 03 HOW A DELIVERY RUNS / 04 WHY US / 05 FIELD
  */
 export const home = {
   hero: {
     eyebrow: {
-      tr: 'Marmara · Boğazlar · Türkiye Kıyıları',
-      en: 'Marmara · Turkish Straits · Türkiye',
+      tr: 'Ege · Akdeniz · Marmara',
+      en: 'Aegean · Mediterranean · Marmara',
     } as L,
     title: {
-      tr: 'Römorkör orada olduğu için hiçbir şey olmaz.',
-      en: 'Nothing happens, because the tug is already there.',
+      tr: 'Yatınızı uzman ekiple dilediğiniz noktaya götürüyoruz.',
+      en: 'We take your yacht to the point you choose, with a professional crew.',
     } as L,
     lead: {
-      tr: 'Boğaz geçişlerinde refakat, açık denizde yedekleme, bollard pull ve gemi deneme testleri, personel temini ve 7/24 acil müdahale. Tek operasyon masasından yürütülür.',
-      en: 'Escort on strait transits, towage at sea, bollard pull and vessel trials, crew supply and 24/7 emergency response — all run from a single operations desk.',
+      tr: 'Transfer seferleri, belgeli kaptan ve mürettebat temini, rutin bakım-tutum ve arıza müdahalesi. Üçü de aynı ekipte, aynı sorumlulukta.',
+      en: 'Delivery passages, certificated masters and crew, routine maintenance and breakdown response — all in one team, under one responsibility.',
     } as L,
   },
 
   whatWeDo: {
     eyebrow: { tr: 'Ne yapıyoruz', en: 'What we do' } as L,
     title: {
-      tr: 'Beş hizmet hattı, tek operasyon disiplini',
-      en: 'Five service lines, one operating discipline',
+      tr: 'Üç hizmet, tek sorumluluk',
+      en: 'Three services, one responsibility',
     } as L,
     lead: {
-      tr: 'Her hizmet hattının kendi teknik gereklilikleri var; ancak hepsi aynı hazırlık, takip ve raporlama standardıyla yürütülüyor.',
-      en: 'Each line has its own technical requirements, yet all are run to the same standard of preparation, follow-up and reporting.',
+      tr: 'Transferi yapan ekip teknenin bakım geçmişini bilir, bakımı yapan kişi teknenin nasıl kullanıldığını görür. Bilgi tek yerde birikir.',
+      en: 'The crew running the delivery knows the maintenance history; the person doing the maintenance sees how she is used. The knowledge accumulates in one place.',
     } as L,
   },
 
-  coverage: {
-    eyebrow: { tr: 'Operasyon bölgeleri', en: 'Coverage' } as L,
+  process: {
+    eyebrow: { tr: 'Transfer nasıl yürür', en: 'How a delivery runs' } as L,
     title: {
-      tr: 'Bulunduğumuz sular, bildiğimiz akıntılar',
-      en: 'The waters we sit in, the currents we know',
+      tr: 'Sefer, limandan çıkmadan önce başlar',
+      en: 'The passage begins before she leaves the berth',
     } as L,
     lead: {
-      tr: 'Bölge bilgisi haritadaki mesafeden fazlasıdır: akıntı rejimi, geçiş kuralları, trafik yoğunluğu ve hava penceresi. Çalıştığımız her bölgede bunları biliyoruz.',
-      en: 'Regional knowledge is more than distance on a chart: current regime, transit rules, traffic density and weather windows. We know these in every area we work.',
-    } as L,
-  },
-
-  planning: {
-    eyebrow: { tr: 'Nasıl planlıyoruz', en: 'How we plan' } as L,
-    title: {
-      tr: 'Talepten çözmeye, her adımın bir sorumlusu var',
-      en: 'From enquiry to casting off, every step has an owner',
-    } as L,
-    lead: {
-      tr: 'Römorkör işinde iyi sonuç sahada değil, planlama masasında belirlenir.',
-      en: 'In tug work the outcome is decided at the planning desk, not on the water.',
+      tr: 'İyi bir transferin farkı denizde değil, kalkıştan önceki hazırlıkta ortaya çıkar.',
+      en: 'What separates a good delivery shows in the preparation before departure, not at sea.',
     } as L,
     steps: [
       {
         no: '01',
-        title: { tr: 'Talep ve kapsam analizi', en: 'Enquiry and scope analysis' } as L,
+        title: { tr: 'Tekne kontrolü', en: 'Vessel inspection' } as L,
         body: {
-          tr: 'Operasyon türü, gemi veya ünite boyutları, bölge, tarih ve süre kayda alınır. Bu aşamada sorulmayan soru, sahada gecikme olarak geri döner.',
-          en: 'Operation type, vessel or unit dimensions, area, dates and duration are recorded. A question not asked here comes back as delay on site.',
+          tr: 'Makine, donanım, elektrik, emniyet ekipmanı ve belge geçerlilikleri yerinde incelenir; eksikler yazılı bildirilir.',
+          en: 'Machinery, rig, electrics, safety gear and certificate validity are checked on site, and shortfalls reported in writing.',
         } as L,
       },
       {
         no: '02',
-        title: { tr: 'Güç ve ekipman hesabı', en: 'Power and equipment calculation' } as L,
+        title: { tr: 'Rota ve hava penceresi', en: 'Route and weather window' } as L,
         body: {
-          tr: 'Gereken bollard pull, halat donanımı ve yedek ekipman belirlenir; hava ve akıntı koşulları hesaba katılır.',
-          en: 'Required bollard pull, towline arrangement and spare gear are specified, allowing for wind and current.',
+          tr: 'Güzergâh, günlük mesafe, ikmal noktaları ve sığınma limanları belirlenir; gerçekçi bir varış aralığı verilir.',
+          en: 'Route, daily distances, fuelling stops and ports of refuge are set, and a realistic arrival window is given.',
         } as L,
       },
       {
         no: '03',
-        title: { tr: 'İzin ve koordinasyon', en: 'Clearances and coordination' } as L,
+        title: { tr: 'Ekip, evrak ve sigorta', en: 'Crew, paperwork and insurance' } as L,
         body: {
-          tr: 'Liman otoritesi bildirimi, geçiş izinleri, kılavuz kaptan ve acente koordinasyonu tamamlanır.',
-          en: 'Port authority notification, transit permissions, pilot and agency coordination are completed.',
+          tr: 'Sefere uygun kaptan ve mürettebat belirlenir; poliçenin transferi kapsayıp kapsamadığı birlikte kontrol edilir.',
+          en: 'A master and crew suited to the passage are assigned, and we check together whether the policy covers a delivery.',
         } as L,
       },
       {
         no: '04',
-        title: { tr: 'Operasyon ve raporlama', en: 'Operation and reporting' } as L,
+        title: { tr: 'Sefer ve teslim', en: 'Passage and handover' } as L,
         body: {
-          tr: 'Saha boyunca pozisyon ve hava takibi sürdürülür; operasyon sonunda zaman çizelgesi ve kayıtlar teslim edilir.',
-          en: 'Position and weather are monitored throughout, and the timeline and records are handed over at completion.',
+          tr: 'Günlük pozisyon bilgisi paylaşılır; varışta bağlama, temizlik ve teslim tutanağı tamamlanır.',
+          en: 'Position is reported daily; on arrival she is moored, cleaned and handed over against a signed note.',
         } as L,
       },
     ],
-  },
-
-  services: {
-    eyebrow: { tr: 'Operasyon tipleri', en: 'Operation types' } as L,
-    title: {
-      tr: 'Refakat, çekme, test — her biri ayrı planlanır',
-      en: 'Escort, towage, testing — each planned separately',
-    } as L,
-    lead: {
-      tr: 'Bir boğaz geçişinde refakat ile açık denizde bir mavnanın çekilmesi aynı başlık altında toplanamaz. Her operasyon tipini ayrı ele alıyoruz.',
-      en: 'An escort through a strait and a barge tow offshore do not belong under one heading. We treat each operation type separately.',
-    } as L,
   },
 
   whyUs: {
     eyebrow: { tr: 'Neden biz', en: 'Why us' } as L,
     title: {
-      tr: 'Farkı yaratan şey, işin sıkıştığı andaki davranıştır',
-      en: 'The difference shows in how we behave when the job tightens',
+      tr: 'Farkı yaratan şey, siz teknede değilken yapılan iştir',
+      en: 'The difference is the work done while you are not aboard',
     } as L,
     items: [
       {
-        title: { tr: 'Kesintisiz erişim', en: 'Uninterrupted access' } as L,
+        title: { tr: 'Fotoğraflı kayıt', en: 'Photographic record' } as L,
         body: {
-          tr: 'Operasyon hattımız 7/24 açıktır. Gece yarısı gelen bir geçiş değişikliği de mesai içi bir talep kadar hızlı karşılanır.',
-          en: 'Our operations line is open around the clock. A transit change at midnight is handled as quickly as a request in office hours.',
+          tr: 'Yapılan her iş fotoğraflanır. Siz teknede olsanız da olmasanız da aynı rapor iletilir.',
+          en: 'Every job is photographed. The same report reaches you whether or not you were there.',
         } as L,
       },
       {
-        title: { tr: 'Boğaz bilgisi', en: 'Knowledge of the straits' } as L,
+        title: { tr: 'Onaysız iş yok', en: 'Nothing without approval' } as L,
         body: {
-          tr: 'Akıntı rejimi, geçiş kuralları ve trafik düzeni günlük takip edilir. Planı buna göre kurar, sürprizi azaltırız.',
-          en: 'Current regime, transit rules and traffic patterns are followed daily. We build the plan around them and cut down the surprises.',
+          tr: 'İş sırasında çıkan ek kalem ayrıca sorulur; onaylanmayan hiçbir şey faturaya girmez.',
+          en: 'Anything found mid-job is raised separately; nothing unapproved reaches the invoice.',
         } as L,
       },
       {
-        title: { tr: 'Belgeli kadro', en: 'Certificated crew' } as L,
+        title: { tr: 'Gerçekçi tarih', en: 'Realistic dates' } as L,
         body: {
-          tr: 'Sahaya çıkan her personelin belgesi önceden doğrulanır. Eksik evrak yüzünden duran operasyon bizim işimiz değildir.',
-          en: 'Every person we put on site has documentation verified beforehand. An operation stopped by missing paperwork is not our way of working.',
+          tr: 'Hava beklenmesi gerekiyorsa beklenir. İşi almak için verilen iyimser tarih iki tarafı da zarara sokar.',
+          en: 'If weather must be waited out, it is. An optimistic date given to win the job costs both sides.',
+        } as L,
+      },
+      {
+        title: { tr: 'Belgeli ekip', en: 'Certificated crew' } as L,
+        body: {
+          tr: 'Tekneye çıkan herkesin yeterlik belgesi ve deneyimi önceden doğrulanır. Eksik belgeyle kimse gitmez.',
+          en: 'Everyone who steps aboard has had their certificate and experience verified. Nobody sails on incomplete papers.',
         } as L,
       },
       {
         title: { tr: 'Tek muhatap', en: 'One point of contact' } as L,
         body: {
-          tr: 'Planlama, saha ve evrak akışı için ayrı ayrı kişi aramanız gerekmez. Dosyanın sorumlusu bellidir.',
-          en: 'You do not chase separate people for planning, field work and documentation. Each file has a named owner.',
+          tr: 'Transfer, personel ve bakım için ayrı ayrı kişi aramanız gerekmez. Dosyanın sorumlusu bellidir.',
+          en: 'You do not chase separate people for delivery, crew and maintenance. Each file has a named owner.',
         } as L,
       },
       {
-        title: { tr: 'Ölçülebilir çıktı', en: 'Measurable output' } as L,
+        title: { tr: 'Bildiğimiz sular', en: 'Waters we know' } as L,
         body: {
-          tr: 'Test ve operasyon sonuçları koşullarıyla birlikte raporlanır. Rakamın hangi şartlarda alındığı da kayıttadır.',
-          en: 'Test and operation results are reported together with their conditions. The circumstances behind a figure are on record too.',
-        } as L,
-      },
-      {
-        title: { tr: 'Gerçekçi taahhüt', en: 'Realistic commitment' } as L,
-        body: {
-          tr: 'Tutulamayacak bir saat veya güç vermeyiz. İşi almak için verilen iyimser söz, sahada iki tarafı da zarara sokar.',
-          en: 'We do not promise an hour or a pull we cannot deliver. An optimistic commitment made to win the job costs both sides on the water.',
+          tr: 'Ege, Akdeniz ve Marmara kıyılarında çalışıyoruz. Marina, demir yeri ve mevsim koşullarını tanıyoruz.',
+          en: 'We work the Aegean, Mediterranean and Marmara coasts, and we know the marinas, anchorages and seasons.',
         } as L,
       },
     ],
   },
 
-  operations: {
+  field: {
     eyebrow: { tr: 'Sahadan', en: 'From the field' } as L,
     title: {
-      tr: 'Anlattığımız işin fotoğrafı da var',
-      en: 'The work we describe has photographs behind it',
+      tr: 'Anlattığımız işin fotoğrafı da olacak',
+      en: 'The work we describe will have photographs behind it',
     } as L,
     lead: {
-      tr: 'Bu bölüm stok görsel için değil, kendi operasyon arşivimiz içindir. Her kayıt gerçek bir refakat geçişine, çekme seferine veya deneme testine aittir.',
-      en: 'This section is not for stock imagery; it is our own operational record. Every entry belongs to a real escort transit, tow voyage or trial.',
+      tr: 'Bu bölüm stok görsel için değil, kendi sefer arşivimiz içindir. Aşağıdakiler geçici kadrajlardır; ilk seferler tamamlandıkça kendi fotoğraflarımızla değiştirilecek.',
+      en: 'This section is not for stock imagery but for our own record. The frames below are temporary and will be replaced with our own photographs as the first passages are completed.',
     } as L,
   },
 } as const

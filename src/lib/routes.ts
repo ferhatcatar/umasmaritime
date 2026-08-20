@@ -4,27 +4,30 @@ import type { Locale } from '@/content/site'
  * ============================================================================
  *  ROTA HARITASI - TR/EN yerellestirilmis URL'ler
  * ============================================================================
- *  Konumlandirma: romorkor ile refakat ve yedekleme, deneme testleri,
- *  personel temini ve acil mudahale.
- *  Chartering / brokerlik / proje yuku / yuk sayfalari kaldirilmistir.
+ *  Kapsam (19.08.2026): YAT HIZMETLERI
+ *    1. Yat transferi (delivery) - Ege, Akdeniz ve Marmara kiyilari
+ *    2. Yat personeli / uzman ekip tedarigi
+ *    3. Rutin bakim-tutum ve ariza mudahalesi
+ *
+ *  KAPSAM DISI - sitede iddia edilmez:
+ *    - Refakat (escort): Turk karasularinda pilotaj teskilatlari ve Kiyi
+ *      Emniyeti yetkisindedir; kabotaj geregi Turk bayrakli romorkor sarttir.
+ *    - Acil mudahale / kurtarma: ayni yetki alani.
+ *    - Yedekleme (towage) ve deneme testleri: ilerleyen asamada
+ *      degerlendirilecek, su an sitede yer almaz.
  * ============================================================================
  */
 
 export type PageKey =
   | 'home'
   | 'company'
-  | 'marineServices'
-  | 'escortTowage'
-  | 'towage'
-  | 'trials'
-  | 'crewing'
-  | 'emergency'
-  | 'operatingAreas'
+  | 'delivery'
+  | 'crew'
+  | 'maintenance'
   | 'operations'
   | 'insights'
   | 'contact'
   | 'serviceRequest'
-  | 'emergencyRequest'
   | 'credits'
 
 type RouteDef = {
@@ -46,51 +49,27 @@ export const routes: Record<PageKey, RouteDef> = {
     menu: 'top',
     priority: 0.7,
   },
-  marineServices: {
-    slug: { tr: 'deniz-hizmetleri', en: 'marine-services' },
-    nav: { tr: 'Deniz Hizmetleri', en: 'Marine Services' },
-    menu: 'services',
-    priority: 0.9,
-  },
-  escortTowage: {
-    slug: { tr: 'refakat-hizmeti', en: 'escort-towage' },
-    nav: { tr: 'Refakat (Escort)', en: 'Escort Towage' },
+  delivery: {
+    slug: { tr: 'yat-transferi', en: 'yacht-delivery' },
+    nav: { tr: 'Yat Transferi', en: 'Yacht Delivery' },
     menu: 'services',
     priority: 1.0,
   },
-  towage: {
-    slug: { tr: 'yedekleme-hizmetleri', en: 'towage-services' },
-    nav: { tr: 'Yedekleme (Towage)', en: 'Towage Services' },
+  crew: {
+    slug: { tr: 'yat-personeli', en: 'yacht-crew' },
+    nav: { tr: 'Yat Personeli', en: 'Yacht Crew' },
     menu: 'services',
     priority: 1.0,
   },
-  trials: {
-    slug: { tr: 'deneme-testleri', en: 'sea-trials' },
-    nav: { tr: 'Deneme Testleri', en: 'Trials & Testing' },
+  maintenance: {
+    slug: { tr: 'yat-bakim-onarim', en: 'yacht-maintenance' },
+    nav: { tr: 'Bakım ve Onarım', en: 'Maintenance & Repair' },
     menu: 'services',
-    priority: 0.9,
-  },
-  crewing: {
-    slug: { tr: 'personel-temini', en: 'crew-supply' },
-    nav: { tr: 'Personel Temini', en: 'Crew Supply' },
-    menu: 'services',
-    priority: 0.9,
-  },
-  emergency: {
-    slug: { tr: 'acil-mudahale', en: 'emergency-response' },
-    nav: { tr: 'Acil Müdahale', en: 'Emergency Response' },
-    menu: 'services',
-    priority: 0.9,
-  },
-  operatingAreas: {
-    slug: { tr: 'operasyon-bolgeleri', en: 'operating-areas' },
-    nav: { tr: 'Operasyon Bölgeleri', en: 'Operating Areas' },
-    menu: 'top',
-    priority: 0.8,
+    priority: 1.0,
   },
   operations: {
-    slug: { tr: 'operasyonlar', en: 'operations' },
-    nav: { tr: 'Operasyonlar', en: 'Operations' },
+    slug: { tr: 'seferler', en: 'passages' },
+    nav: { tr: 'Seferler', en: 'Passages' },
     menu: 'company',
     priority: 0.6,
   },
@@ -109,11 +88,6 @@ export const routes: Record<PageKey, RouteDef> = {
   serviceRequest: {
     slug: { tr: 'teklif-talebi', en: 'request-a-quote' },
     nav: { tr: 'Teklif Talebi', en: 'Request a Quote' },
-    priority: 0.9,
-  },
-  emergencyRequest: {
-    slug: { tr: 'acil-mudahale-talebi', en: 'emergency-request' },
-    nav: { tr: 'Acil Müdahale Talebi', en: 'Emergency Request' },
     priority: 0.9,
   },
   credits: {
