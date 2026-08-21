@@ -145,12 +145,20 @@ async function deliver(
   replyTo?: string,
 ): Promise<boolean> {
   const apiKey = process.env.RESEND_API_KEY
-  const to = process.env.REQUEST_INBOX_EMAIL ?? site.requestInbox
+  /**
+   * Birden fazla alici desteklenir: REQUEST_INBOX_EMAIL degerine virgulle
+   * ayrilmis adres yazilabilir. Gecis doneminde hem kurumsal kutuya hem
+   * yedek bir adrese gondermek icin kullanislidir.
+   */
+  const to = (process.env.REQUEST_INBOX_EMAIL ?? site.requestInbox)
+    .split(',')
+    .map((address) => address.trim())
+    .filter(Boolean)
   const from = process.env.RESEND_FROM_EMAIL ?? `website@${new URL(site.url).hostname}`
 
   if (!apiKey) {
     console.info('[request] RESEND_API_KEY tanimli degil — talep yalnizca loglandi.')
-    console.info(`[request] to=${to} subject=${subject}\n${body.text}`)
+    console.info(`[request] to=${to.join(', ')} subject=${subject}\n${body.text}`)
     if (files.length) console.info(`[request] ${files.length} ek dosya alindi (gonderilmedi).`)
     return true
   }
@@ -170,7 +178,7 @@ async function deliver(
     },
     body: JSON.stringify({
       from,
-      to: [to],
+      to,
       subject,
       text: body.text,
       html: body.html,

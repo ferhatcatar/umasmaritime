@@ -37,10 +37,12 @@ export const site = {
   },
 
   /**
-   * Talep formlarinin dusecegi kutu. Yalnizca sunucu tarafinda kullanilir,
-   * sayfalarda hicbir yerde gosterilmez. Uretimde REQUEST_INBOX_EMAIL ile ezilir.
+   * Talep formunun dusecegi kutu. Yalnizca sunucu tarafinda kullanilir,
+   * sayfalarda hicbir yerde gosterilmez.
+   * Uretimde REQUEST_INBOX_EMAIL ortam degiskeni bunu ezer; o degisken
+   * virgulle ayrilmis birden fazla adres kabul eder.
    */
-  requestInbox: 'operations@umasmaritime.com',
+  requestInbox: 'info@umasmaritime.com',
 
   address: {
     /** TODO */
