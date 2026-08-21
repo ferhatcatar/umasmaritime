@@ -28,7 +28,6 @@ export type PageKey =
   | 'insights'
   | 'contact'
   | 'serviceRequest'
-  | 'credits'
 
 type RouteDef = {
   slug: Record<Locale, string>
@@ -89,11 +88,6 @@ export const routes: Record<PageKey, RouteDef> = {
     slug: { tr: 'teklif-talebi', en: 'request-a-quote' },
     nav: { tr: 'Teklif Talebi', en: 'Request a Quote' },
     priority: 0.9,
-  },
-  credits: {
-    slug: { tr: 'gorsel-kaynaklari', en: 'image-credits' },
-    nav: { tr: 'Görsel Kaynakları', en: 'Image Credits' },
-    priority: 0.2,
   },
 }
 

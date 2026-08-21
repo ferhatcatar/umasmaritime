@@ -11,7 +11,7 @@ export const operationsPage: PageContent = {
       tr: 'Bu sayfa referans listesi değil, sefer kaydıdır. Her giriş gerçek bir transfere, bakım veya revizyon işine aittir; ne yapıldığı ve hangi kararın neden alındığı kısaca anlatılır.',
       en: 'This page is not a reference list but a record of work. Each entry belongs to a real delivery, service or overhaul, with a short note on what was done and why.',
     },
-    image: 'yacht-open-sea',
+    image: 'hero-passages',
   },
   cta: 'quote',
   blocks: [
@@ -73,21 +73,21 @@ export const operationsPage: PageContent = {
       },
       items: [
         {
-          image: 'yacht-underway',
+          image: 'grid-passage',
           caption: {
             tr: 'Transfer seferi — seyir halinde, günlük pozisyon raporu',
             en: 'Delivery passage — under way, daily position report',
           },
         },
         {
-          image: 'gulets-anchor',
+          image: 'grid-marina',
           caption: {
             tr: 'Demir yeri — hava penceresi beklenirken',
             en: 'At anchor — waiting out a weather window',
           },
         },
         {
-          image: 'engine-room-work',
+          image: 'grid-engine',
           caption: {
             tr: 'Bakım işi — makine dairesinde fotoğraflı kayıt',
             en: 'Maintenance job — photographed record in the engine room',

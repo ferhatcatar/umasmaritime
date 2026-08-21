@@ -11,7 +11,7 @@ export const maintenancePage: PageContent = {
       tr: 'Periyodik bakım, motor revizyonu, makine ekspertizi ve yedek parça tedariği. Makine bakım ve revizyon işlerinde işçilik garantimiz altı aydır.',
       en: 'Scheduled servicing, engine overhaul, machinery survey and spare parts supply. Workmanship on engine servicing and overhaul carries a six-month warranty.',
     },
-    image: 'engine-room',
+    image: 'hero-maintenance',
     meta: [
       { term: { tr: 'Kapsam', en: 'Scope' }, value: { tr: 'Makine · Elektrik · Tesisat', en: 'Engine · Electrics · Plumbing' } },
       { term: { tr: 'İşçilik garantisi', en: 'Workmanship warranty' }, value: { tr: '6 ay', en: '6 months' } },
@@ -36,7 +36,7 @@ export const maintenancePage: PageContent = {
           'The service schedule is drawn up around engine make, running hours and how hard she is used. Manufacturer intervals are the reference; nothing is waved through with a line saying "general service carried out".',
         ],
       },
-      photo: 'engine-room-work',
+      photo: 'story-engine',
     },
     {
       type: 'grid',

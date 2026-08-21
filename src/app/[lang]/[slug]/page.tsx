@@ -5,7 +5,6 @@ import { Blocks } from '@/components/Blocks'
 import { CtaBand } from '@/components/CtaBand'
 import { ContactPage } from '@/components/ContactPage'
 import { QuoteRequestPage } from '@/components/RequestPages'
-import { CreditsPage } from '@/components/CreditsPage'
 import { contentPages } from '@/content/pages'
 import { locales, type Locale } from '@/content/site'
 import { keyFromSlug, pageKeys, routes, type PageKey } from '@/lib/routes'
@@ -57,7 +56,6 @@ export default async function Page({
 
   if (key === 'contact') return <><JsonLd data={breadcrumbSchema(key, locale)} /><ContactPage locale={locale} /></>
   if (key === 'serviceRequest') return <><JsonLd data={breadcrumbSchema(key, locale)} /><QuoteRequestPage locale={locale} /></>
-  if (key === 'credits') return <><JsonLd data={breadcrumbSchema(key, locale)} /><CreditsPage locale={locale} /></>
 
   const content = contentPages[key]
   if (!content) notFound()

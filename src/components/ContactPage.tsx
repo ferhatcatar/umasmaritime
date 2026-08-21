@@ -51,7 +51,7 @@ export function ContactPage({ locale }: { locale: Locale }) {
             ? 'Transfer, personel ve bakım talepleriniz için doğrudan yazın veya arayın. Tekne bilgisi ve tarihle geldiğinizde aynı gün içinde dönüş yaparız.'
             : 'Write or call directly for delivery, crew and maintenance enquiries. Come with the vessel details and dates and we will reply the same day.'
         }
-        image="marina-tr"
+        image="story-company"
         meta={[
           { term: locale === 'tr' ? 'Kapsam' : 'Coverage', value: locale === 'tr' ? 'Ege · Akdeniz · Marmara' : 'Aegean · Med · Marmara' },
           { term: locale === 'tr' ? 'E-posta' : 'Email', value: site.contact.email },
@@ -132,7 +132,7 @@ export function ContactPage({ locale }: { locale: Locale }) {
             </div>
 
             {/* TODO: Adres netlesince buraya Google Maps embed konulabilir. */}
-            <Photo image="bay-aerial" locale={locale} ratio="aspect-[4/3]" className="self-start" />
+            <Photo image="hero-company" locale={locale} ratio="aspect-[4/3]" className="self-start" />
           </div>
         </Container>
       </Section>

@@ -180,40 +180,36 @@ bu adres sayfaların hiçbirinde görünmez, `site.requestInbox` içinde tutulur
 
 ## Görseller
 
-18 görsel `public/images/` altında, kayıtları `src/content/images.ts` içinde.
-Her görselin genişlik/yükseklik, TR/EN alt metni, blur önizlemesi ve lisans bilgisi kayıtlı.
+16 görsel `public/images/` altında, kayıtları `src/content/images.ts` içinde.
+Kaynak PNG'ler `görseller/` klasöründe duruyor.
 
-| Nerede | Ne |
-|--------|-----|
-| Sayfa başlıkları | Koyu lacivert perde altında tam genişlik arka plan |
-| Metin blokları | Yan sütunda 4:5 dikey kadraj |
-| Foto bantları | Tam genişlik, saha notu üzerine yazılı |
-| Foto ızgaraları | Operasyonlar sayfasında 3 kare |
+**Tümü yapay zeka ile üretildi (21.08.2026)** — telif atfı gerekmediği için
+görsel kaynakları sayfası kaldırıldı.
 
-**Tümü `next/image` ile:** AVIF/WebP dönüşümü, cihaz genişliğine göre boyutlandırma,
-lazy loading, blur önizleme. Ana sayfa hero görseli `priority` ile LCP'ye öncelikli.
+### Adlandırma
 
-**Görsel tutarlılığı:** Farklı kaynaklardan gelen kareler ortak bir işlemden geçer —
-`saturate(.88) contrast(1.04)` + lacivert `mix-blend-multiply` perde. Bu sayede
-karışık kaynaklı fotoğraflar tek bir görsel sistem gibi okunur.
+| Önek | Ne için | Oran |
+|---|---|---|
+| `hero-*` | Sayfa başlığı arka planı, üzerine lacivert perde biner | 16:9 |
+| `story-*` | Metin yanındaki dikey kare | 4:5 |
+| `grid-*` | Üçlü görsel ızgarası | 4:5 |
+| `band-*` | Tam genişlikte foto bandı, çok geniş kırpılır | 16:9 |
+| `home-hero` | Ana sayfa tam genişlik hero | 16:9 |
 
-### ⚠ Bu görseller geçicidir
+### Teknik
 
-Rapor bölüm 13: *"Gerçek operasyon görseli yoksa yüksek kaliteli nötr denizcilik
-görselleri geçici kullanılabilir; ancak ilerleyen aşamada şirketin kendi arşiviyle
-değiştirilmelidir."*
+`next/image` üzerinden AVIF/WebP dönüşümü, cihaz genişliğine göre boyutlandırma,
+lazy loading ve blur önizleme. Ana sayfa hero'su `priority` ile LCP'ye öncelikli.
 
-Kaynak: **Wikimedia Commons** — Public Domain, CC0, CC BY ve CC BY-SA lisanslı.
-CC BY / CC BY-SA görseller için atıf **hukuken zorunludur**; `/tr/gorsel-kaynaklari`
-ve `/en/image-credits` sayfası bu atıfları `images.ts`'ten otomatik üretir.
+PNG kaynaklar (~33 MB) JPG'ye çevrilip **3,4 MB**'a indi; tarayıcıya AVIF olarak
+gidiyor (1920px hero ≈ 62 KB).
 
-**Değiştirme yöntemi:**
-1. Şirket fotoğrafını aynı adla `public/images/` altına koyun
-2. `images.ts` içinde o görselin `width` / `height` / `alt` değerlerini güncelleyin
-3. `credit` alanını **silin** → atıf satırı görsel kaynakları sayfasından otomatik kalkar
+### Değiştirme
 
-Ücretli/lisanssız stok kütüphanesine geçilecekse (Unsplash, Pexels, Adobe Stock),
-sadece dosyaları değiştirip `credit` alanlarını güncellemek yeterlidir; kod değişmez.
+1. `public/images/` altındaki dosyayı **aynı adla** değiştirin
+2. `src/content/images.ts` içinde `width` / `height` / `alt` değerlerini güncelleyin
+
+Şirketin kendi sefer fotoğrafları geldikçe tek tek değiştirilecek.
 
 ---
 

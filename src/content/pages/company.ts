@@ -11,7 +11,7 @@ export const companyPage: PageContent = {
       tr: 'Yat transferi, personel temini ve makine bakım-revizyon hizmetlerini tek elden yürüten bir denizcilik firmasıyız. Ege, Akdeniz ve Marmara kıyılarında çalışıyoruz.',
       en: 'We are a marine company running yacht delivery, crew supply and engine servicing and overhaul under one roof, working along the Aegean, Mediterranean and Marmara coasts.',
     },
-    image: 'marina-aerial-tr',
+    image: 'hero-company',
     meta: [
       { term: { tr: 'Kapsam', en: 'Coverage' }, value: { tr: 'Ege · Akdeniz · Marmara', en: 'Aegean · Med · Marmara' } },
       { term: { tr: 'Hizmet hatları', en: 'Service lines' }, value: { tr: 'Transfer · Personel · Revizyon', en: 'Delivery · Crew · Overhaul' } },
@@ -35,7 +35,7 @@ export const companyPage: PageContent = {
           'We are small and we do not hide it. We do not take work we cannot carry or give dates we cannot keep. Pointing you to the right address for work outside our scope is part of the service too.',
         ],
       },
-      photo: 'marina-tr',
+      photo: 'story-company',
     },
     {
       type: 'datalist',
@@ -75,7 +75,7 @@ export const companyPage: PageContent = {
     },
     {
       type: 'photoband',
-      image: 'bay-aerial',
+      image: 'band-wide',
       caption: {
         tr: 'Ege, Akdeniz ve Marmara kıyılarında çalışıyoruz — bildiğimiz sular, bildiğimiz marinalar.',
         en: 'We work the Aegean, Mediterranean and Marmara coasts — waters we know, marinas we know.',

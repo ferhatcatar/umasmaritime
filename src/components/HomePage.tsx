@@ -25,7 +25,7 @@ export function HomePage({ locale }: { locale: Locale }) {
 
 /* ---------------------------------------------------------------- 01 HERO */
 function Hero({ locale }: { locale: Locale }) {
-  const bg = images['yacht-at-sea']
+  const bg = images['home-hero']
 
   return (
     <section className="relative isolate overflow-hidden text-white">
@@ -220,21 +220,21 @@ function WhyUs({ locale }: { locale: Locale }) {
 function Field({ locale }: { locale: Locale }) {
   const frames = [
     {
-      image: 'yacht-underway' as const,
+      image: 'grid-passage' as const,
       caption: {
         tr: 'Transfer seferi — seyir halinde, günlük pozisyon raporu',
         en: 'Delivery passage — under way, daily position report',
       },
     },
     {
-      image: 'engine-room' as const,
+      image: 'grid-engine' as const,
       caption: {
         tr: 'Bakım işi — makine dairesinde fotoğraflı kayıt',
         en: 'Maintenance job — photographed record in the engine room',
       },
     },
     {
-      image: 'gulet-marina' as const,
+      image: 'grid-marina' as const,
       caption: {
         tr: 'Marina çalışması — bağlama, teslim ve sezon hazırlığı',
         en: 'Marina work — mooring, handover and season preparation',

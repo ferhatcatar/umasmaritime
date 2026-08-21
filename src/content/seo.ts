@@ -134,18 +134,4 @@ export const seo: Record<PageKey, Record<Locale, SeoEntry>> = {
       keywords: ['yacht delivery quote', 'yacht crew enquiry', 'yacht maintenance quote'],
     },
   },
-  credits: {
-    tr: {
-      title: 'Görsel Kaynakları ve Lisanslar',
-      description:
-        'Sitede geçici olarak kullanılan denizcilik görsellerinin kaynak, sahip ve lisans bilgileri.',
-      keywords: ['görsel lisans', 'telif', 'kaynak'],
-    },
-    en: {
-      title: 'Image Credits and Licences',
-      description:
-        'Source, author and licence details for the maritime imagery used temporarily on this site.',
-      keywords: ['image credits', 'licence', 'attribution'],
-    },
-  },
 }

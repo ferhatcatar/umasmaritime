@@ -11,7 +11,7 @@ export const insightsPage: PageContent = {
       tr: 'Bu bölüm pazarlama metni için değil; hava penceresi, makine bakımı, sigorta ve belge konularında işe yarar notlar içindir. Yeni içerikler kendi saha deneyimimizden çıkarılarak eklenir.',
       en: 'This section is not marketing copy. It holds working notes on weather windows, engine care, insurance and certification — added as they come out of our own experience.',
     },
-    image: 'coast-dusk',
+    image: 'hero-insights',
   },
   cta: 'quote',
   blocks: [

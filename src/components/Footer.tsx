@@ -97,9 +97,6 @@ export function Footer({ locale }: { locale: Locale }) {
             © {year} {site.legalName}. {ui.rights[locale]}
           </p>
           <div className="flex items-center gap-5">
-            <Link href={href('credits', locale)} className="transition-colors hover:text-white">
-              {routes.credits.nav[locale]}
-            </Link>
             {site.social.linkedin && (
               <a href={site.social.linkedin} className="transition-colors hover:text-white" rel="noopener noreferrer">
                 LinkedIn

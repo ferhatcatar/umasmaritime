@@ -22,7 +22,7 @@ export function QuoteRequestPage({ locale }: { locale: Locale }) {
             ? 'Aşağıdaki bilgiler gerçekçi bir değerlendirme için gereken asgari çerçevedir. Bilmediğiniz alan varsa boş bırakın — tamamlayıcı soruları biz sorarız.'
             : 'The fields below are the minimum frame we need for a realistic assessment. Leave blank anything you do not know; we will come back with the follow-up questions.'
         }
-        image="yacht-at-sea"
+        image="hero-delivery"
         meta={[
           { term: locale === 'tr' ? 'İlk dönüş' : 'First reply', value: locale === 'tr' ? 'Aynı iş günü' : 'Same working day' },
           { term: locale === 'tr' ? 'Doğrudan e-posta' : 'Direct email', value: site.contact.email },
@@ -51,7 +51,7 @@ export function QuoteRequestPage({ locale }: { locale: Locale }) {
                     : 'A photograph of the boat, the last service report, the insurance policy or an image of the fault.'
                 }
               />
-              <Photo image="sailing-coast" locale={locale} ratio="aspect-[4/3]" className="mt-8" />
+              <Photo image="story-delivery" locale={locale} ratio="aspect-[4/3]" className="mt-8" />
             </aside>
           </div>
         </Container>

@@ -11,7 +11,7 @@ export const deliveryPage: PageContent = {
       tr: 'Transfer seferi, tekneyi bir noktadan diğerine götürmekten ibaret değildir: sefer öncesi kontrol, hava penceresi, rota planı ve varışta düzgün bir teslim gerektirir.',
       en: 'A delivery passage is more than moving a boat from A to B: it needs a pre-departure inspection, a weather window, a passage plan and a proper handover on arrival.',
     },
-    image: 'yacht-underway',
+    image: 'hero-delivery',
     meta: [
       { term: { tr: 'Kapsam', en: 'Coverage' }, value: { tr: 'Ege · Akdeniz · Marmara', en: 'Aegean · Med · Marmara' } },
       { term: { tr: 'Ekip', en: 'Crew' }, value: { tr: 'Belgeli kaptan ve mürettebat', en: 'Certificated master and crew' } },
@@ -39,7 +39,7 @@ export const deliveryPage: PageContent = {
           'Position and status are reported daily during the passage. On arrival the boat is handed over with a delivery note and any technical observations picked up along the way.',
         ],
       },
-      photo: 'sailing-coast',
+      photo: 'story-delivery',
     },
     {
       type: 'steps',
@@ -164,7 +164,7 @@ export const deliveryPage: PageContent = {
     },
     {
       type: 'photoband',
-      image: 'coast-dusk',
+      image: 'hero-insights',
       height: 'short',
       caption: {
         tr: 'Hava penceresi uygun değilse beklenir — takvim uğruna denize çıkılmaz.',

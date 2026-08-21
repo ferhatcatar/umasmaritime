@@ -11,7 +11,7 @@ export const crewPage: PageContent = {
       tr: 'Kaptan, makinist, mürettebat ve aşçı temini. Sezonluk, sefer bazlı veya gün bazlı çalışırız; kim gelirse gelsin belgeleri ve deneyimi önceden doğrulanmış olur.',
       en: 'Masters, engineers, deckhands and cooks. We work by season, by passage or by the day, and whoever comes aboard has had their papers and experience verified beforehand.',
     },
-    image: 'yacht-bow-sail',
+    image: 'hero-crew',
     meta: [
       { term: { tr: 'Görevler', en: 'Positions' }, value: { tr: 'Kaptan · Makinist · Mürettebat', en: 'Master · Engineer · Deckhand' } },
       { term: { tr: 'Süre', en: 'Duration' }, value: { tr: 'Gün · Sefer · Sezon', en: 'Day · Passage · Season' } },
@@ -36,7 +36,7 @@ export const crewPage: PageContent = {
           'Certificates of competency, medical fitness, service records and references are verified before anyone goes aboard. We do not put someone on a boat with incomplete papers — that is not open to discussion, for your insurance or for our work.',
         ],
       },
-      photo: 'yacht-boarding',
+      photo: 'story-crew',
       photoSide: 'left',
     },
     {
@@ -121,7 +121,7 @@ export const crewPage: PageContent = {
     },
     {
       type: 'photoband',
-      image: 'yachts-moored',
+      image: 'hero-contact',
       height: 'short',
       caption: {
         tr: 'Sezon başlamadan kurulan kadro, sezon içinde aranan kadrodan iyidir.',
