@@ -8,13 +8,13 @@ export const companyPage: PageContent = {
       en: 'When a boat is entrusted to us, she is treated as such',
     },
     lead: {
-      tr: 'Yat transferi, personel temini ve teknik bakım hizmetlerini tek elden yürüten bir denizcilik firmasıyız. Ege, Akdeniz ve Marmara kıyılarında çalışıyoruz.',
-      en: 'We are a marine company running yacht delivery, crew supply and technical maintenance under one roof, working along the Aegean, Mediterranean and Marmara coasts.',
+      tr: 'Yat transferi, personel temini ve makine bakım-revizyon hizmetlerini tek elden yürüten bir denizcilik firmasıyız. Ege, Akdeniz ve Marmara kıyılarında çalışıyoruz.',
+      en: 'We are a marine company running yacht delivery, crew supply and engine servicing and overhaul under one roof, working along the Aegean, Mediterranean and Marmara coasts.',
     },
     image: 'marina-aerial-tr',
     meta: [
       { term: { tr: 'Kapsam', en: 'Coverage' }, value: { tr: 'Ege · Akdeniz · Marmara', en: 'Aegean · Med · Marmara' } },
-      { term: { tr: 'Hizmet hatları', en: 'Service lines' }, value: { tr: 'Transfer · Personel · Bakım', en: 'Delivery · Crew · Maintenance' } },
+      { term: { tr: 'Hizmet hatları', en: 'Service lines' }, value: { tr: 'Transfer · Personel · Revizyon', en: 'Delivery · Crew · Overhaul' } },
     ],
   },
   cta: 'quote',
@@ -85,8 +85,8 @@ export const companyPage: PageContent = {
       type: 'callout',
       title: { tr: 'Kapsam konusunda net olalım', en: 'Let us be clear about scope' },
       body: {
-        tr: 'Yat transferi, personel temini ve rutin bakım-onarım yapıyoruz. Tersane işleri — gövde onarımı, motor revizyonu, boya ve büyük tadilat — kapsamımız dışındadır; bu işlerde uygun tersaneye yönlendirir, isterseniz süreci sizin adınıza takip ederiz. Denizcilik eğitimi ve sertifika kursu vermiyoruz.',
-        en: 'We provide yacht delivery, crew supply and routine maintenance. Yard work — hull repair, engine overhaul, paintwork and major refit — falls outside our scope; we refer you to a suitable yard and, if you wish, follow the job on your behalf. We do not run maritime training or certification courses.',
+        tr: 'Yat transferi, personel temini ve makine bakım-revizyon işleri yapıyoruz. Gövde onarımı, boya ve kaplama işleri ile büyük tadilat kapsamımız dışındadır; bu işlerde uygun tersaneye yönlendirir, isterseniz süreci sizin adınıza takip ederiz. Denizcilik eğitimi ve sertifika kursu vermiyoruz.',
+        en: 'We provide yacht delivery, crew supply and engine servicing and overhaul. Hull repair, paint and coating work and major refit fall outside our scope; we refer you to a suitable yard and, if you wish, follow the job on your behalf. We do not run maritime training or certification courses.',
       },
     },
     {

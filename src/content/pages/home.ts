@@ -17,8 +17,8 @@ export const home = {
       en: 'Set the course — we take care of the rest.',
     } as L,
     lead: {
-      tr: 'Transfer seferleri, belgeli kaptan ve mürettebat temini, rutin bakım-tutum ve arıza müdahalesi. Üçü de aynı ekipte, aynı sorumlulukta.',
-      en: 'Delivery passages, certificated masters and crew, routine maintenance and breakdown response — all in one team, under one responsibility.',
+      tr: 'Transfer seferleri, belgeli kaptan ve mürettebat temini, periyodik bakım ve motor revizyonu. Üçü de aynı ekipte, aynı sorumlulukta.',
+      en: 'Delivery passages, certificated masters and crew, scheduled servicing and engine overhaul — all in one team, under one responsibility.',
     } as L,
   },
 

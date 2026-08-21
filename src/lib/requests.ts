@@ -41,7 +41,10 @@ export const quoteForm: FieldGroup[] = [
         options: [
           { value: 'delivery', label: { tr: 'Yat transferi', en: 'Yacht delivery' } },
           { value: 'crew', label: { tr: 'Yat personeli', en: 'Yacht crew' } },
-          { value: 'maintenance', label: { tr: 'Bakım / onarım', en: 'Maintenance / repair' } },
+          { value: 'service', label: { tr: 'Periyodik bakım', en: 'Scheduled servicing' } },
+          { value: 'overhaul', label: { tr: 'Motor revizyonu', en: 'Engine overhaul' } },
+          { value: 'survey', label: { tr: 'Makine ekspertizi', en: 'Machinery survey' } },
+          { value: 'parts', label: { tr: 'Yedek parça', en: 'Spare parts' } },
           { value: 'other', label: { tr: 'Diğer', en: 'Other' } },
         ],
       },
@@ -143,8 +146,8 @@ export const quoteForm: FieldGroup[] = [
         required: true,
         span: 12,
         placeholder: {
-          tr: 'Transfer için tarih ve güzergâh; personel için görev ve süre; bakım için yapılmasını istediğiniz işler.',
-          en: 'For a delivery: dates and route. For crew: position and duration. For maintenance: the work you want done.',
+          tr: 'Transfer için tarih ve güzergâh; personel için görev ve süre; bakım/revizyon için makine markası, modeli ve çalışma saati.',
+          en: 'For a delivery: dates and route. For crew: position and duration. For servicing or overhaul: engine make, model and running hours.',
         },
       },
       {

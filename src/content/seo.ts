@@ -10,16 +10,16 @@ type SeoEntry = { title: string; description: string; keywords: string[] }
 export const seo: Record<PageKey, Record<Locale, SeoEntry>> = {
   home: {
     tr: {
-      title: 'Yat Transferi, Yat Personeli ve Bakım Hizmetleri',
+      title: 'Yat Transferi, Yat Personeli ve Motor Revizyonu',
       description:
-        'Ege, Akdeniz ve Marmara kıyılarında yat transferi, belgeli kaptan ve mürettebat temini, rutin bakım-tutum ve arıza müdahalesi. UMAS Maritime.',
-      keywords: ['yat transferi', 'yat delivery', 'yat personeli', 'yat kaptanı', 'yat bakım onarım'],
+        'Ege, Akdeniz ve Marmara kıyılarında yat transferi, belgeli kaptan ve mürettebat temini, periyodik bakım ve motor revizyonu. UMAS Maritime.',
+      keywords: ['yat transferi', 'yat delivery', 'yat personeli', 'yat kaptanı', 'yat motor revizyonu'],
     },
     en: {
-      title: 'Yacht Delivery, Crew and Maintenance — UMAS Maritime',
+      title: 'Yacht Delivery, Crew and Engine Overhaul — UMAS Maritime',
       description:
-        'Yacht delivery, certificated masters and crew, routine maintenance and breakdown response along the Aegean, Mediterranean and Marmara coasts.',
-      keywords: ['yacht delivery Turkey', 'yacht crew', 'yacht maintenance', 'yacht skipper hire', 'Aegean yacht delivery'],
+        'Yacht delivery, certificated masters and crew, scheduled servicing and engine overhaul along the Aegean, Mediterranean and Marmara coasts.',
+      keywords: ['yacht delivery Turkey', 'yacht crew', 'yacht engine overhaul', 'yacht skipper hire', 'Aegean yacht delivery'],
     },
   },
   company: {
@@ -66,16 +66,16 @@ export const seo: Record<PageKey, Record<Locale, SeoEntry>> = {
   },
   maintenance: {
     tr: {
-      title: 'Yat Bakım ve Onarım — Kışlama ve Arıza',
+      title: 'Yat Bakım ve Motor Revizyonu — 6 Ay İşçilik Garantisi',
       description:
-        'Rutin bakım-tutum, kışlama, sezon açılışı ve arıza müdahalesi. Makine, elektrik ve tesisat işleri fotoğraflı raporla belgelenir.',
-      keywords: ['yat bakım', 'yat onarım', 'tekne bakımı', 'yat kışlama', 'yat motor bakımı'],
+        'Periyodik bakım, motor revizyonu, makine ekspertizi ve yedek parça tedariği. Makine işlerinde işçilik garantisi 6 ay, her iş fotoğraflı raporlanır.',
+      keywords: ['yat motor revizyonu', 'periyodik bakım', 'makine ekspertizi', 'yat yedek parça', 'tekne motor bakımı'],
     },
     en: {
-      title: 'Yacht Maintenance & Repair — Winterisation and Faults',
+      title: 'Yacht Servicing & Engine Overhaul — 6-Month Warranty',
       description:
-        'Routine maintenance, winterisation, season fit-out and breakdown response. Engine, electrical and plumbing work documented with photographs.',
-      keywords: ['yacht maintenance', 'yacht repair', 'winterisation', 'boat servicing Turkey', 'yacht engine service'],
+        'Scheduled servicing, engine overhaul, machinery survey and spare parts supply. Six-month workmanship warranty, every job documented with photographs.',
+      keywords: ['yacht engine overhaul', 'marine engine service', 'machinery survey', 'yacht spare parts', 'boat servicing Turkey'],
     },
   },
   operations: {
@@ -94,16 +94,16 @@ export const seo: Record<PageKey, Record<Locale, SeoEntry>> = {
   },
   insights: {
     tr: {
-      title: 'Bilgi Merkezi — Hava Penceresi, Kışlama, Sigorta',
+      title: 'Bilgi Merkezi — Hava Penceresi, Makine Bakımı, Sigorta',
       description:
-        'Ege’de hava penceresi seçimi, kışlama kontrol listesi, poliçe maddeleri ve yeterlik belgeleri üzerine uygulamaya dönük notlar.',
-      keywords: ['yat sigortası transfer', 'kışlama listesi', 'hava penceresi', 'yeterlik belgesi'],
+        'Ege’de hava penceresi seçimi, makine bakım aralıkları, poliçe maddeleri ve yeterlik belgeleri üzerine uygulamaya dönük notlar.',
+      keywords: ['yat sigortası transfer', 'makine bakım aralığı', 'hava penceresi', 'yeterlik belgesi'],
     },
     en: {
-      title: 'Insights — Weather Windows, Winterisation, Insurance',
+      title: 'Insights — Weather Windows, Engine Care, Insurance',
       description:
-        'Practical notes on choosing a weather window in the Aegean, winterisation checklists, policy clauses and certificates of competency.',
-      keywords: ['yacht insurance delivery', 'winterisation checklist', 'weather window', 'skipper certificate'],
+        'Practical notes on choosing a weather window in the Aegean, engine service intervals, policy clauses and certificates of competency.',
+      keywords: ['yacht insurance delivery', 'engine service interval', 'weather window', 'skipper certificate'],
     },
   },
   contact: {
@@ -122,13 +122,13 @@ export const seo: Record<PageKey, Record<Locale, SeoEntry>> = {
   },
   serviceRequest: {
     tr: {
-      title: 'Teklif Talebi — Transfer, Personel, Bakım',
+      title: 'Teklif Talebi — Transfer, Personel, Revizyon',
       description:
         'Tekne bilgisi, güzergâh ve tarih paylaşın; gerçekçi bir süre ve fiyat için ihtiyacımız olan bilgiler bu formda.',
       keywords: ['yat transferi teklif', 'yat personeli talebi', 'yat bakım teklifi'],
     },
     en: {
-      title: 'Request a Quote — Delivery, Crew, Maintenance',
+      title: 'Request a Quote — Delivery, Crew, Overhaul',
       description:
         'Share the vessel details, route and dates. This form carries everything we need for a realistic duration and price.',
       keywords: ['yacht delivery quote', 'yacht crew enquiry', 'yacht maintenance quote'],

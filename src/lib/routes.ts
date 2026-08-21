@@ -7,7 +7,7 @@ import type { Locale } from '@/content/site'
  *  Kapsam (19.08.2026): YAT HIZMETLERI
  *    1. Yat transferi (delivery) - Ege, Akdeniz ve Marmara kiyilari
  *    2. Yat personeli / uzman ekip tedarigi
- *    3. Rutin bakim-tutum ve ariza mudahalesi
+ *    3. Periyodik bakim, motor revizyonu, ekspertiz ve yedek parca
  *
  *  KAPSAM DISI - sitede iddia edilmez:
  *    - Refakat (escort): Turk karasularinda pilotaj teskilatlari ve Kiyi
@@ -63,7 +63,7 @@ export const routes: Record<PageKey, RouteDef> = {
   },
   maintenance: {
     slug: { tr: 'yat-bakim-onarim', en: 'yacht-maintenance' },
-    nav: { tr: 'Bakım ve Onarım', en: 'Maintenance & Repair' },
+    nav: { tr: 'Bakım ve Revizyon', en: 'Servicing & Overhaul' },
     menu: 'services',
     priority: 1.0,
   },

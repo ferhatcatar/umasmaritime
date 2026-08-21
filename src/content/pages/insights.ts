@@ -8,8 +8,8 @@ export const insightsPage: PageContent = {
       en: 'Notes that are of use to an owner',
     },
     lead: {
-      tr: 'Bu bölüm pazarlama metni için değil; hava penceresi, kışlama, sigorta ve belge konularında işe yarar notlar içindir. Yeni içerikler kendi saha deneyimimizden çıkarılarak eklenir.',
-      en: 'This section is not marketing copy. It holds working notes on weather windows, winterisation, insurance and certification — added as they come out of our own experience.',
+      tr: 'Bu bölüm pazarlama metni için değil; hava penceresi, makine bakımı, sigorta ve belge konularında işe yarar notlar içindir. Yeni içerikler kendi saha deneyimimizden çıkarılarak eklenir.',
+      en: 'This section is not marketing copy. It holds working notes on weather windows, engine care, insurance and certification — added as they come out of our own experience.',
     },
     image: 'coast-dusk',
   },
@@ -38,11 +38,11 @@ export const insightsPage: PageContent = {
           },
         },
         {
-          code: 'WIN',
-          title: { tr: 'Kışlama kontrol listesi', en: 'A winterisation checklist' },
+          code: 'SRV',
+          title: { tr: 'Makine bakım aralıkları', en: 'Engine service intervals' },
           body: {
-            tr: 'Devrelerin boşaltılması, akü koruma, havalandırma ve baharda geri açma sırası.',
-            en: 'Draining systems, battery care, ventilation and the order of recommissioning in spring.',
+            tr: 'Çalışma saati mi takvim mi? Üretici aralıklarının deniz kullanımında nasıl okunacağı.',
+            en: 'Running hours or calendar? How to read manufacturer intervals in marine use.',
           },
         },
         {

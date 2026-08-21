@@ -59,14 +59,14 @@ export const services: Service[] = [
   {
     key: 'maintenance',
     no: '03',
-    title: { tr: 'Bakım ve Onarım', en: 'Maintenance & Repair' },
+    title: { tr: 'Bakım ve Revizyon', en: 'Servicing & Overhaul' },
     promise: {
-      tr: 'Sezon başlamadan biten iş, sezon ortasında sorun çıkarmaz.',
-      en: 'Work finished before the season does not become a problem in the middle of it.',
+      tr: 'Periyodik bakımı geçilen makine, revizyonla geri gelir.',
+      en: 'An engine that misses its service comes back as an overhaul.',
     },
     summary: {
-      tr: 'Rutin bakım-tutum, kışlama ve sezon açılışı hazırlıkları; makine, elektrik ve tesisat arızalarına müdahale. Yapılan iş fotoğrafla raporlanır.',
-      en: 'Routine maintenance, winterisation and season-opening preparation, plus response to engine, electrical and plumbing faults. Work carried out is reported with photographs.',
+      tr: 'Periyodik bakım, motor revizyonu, makine ekspertizi ve yedek parça tedariği. Makine işlerinde işçilik garantisi altı ay; yapılan iş fotoğrafla raporlanır.',
+      en: 'Scheduled servicing, engine overhaul, machinery survey and spare parts supply. Six-month workmanship warranty on engine work, with every job photographed.',
     },
   },
 ]
@@ -99,8 +99,8 @@ export const vesselTypes: { name: L; note: L }[] = [
   {
     name: { tr: 'Gulet', en: 'Gulet' },
     note: {
-      tr: 'Ahşap tekne bakımı ve mürettebat ihtiyacı ayrı planlanır.',
-      en: 'Timber hull care and crew requirements are planned separately.',
+      tr: 'Ahşap tekneler; makine erişimi ve mürettebat ihtiyacı ayrı planlanır.',
+      en: 'Timber boats; engine access and crew requirements are planned separately.',
     },
   },
 ]
@@ -118,8 +118,8 @@ export const pageBlurbs: Partial<Record<PageKey, L>> = {
     en: 'Short field records from the passages we have run.',
   },
   insights: {
-    tr: 'Hava penceresi, kışlama ve belge konularında notlar.',
-    en: 'Notes on weather windows, winterisation and certification.',
+    tr: 'Hava penceresi, makine bakımı ve belge konularında notlar.',
+    en: 'Notes on weather windows, engine care and certification.',
   },
   contact: {
     tr: 'Doğrudan iletişim ve teklif kanalları.',

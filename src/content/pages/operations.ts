@@ -8,8 +8,8 @@ export const operationsPage: PageContent = {
       en: 'This is where the record of our work is kept',
     },
     lead: {
-      tr: 'Bu sayfa referans listesi değil, sefer kaydıdır. Her giriş gerçek bir transfere, bakım işine veya sezon çalışmasına aittir; ne yapıldığı ve hangi kararın neden alındığı kısaca anlatılır.',
-      en: 'This page is not a reference list but a record of passages. Each entry belongs to a real delivery, maintenance job or season, with a short note on what was done and why.',
+      tr: 'Bu sayfa referans listesi değil, sefer kaydıdır. Her giriş gerçek bir transfere, bakım veya revizyon işine aittir; ne yapıldığı ve hangi kararın neden alındığı kısaca anlatılır.',
+      en: 'This page is not a reference list but a record of work. Each entry belongs to a real delivery, service or overhaul, with a short note on what was done and why.',
     },
     image: 'yacht-open-sea',
   },
@@ -49,8 +49,8 @@ export const operationsPage: PageContent = {
           code: '03',
           title: { tr: 'Zorlayan unsur', en: 'What made it hard' },
           body: {
-            tr: 'Teknik kısıt, süre baskısı, marina uygunluğu veya beklenmeyen arıza.',
-            en: 'A technical limitation, time pressure, berth availability or an unexpected fault.',
+            tr: 'Teknik kısıt, süre baskısı, marina uygunluğu veya parça teslim süresi.',
+            en: 'A technical limitation, time pressure, berth availability or parts lead time.',
           },
         },
         {

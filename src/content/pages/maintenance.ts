@@ -4,17 +4,17 @@ export const maintenancePage: PageContent = {
   hero: {
     eyebrow: { tr: 'Hizmet 03', en: 'Service 03' },
     title: {
-      tr: 'Sezon ortasında çıkan arıza, kışın yapılmayan bakımdır',
-      en: 'A breakdown mid-season is maintenance that was skipped in winter',
+      tr: 'Periyodik bakımı geçilen makine, revizyonla geri gelir',
+      en: 'An engine that misses its service comes back as an overhaul',
     },
     lead: {
-      tr: 'Rutin bakım-tutum, kışlama ve sezon açılışı hazırlıkları; makine, elektrik ve tesisat arızalarına müdahale. Yapılan iş fotoğrafla raporlanır.',
-      en: 'Routine maintenance, winterisation and season-opening preparation, plus response to engine, electrical and plumbing faults. Every job is reported with photographs.',
+      tr: 'Periyodik bakım, motor revizyonu, makine ekspertizi ve yedek parça tedariği. Makine bakım ve revizyon işlerinde işçilik garantimiz altı aydır.',
+      en: 'Scheduled servicing, engine overhaul, machinery survey and spare parts supply. Workmanship on engine servicing and overhaul carries a six-month warranty.',
     },
-    image: 'yacht-hardstanding',
+    image: 'engine-room',
     meta: [
       { term: { tr: 'Kapsam', en: 'Scope' }, value: { tr: 'Makine · Elektrik · Tesisat', en: 'Engine · Electrics · Plumbing' } },
-      { term: { tr: 'Dönem', en: 'Season' }, value: { tr: 'Kışlama · Sezon açılışı', en: 'Winterisation · Fit-out' } },
+      { term: { tr: 'İşçilik garantisi', en: 'Workmanship warranty' }, value: { tr: '6 ay', en: '6 months' } },
       { term: { tr: 'Çıktı', en: 'Output' }, value: { tr: 'Fotoğraflı iş raporu', en: 'Photo-documented report' } },
     ],
   },
@@ -26,17 +26,17 @@ export const maintenancePage: PageContent = {
       title: { tr: 'Tekne sahibi orada olmadığında da aynı iş yapılır', en: 'The same work gets done when the owner is not there' },
       body: {
         tr: [
-          'Yat bakımında en sık yaşanan sorun, yapılmayan işin yapılmış gibi görünmesidir. Tekne suda durur, dışarıdan bir şey belli olmaz; fark sezonun ortasında, en kötü anda ortaya çıkar.',
-          'Bu yüzden yaptığımız her işi fotoğrafla kayda alıyoruz: sökülen parça, değiştirilen filtre, temizlenen deniz suyu devresi, ölçülen akü voltajı. Rapor, sizin orada olup olmamanızdan bağımsız olarak aynı bilgiyi veriyor.',
-          'Rutin bakım takvimi tekne tipine ve kullanım yoğunluğuna göre çıkarılır. Kışlama ve sezon açılışı ayrı kontrol listeleriyle yürütülür; hiçbiri "genel bakım yapıldı" satırıyla geçiştirilmez.',
+          'Makine bakımında en sık yaşanan sorun, yapılmayan işin yapılmış gibi görünmesidir. Tekne suda durur, dışarıdan bir şey belli olmaz; fark sezonun ortasında, en kötü anda ortaya çıkar.',
+          'Bu yüzden yaptığımız her işi fotoğrafla kayda alıyoruz: sökülen parça, değiştirilen filtre, temizlenen deniz suyu devresi, ölçülen kompresyon değeri. Rapor, sizin orada olup olmamanızdan bağımsız olarak aynı bilgiyi veriyor.',
+          'Periyodik bakım takvimi makine markası, çalışma saati ve kullanım yoğunluğuna göre çıkarılır. Üretici servis aralıkları esas alınır; hiçbir iş "genel bakım yapıldı" satırıyla geçiştirilmez.',
         ],
         en: [
-          'The commonest problem in yacht maintenance is work that was never done looking as though it was. The boat sits in the water, nothing shows from outside, and the difference surfaces mid-season at the worst possible moment.',
-          'So every job we carry out is photographed: the part removed, the filter changed, the raw-water circuit cleaned, the battery voltage measured. The report tells you the same thing whether or not you were there.',
-          'A routine schedule is drawn up around the boat type and how hard she is used. Winterisation and fit-out run to separate checklists; neither is waved through with a line saying "general service carried out".',
+          'The commonest problem in engine maintenance is work that was never done looking as though it was. The boat sits in the water, nothing shows from outside, and the difference surfaces mid-season at the worst possible moment.',
+          'So every job we carry out is photographed: the part removed, the filter changed, the raw-water circuit cleaned, the compression figure measured. The report tells you the same thing whether or not you were there.',
+          'The service schedule is drawn up around engine make, running hours and how hard she is used. Manufacturer intervals are the reference; nothing is waved through with a line saying "general service carried out".',
         ],
       },
-      photo: 'engine-room',
+      photo: 'engine-room-work',
     },
     {
       type: 'grid',
@@ -46,16 +46,40 @@ export const maintenancePage: PageContent = {
       tone: 'navy',
       items: [
         {
-          code: 'ENG',
-          title: { tr: 'Makine bakımı', en: 'Engine servicing' },
+          code: 'PER',
+          title: { tr: 'Periyodik bakım', en: 'Scheduled servicing' },
           body: {
-            tr: 'Yağ ve filtre değişimi, deniz suyu devresi, empeller, kayış ve hortum kontrolü, egzoz hattı.',
-            en: 'Oil and filter changes, raw-water circuit, impellers, belts and hoses, exhaust line.',
+            tr: 'Üretici aralıklarına göre yağ ve filtre değişimi, deniz suyu devresi, empeller, kayış ve hortum kontrolü, egzoz hattı.',
+            en: 'Oil and filter changes to manufacturer intervals, raw-water circuit, impellers, belts and hoses, exhaust line.',
+          },
+        },
+        {
+          code: 'OVH',
+          title: { tr: 'Motor revizyonu', en: 'Engine overhaul' },
+          body: {
+            tr: 'Üst revizyon ve tam revizyon; sökme, ölçüm, parça yenileme ve montaj. İş öncesinde kapsam ve maliyet yazılı olarak belirlenir.',
+            en: 'Top-end and full overhaul: strip-down, measurement, renewal of components and rebuild. Scope and cost are agreed in writing beforehand.',
+          },
+        },
+        {
+          code: 'EXP',
+          title: { tr: 'Makine ekspertizi', en: 'Machinery survey' },
+          body: {
+            tr: 'Satın alma öncesi veya mevcut durum tespiti; kompresyon ölçümü, yağ analizi, çalışma saati ve genel durum raporu.',
+            en: 'Pre-purchase or current-condition assessment: compression readings, oil analysis, running hours and a general condition report.',
+          },
+        },
+        {
+          code: 'SPR',
+          title: { tr: 'Yedek parça tedariği', en: 'Spare parts supply' },
+          body: {
+            tr: 'Orijinal ve muadil parça temini; parça numarası, teslim süresi ve fiyat önceden bildirilir.',
+            en: 'Genuine and equivalent parts sourced, with part number, lead time and price given in advance.',
           },
         },
         {
           code: 'ELE',
-          title: { tr: 'Elektrik', en: 'Electrics' },
+          title: { tr: 'Elektrik sistemleri', en: 'Electrical systems' },
           body: {
             tr: 'Akü grubu, şarj sistemi, jeneratör, aydınlatma, seyir cihazları ve şebeke bağlantısı.',
             en: 'Battery bank, charging system, generator, lighting, navigation electronics and shore power.',
@@ -69,64 +93,55 @@ export const maintenancePage: PageContent = {
             en: 'Fresh and grey water systems, bilge pumps, air-conditioning cooling line, leak tracing.',
           },
         },
-        {
-          code: 'WIN',
-          title: { tr: 'Kışlama', en: 'Winterisation' },
-          body: {
-            tr: 'Devrelerin boşaltılması, antifriz, akü koruma, branda ve havalandırma düzeni.',
-            en: 'Draining systems, antifreeze, battery conservation, covers and ventilation.',
-          },
-        },
-        {
-          code: 'FIT',
-          title: { tr: 'Sezon açılışı', en: 'Season fit-out' },
-          body: {
-            tr: 'Zehirli boya, anot değişimi, pervane ve şaft kontrolü, sistemlerin devreye alınması.',
-            en: 'Antifouling, anode renewal, propeller and shaft checks, recommissioning of systems.',
-          },
-        },
-        {
-          code: 'FLT',
-          title: { tr: 'Arıza müdahalesi', en: 'Breakdown response' },
-          body: {
-            tr: 'Sezon içinde çıkan arızalara yerinde müdahale; parça temini ve gerekiyorsa servise yönlendirme.',
-            en: 'On-site response to in-season faults, parts sourcing and referral to a yard where needed.',
-          },
-        },
       ],
+    },
+    {
+      type: 'callout',
+      title: { tr: 'İşçilik garantisi: 6 ay', en: 'Workmanship warranty: six months' },
+      body: {
+        tr: 'Makine bakım ve revizyon işlerimizde işçilik garantisi altı aydır. Garanti, tarafımızca yapılan işçiliği kapsar; yedek parçalar kendi üretici garantilerine tabidir. Garanti kapsamı ve süresi teklifte yazılı olarak belirtilir.',
+        en: 'Our workmanship on engine servicing and overhaul carries a six-month warranty. It covers the labour we perform; spare parts remain subject to their own manufacturer warranty. Scope and duration are stated in writing on the quotation.',
+      },
     },
     {
       type: 'steps',
       eyebrow: { tr: 'Süreç', en: 'Process' },
-      title: { tr: 'Bir bakım işi nasıl yürür', en: 'How a maintenance job runs' },
+      title: { tr: 'Bir bakım işi nasıl yürür', en: 'How a job runs' },
       tone: 'muted',
       items: [
         {
-          title: { tr: 'Tekne durum tespiti', en: 'Condition survey' },
+          title: { tr: 'Durum tespiti', en: 'Condition assessment' },
           body: {
-            tr: 'Mevcut durum yerinde incelenir; yapılması gerekenler öncelik sırasıyla ve fotoğraflarla listelenir.',
-            en: 'The current condition is inspected on site and the work needed is listed in priority order, with photographs.',
+            tr: 'Makine ve sistemler yerinde incelenir; yapılması gerekenler öncelik sırasıyla ve fotoğraflarla listelenir.',
+            en: 'Machinery and systems are inspected on site and the work needed is listed in priority order, with photographs.',
           },
         },
         {
           title: { tr: 'Teklif ve onay', en: 'Quotation and approval' },
           body: {
-            tr: 'Kalem kalem teklif verilir. Onaylamadığınız hiçbir iş yapılmaz; iş sırasında çıkan ek kalem ayrıca sorulur.',
-            en: 'A line-by-line quotation is given. Nothing is done without your approval, and anything discovered mid-job is raised separately.',
+            tr: 'Kalem kalem teklif verilir; işçilik ve parça ayrı gösterilir. Onaylamadığınız hiçbir iş yapılmaz.',
+            en: 'A line-by-line quotation is given, with labour and parts shown separately. Nothing is done without your approval.',
+          },
+        },
+        {
+          title: { tr: 'Parça temini', en: 'Parts sourcing' },
+          body: {
+            tr: 'Parça numarası, teslim süresi ve fiyat teyit edilir; iş, parça sahaya ulaştıktan sonra başlar.',
+            en: 'Part number, lead time and price are confirmed; work starts once the parts are on site.',
           },
         },
         {
           title: { tr: 'Uygulama', en: 'Execution' },
           body: {
-            tr: 'İş yapılır, her adım fotoğraflanır; değişen parçaların eskileri talep hâlinde saklanır.',
-            en: 'The work is carried out and each step photographed; replaced parts are kept on request.',
+            tr: 'İş yapılır, her adım fotoğraflanır; sökülen parçalar talep hâlinde saklanır.',
+            en: 'The work is carried out and each step photographed; removed parts are kept on request.',
           },
         },
         {
           title: { tr: 'Rapor ve takvim', en: 'Report and schedule' },
           body: {
-            tr: 'Fotoğraflı iş raporu iletilir; bir sonraki bakımın ne zaman gerektiği takvime yazılır.',
-            en: 'A photo-documented report is issued and the next service date is put in the calendar.',
+            tr: 'Fotoğraflı iş raporu ve garanti bilgisi iletilir; bir sonraki periyodik bakımın çalışma saati takvime yazılır.',
+            en: 'A photo-documented report and the warranty terms are issued, and the running hours for the next service are put in the calendar.',
           },
         },
       ],
@@ -135,8 +150,8 @@ export const maintenancePage: PageContent = {
       type: 'callout',
       title: { tr: 'Kapsamımızın sınırı', en: 'Where our scope ends' },
       body: {
-        tr: 'Rutin bakım, arıza müdahalesi ve sezon hazırlığı yapıyoruz. Gövde onarımı, motor revizyonu, boya ve büyük tadilat gibi tersane işleri kapsamımız dışındadır; bu işlerde uygun tersaneye yönlendirir ve isterseniz süreci sizin adınıza takip ederiz.',
-        en: 'We carry out routine maintenance, breakdown response and seasonal preparation. Hull repair, engine overhaul, paintwork and major refit are yard work and fall outside our scope; we refer you to a suitable yard and, if you wish, follow the job on your behalf.',
+        tr: 'Makine bakımı, revizyon, ekspertiz, yedek parça, elektrik ve tesisat işleri yapıyoruz. Gövde onarımı, boya ve kaplama işleri ile büyük tadilat kapsamımız dışındadır; bu işlerde uygun tersaneye yönlendirir, isterseniz süreci sizin adınıza takip ederiz.',
+        en: 'We carry out engine servicing, overhaul, survey, parts supply, electrical and plumbing work. Hull repair, paint and coating work and major refit fall outside our scope; we refer you to a suitable yard and, if you wish, follow the job on your behalf.',
       },
     },
     {

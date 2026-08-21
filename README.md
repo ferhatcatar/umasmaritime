@@ -12,7 +12,9 @@ Aşağıdaki hizmetler sitede **hiçbir biçimde iddia edilmez**:
 | Refakat (escort) | Türk karasularında pilotaj teşkilatları ve Kıyı Emniyeti yetkisinde; kabotaj gereği Türk bayraklı römorkör zorunlu |
 | Acil müdahale / kurtarma | Aynı yetki alanı |
 | Römorkörcülük (towage) | İlerleyen aşamada değerlendirilecek |
-| Tersane işleri | Gövde onarımı, motor revizyonu, boya, büyük tadilat — yönlendirme yapılır |
+| Tersane işleri | Gövde onarımı, boya ve kaplama, büyük tadilat — yönlendirme yapılır |
+| Kışlama / sezon açılışı | Kapsam dışına alındı |
+| Acil / arıza müdahalesi | Kapsam dışına alındı |
 | Denizcilik eğitimi | Sertifika kursu verilmiyor |
 
 Bu sınırlar `src/lib/routes.ts` ve `src/content/pages/company.ts` içinde yazılıdır.
@@ -82,7 +84,7 @@ sitemap ve dil değiştirici bu tek haritadan üretilir.
 ```
 /tr/yat-transferi     ↔  /en/yacht-delivery
 /tr/yat-personeli     ↔  /en/yacht-crew
-/tr/yat-bakim-onarim  ↔  /en/yacht-maintenance
+/tr/yat-bakim-onarim  ↔  /en/yacht-maintenance   (periyodik bakım, revizyon, ekspertiz, parça)
 /tr/seferler          ↔  /en/passages
 ```
 
