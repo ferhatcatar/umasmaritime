@@ -22,6 +22,26 @@ export const home = {
     } as L,
   },
 
+  /** Hero altindaki ikonlu hizmet seridi */
+  chips: [
+    { key: 'delivery' as const,    icon: 'yacht',   label: { tr: 'Yat Transferi', en: 'Yacht Delivery' } as L },
+    { key: 'crew' as const,        icon: 'crew',    label: { tr: 'Yat Personeli', en: 'Yacht Crew' } as L },
+    { key: 'maintenance' as const, icon: 'service', label: { tr: 'Periyodik Bakım', en: 'Scheduled Servicing' } as L },
+    { key: 'maintenance' as const, icon: 'engine',  label: { tr: 'Motor Revizyonu', en: 'Engine Overhaul' } as L },
+    { key: 'maintenance' as const, icon: 'survey',  label: { tr: 'Makine Ekspertizi', en: 'Machinery Survey' } as L },
+    { key: 'maintenance' as const, icon: 'parts',   label: { tr: 'Yedek Parça', en: 'Spare Parts' } as L },
+  ],
+
+  /**
+   * Guven seridi — yalnizca sitede zaten yazili olan, dogrulanabilir iddialar.
+   * TODO: Mesleki sorumluluk sigortasi varsa dorduncu madde olarak eklenebilir.
+   */
+  trust: [
+    { icon: 'badge',    label: { tr: 'Belgeli ekip', en: 'Certificated crew' } as L },
+    { icon: 'warranty', label: { tr: '6 ay işçilik garantisi', en: '6-month workmanship warranty' } as L },
+    { icon: 'pin',      label: { tr: 'Ege · Akdeniz · Marmara', en: 'Aegean · Med · Marmara' } as L },
+  ],
+
   whatWeDo: {
     eyebrow: { tr: 'Ne yapıyoruz', en: 'What we do' } as L,
     title: {

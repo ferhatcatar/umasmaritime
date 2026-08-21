@@ -40,13 +40,14 @@ export function PageHero({
             sizes="100vw"
             placeholder="blur"
             blurDataURL={bg.blurDataURL}
-            className="object-cover object-center saturate-[0.7]"
+            className="object-cover object-center saturate-[0.8]"
           />
-          {/* Metnin okunabilirligi icin sabit perde - kontrast AA uzerinde tutulur */}
-          <span aria-hidden className="absolute inset-0 bg-navy-950/80" />
+          {/* Perde: gorsel secilsin ama metin AA kontrastin uzerinde kalsin.
+              Mobilde metin tam genislikte oldugu icin dikey, genis ekranda yatay. */}
+          <span aria-hidden className="absolute inset-0 bg-navy-950/45" />
           <span
             aria-hidden
-            className="absolute inset-0 bg-linear-to-r from-navy-950 via-navy-950/85 to-navy-950/45"
+            className="absolute inset-0 bg-linear-to-b from-navy-950/95 via-navy-950/75 to-navy-950/60 lg:bg-linear-to-r lg:from-navy-950 lg:via-navy-950/80 lg:to-navy-950/25"
           />
         </>
       )}

@@ -1,11 +1,14 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import { Container, Section, SectionHeading, Eyebrow, Photo, PhotoCaption, Arrow, StatRow } from './ui'
+import { HeroIcon } from './HeroIcons'
+import { images } from '@/content/images'
 import { CtaBand } from './CtaBand'
 import { href } from '@/lib/routes'
 import { site, type Locale } from '@/content/site'
 import { ui } from '@/content/ui'
 import { home } from '@/content/pages/home'
-import { services, coverage } from '@/content/taxonomy'
+import { services } from '@/content/taxonomy'
 
 export function HomePage({ locale }: { locale: Locale }) {
   return (
@@ -22,59 +25,97 @@ export function HomePage({ locale }: { locale: Locale }) {
 
 /* ---------------------------------------------------------------- 01 HERO */
 function Hero({ locale }: { locale: Locale }) {
+  const bg = images['yacht-at-sea']
+
   return (
-    <div className="surface-hero relative overflow-hidden text-white">
+    <section className="relative isolate overflow-hidden text-white">
+      {/* Tam genislikte arka plan gorseli - mobilde de masaustunde de gorunur */}
+      <Image
+        src={bg.src}
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        placeholder="blur"
+        blurDataURL={bg.blurDataURL}
+        className="object-cover object-center saturate-[0.85]"
+      />
+      {/* Okunabilirlik perdesi: mobilde dikey, genis ekranda yatay */}
+      <span aria-hidden className="absolute inset-0 bg-navy-950/35" />
+      <span
+        aria-hidden
+        className="absolute inset-0 bg-linear-to-b from-navy-950/95 via-navy-950/65 to-navy-950/40 lg:bg-linear-to-r lg:from-navy-950 lg:via-navy-950/75 lg:to-navy-950/15"
+      />
+
       <Container wide className="relative">
-        <div className="grid items-center gap-14 py-20 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:py-28">
-          <div>
-            <Eyebrow className="!text-signal">{home.hero.eyebrow[locale]}</Eyebrow>
+        <div className="max-w-2xl py-14 sm:py-16 lg:py-24">
+          <Eyebrow className="!text-signal">{home.hero.eyebrow[locale]}</Eyebrow>
 
-            <h1 className="mt-7 max-w-[17ch] text-[2.4rem] leading-[1.06] font-semibold tracking-[-0.03em] sm:text-5xl lg:text-[3.75rem]">
-              {home.hero.title[locale]}
-            </h1>
+          <h1 className="mt-7 text-[2.4rem] leading-[1.06] font-semibold tracking-[-0.03em] sm:text-5xl lg:text-[3.75rem]">
+            {home.hero.title[locale]}
+          </h1>
 
-            <p className="mt-8 max-w-xl text-lg leading-relaxed text-navy-100/80">{home.hero.lead[locale]}</p>
+          <p className="mt-7 max-w-xl text-lg leading-relaxed text-navy-100/85">{home.hero.lead[locale]}</p>
 
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-              <Link
-                href={href('serviceRequest', locale)}
-                className="group inline-flex items-center justify-between gap-8 bg-white px-7 py-4.5 text-sm font-medium text-navy-950 transition-colors hover:bg-navy-100"
-              >
-                {ui.requestQuote[locale]}
-                <Arrow className="transition-transform duration-300 group-hover:translate-x-1" />
-              </Link>
-              <Link
-                href={href('delivery', locale)}
-                className="group inline-flex items-center justify-between gap-8 border border-white/25 px-7 py-4.5 text-sm font-medium transition-colors hover:border-white/60 hover:bg-white/5"
-              >
-                {locale === 'tr' ? 'Yat Transferi' : 'Yacht Delivery'}
-                <Arrow className="transition-transform duration-300 group-hover:translate-x-1" />
-              </Link>
-            </div>
-
-            <p className="mt-8 text-sm text-white/45">{coverage[locale]}</p>
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <Link
+              href={href('serviceRequest', locale)}
+              className="group inline-flex items-center justify-between gap-8 bg-white px-7 py-4.5 text-sm font-medium text-navy-950 transition-colors hover:bg-navy-100"
+            >
+              {ui.requestQuote[locale]}
+              <Arrow className="transition-transform duration-300 group-hover:translate-x-1" />
+            </Link>
+            <Link
+              href={href('delivery', locale)}
+              className="group inline-flex items-center justify-between gap-8 border border-white/30 bg-navy-950/30 px-7 py-4.5 text-sm font-medium backdrop-blur-sm transition-colors hover:border-white/60 hover:bg-white/10"
+            >
+              {locale === 'tr' ? 'Yat Transferi' : 'Yacht Delivery'}
+              <Arrow className="transition-transform duration-300 group-hover:translate-x-1" />
+            </Link>
           </div>
+        </div>
 
-          <Photo
-            image="yacht-berth-tr"
-            locale={locale}
-            ratio="aspect-[4/5]"
-            priority
-            sizes="(min-width: 1024px) 42vw, 0px"
-            className="hidden lg:block"
-          />
+        {/* Hizmet seridi */}
+        <div className="relative -mx-1 pb-6 lg:pb-10">
+          <ul className="grid grid-cols-3 gap-px overflow-hidden rounded-[2px] bg-white/15 lg:grid-cols-6">
+            {home.chips.map((chip) => (
+              <li key={chip.label.en}>
+                <Link
+                  href={href(chip.key, locale)}
+                  className="flex h-full flex-col items-center gap-2.5 bg-navy-950/70 px-2 py-4 text-center backdrop-blur-sm transition-colors hover:bg-navy-900/85 sm:px-3 sm:py-5"
+                >
+                  <HeroIcon name={chip.icon} className="text-signal" />
+                  <span className="text-[0.7rem] leading-tight font-medium text-white/85 sm:text-xs">
+                    {chip.label[locale]}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Guven seridi */}
+        <div className="relative border-t border-white/15 py-5">
+          <ul className="flex flex-wrap items-center gap-x-7 gap-y-3">
+            {home.trust.map((t) => (
+              <li key={t.label.en} className="flex items-center gap-2 text-white/65">
+                <HeroIcon name={t.icon} className="h-[18px] w-[18px] shrink-0 text-white/45" />
+                <span className="text-[0.7rem] font-medium tracking-[0.11em] uppercase">{t.label[locale]}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </Container>
 
       {/* Olmayan rakam kullanilmaz: site.facts bos ise bu serit gorunmez. */}
       {site.facts.length > 0 && (
-        <div className="border-t border-white/10">
+        <div className="relative border-t border-white/10">
           <Container wide className="!px-0">
             <StatRow items={site.facts.map((f) => ({ value: f.value, label: f[locale] }))} />
           </Container>
         </div>
       )}
-    </div>
+    </section>
   )
 }
 
