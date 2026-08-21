@@ -157,10 +157,22 @@ async function deliver(
   const from = process.env.RESEND_FROM_EMAIL ?? `website@${new URL(site.url).hostname}`
 
   if (!apiKey) {
-    console.info('[request] RESEND_API_KEY tanimli degil — talep yalnizca loglandi.')
-    console.info(`[request] to=${to.join(', ')} subject=${subject}\n${body.text}`)
-    if (files.length) console.info(`[request] ${files.length} ek dosya alindi (gonderilmedi).`)
-    return true
+    console.error('[request] RESEND_API_KEY tanimli degil — e-posta GONDERILMEDI.')
+    console.error(`[request] to=${to.join(', ')} subject=${subject}\n${body.text}`)
+    if (files.length) console.error(`[request] ${files.length} ek dosya alindi (gonderilmedi).`)
+    /**
+     * Gelistirme ortaminda formu anahtarsiz test edebilmek icin basarili donuyoruz.
+     * Uretimde sessizce "basarili" donmek talebi kaybetmek demektir: kullanici
+     * mesajinin ulastigini sanir, kimseye hicbir sey ulasmaz. Bu yuzden hata donuyoruz.
+     */
+    return process.env.NODE_ENV !== 'production'
+  }
+
+  if (!process.env.RESEND_FROM_EMAIL) {
+    console.warn(
+      `[request] RESEND_FROM_EMAIL tanimli degil, "${from}" kullanilacak. ` +
+        'Bu alan adi Resend tarafinda dogrulanmis degilse gonderim reddedilir.',
+    )
   }
 
   const attachments = await Promise.all(
@@ -188,9 +200,12 @@ async function deliver(
   })
 
   if (!response.ok) {
-    console.error('[request] Resend hatasi:', response.status, await response.text())
+    console.error('[request] Resend reddetti:', response.status, await response.text())
     return false
   }
+
+  const result = (await response.json().catch(() => null)) as { id?: string } | null
+  console.info(`[request] gonderildi → ${to.join(', ')} · resend id: ${result?.id ?? '—'}`)
   return true
 }
 
